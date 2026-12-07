@@ -1,4 +1,42 @@
 #include "Items/UmbraItemInstance.h"
+#include "Items/UmbraItemValue.h"
+#include "Items/UmbraUpgradeRules.h"
+#include "Items/UmbraItemGeneration.h"
+
+int64 FUmbraItemInstance::GetGoldValue() const { return GetDefault<UUmbraItemValueRules>()->Evaluate(*this); }
+
+float FUmbraItemInstance::GetIntrinsicArmor() const
+{
+	if (!Definition) return 0.f;
+	const auto* Profile = Definition->GenerationProfile.Get();
+	if (!Profile || !Profile->Balance) return Definition->Armor * GetUpgradeMultiplier();
+	const float Scale = Profile->Balance->FlatScaleBase + Profile->Balance->FlatScalePerLevel * FMath::Clamp(GetItemLevel(), 1, 30);
+	return FMath::RoundToFloat(Definition->Armor * Scale) * GetUpgradeMultiplier();
+}
+
+float FUmbraItemInstance::GetIntrinsicMagicResistance() const
+{
+	if (!Definition) return 0.f;
+	const auto* Profile = Definition->GenerationProfile.Get();
+	if (!Definition->bScaleIntrinsicMagicResistance || !Profile || !Profile->Balance) return Definition->MagicResistance * GetUpgradeMultiplier();
+	const float Scale = Profile->Balance->FlatScaleBase + Profile->Balance->FlatScalePerLevel * FMath::Clamp(GetItemLevel(), 1, 30);
+	return FMath::RoundToFloat(Definition->MagicResistance * Scale) * GetUpgradeMultiplier();
+}
+
+float FUmbraItemInstance::GetWeaponLevelFactor() const
+{
+	if (!Definition || !Definition->Weapon || !Definition->GenerationProfile || !Definition->GenerationProfile->Balance) return GetUpgradeMultiplier();
+	double Budget = 0.;
+	for (const auto& Channel : Definition->Weapon->Damage.Channels)
+	{
+		float Min, Max;
+		if (Channel.ResolveRange(Min, Max)) Budget += (double(Min) + Max) * .5;
+	}
+	const auto* Balance = Definition->GenerationProfile->Balance.Get();
+	const float Rate = Definition->Weapon->BaseAttackRate;
+	if (!FMath::IsFinite(Rate) || Rate < .25f || Rate > 3.f) return 0.f;
+	return GetUpgradeMultiplier() * (Budget > 0 ? float(FMath::RoundToDouble(double(Balance->WeaponBaseDamage) + double(Balance->WeaponDamagePerLevel) * FMath::Clamp(GetItemLevel(), 1, 30)) / (Budget * Rate)) : 1.f);
+}
 #include "Items/UmbraItemGeneration.h"
 #include "Equipment/UmbraEquipmentEffect.h"
 #include "GameFramework/Actor.h"
@@ -78,7 +116,7 @@ bool FUmbraItemInstance::IsValid() const
 {
 	if (!::IsValid(Definition) || !InstanceId.IsValid()) return false;
 	if (Quantity < 1 || (Quantity != 1 && !CanStack())) return false;
-	if (UpgradeLevel < 0 || SchemaVersion < 0 || SchemaVersion > 1) return false;
+	if (UpgradeLevel < 0 || UpgradeLevel > UUmbraUpgradeRules::MaximumLevel || SchemaVersion < 0 || SchemaVersion > 1) return false;
 	if (Definition->GenerationProfile && (SchemaVersion != 1 || GenerationRulesVersion < 1)) return false;
 	if (SchemaVersion == 1 && (DefinitionId.IsNone() || ItemLevel < 1 || uint8(Rarity) > uint8(EUmbraItemRarity::Unique)
 		|| GenerationRulesVersion < 0)) return false;
@@ -97,8 +135,8 @@ bool FUmbraItemInstance::IsValid() const
 
 bool FUmbraItemInstance::CanStack() const
 {
-	return ::IsValid(Definition) && Definition->bStackableMaterial
-		&& Definition->ItemCategory == EUmbraItemCategory::Material && !Definition->bEquippingEnabled
+	return ::IsValid(Definition) && (Definition->ItemCategory == EUmbraItemCategory::Currency
+		|| (Definition->bStackableMaterial && Definition->ItemCategory == EUmbraItemCategory::Material)) && !Definition->bEquippingEnabled
 		&& Definition->AllowedSlots.IsEmpty() && !Definition->Weapon && RolledAffixes.IsEmpty() && UpgradeLevel == 0;
 }
 
@@ -163,4 +201,21 @@ bool FUmbraItemInstanceRecord::Restore(UUmbraItemDefinition* Resolved, FUmbraIte
 	Next.GenerationSeed = GenerationSeed; Next.GenerationRulesVersion = GenerationRulesVersion; Next.RolledAffixes = RolledAffixes;
 	if (!Next.IsValid()) return false;
 	Out = MoveTemp(Next); return true;
+}
+
+float FUmbraItemInstance::GetUpgradeMultiplier() const
+{
+    return GetDefault<UUmbraUpgradeRules>()->Multiplier(UpgradeLevel);
+}
+TArray<FUmbraRolledAffix> FUmbraItemInstance::GetEffectiveAffixes() const
+{
+    auto Result = RolledAffixes;
+    const float Factor = GetUpgradeMultiplier();
+    for (auto& Roll : Result)
+    {
+        Roll.Value = UUmbraUpgradeRules::ScaleRoll(Roll, Roll.Value, Factor);
+        for (auto& Candidate : Roll.CandidateValues) Candidate = UUmbraUpgradeRules::ScaleRoll(Roll, Candidate, Factor);
+        if (Roll.Kind == EUmbraAffixKind::Damage) Roll.DamageBonus.Magnitude = FScalableFloat(Roll.Value);
+    }
+    return Result;
 }

@@ -7,6 +7,7 @@ class AUmbraPlayerController;
 class AUmbraEnemyCharacter;
 class UWidget;
 class UUmbraEquipmentSlotWidget;
+class UUmbraItemDefinition;
 
 /** Read-only PIE evidence for the actual replicated GE context, not a reconstructed client roll. */
 UCLASS()
@@ -14,6 +15,8 @@ class UUmbraEquipmentNetworkTestLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 public:
+	/** PIE fixture: equips an isolated instance through the real authoritative equipment path. */
+	UFUNCTION(BlueprintCallable, meta=(DevelopmentOnly)) static bool EquipScalingTestInstance(AUmbraPlayerState* State, UUmbraItemDefinition* Definition, EUmbraEquipmentSlot Slot, int32 UpgradeLevel);
 	/** Editor migration bridge: hidden legacy enum keys cannot be read by Python. */
 	UFUNCTION(BlueprintCallable, meta=(DevelopmentOnly)) static bool MigrateRetiredFeetWidget(UUmbraEquipmentSlotWidget* Widget);
 	/** Editor-only inspection bridge for authoring existing WBP widget templates through Python. */

@@ -30,9 +30,11 @@ class UMBRA_API UUmbraBasicAttackAbility : public UUmbraGameplayAbility
 	GENERATED_BODY()
 
 public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Attack") float ResourceOnHit = 0.f;
 	UUmbraBasicAttackAbility();
 	/** 1x logical strike-start interval in seconds; zero means the attack asset is not configured. */
 	float GetConfiguredBaseAttackInterval() const;
+	const FUmbraPhysicalDamageConfig& GetConfiguredDamage() const { return DamageConfig; }
 	virtual bool CanActivateAbility(FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,
 		const FGameplayTagContainer* SourceTags = nullptr, const FGameplayTagContainer* TargetTags = nullptr,
 		FGameplayTagContainer* OptionalRelevantTags = nullptr) const override;
@@ -46,6 +48,9 @@ public:
 		const FGameplayEventData* TriggerEventData) override;
 
 protected:
+    /** Optional physical arrow delivery. Null preserves the existing melee path. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Attack|Projectile")
+    TObjectPtr<class UUmbraSweepDefinition> ArrowDefinition;
 	/** Ordered basic-attack montages. Configure A, B, and C on GA_BasicAttack. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attack")
 	TArray<TObjectPtr<UAnimMontage>> AttackMontages;
@@ -194,6 +199,7 @@ private:
 	int32 CurrentHighSpeedMontageIndex = INDEX_NONE;
 	/** Snapshot once per montage so a mid-swing attribute change applies to the next strike. */
 	float CapturedAttackSpeed = 1.f;
+	float CapturedWeaponAttackRate = 1.f;
 	float CurrentMontagePlayRate = 1.f;
 	float CurrentEffectiveAttackDuration = 0.f;
 	float CurrentEffectiveAttackPeriod = 0.f;

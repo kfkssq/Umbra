@@ -22,7 +22,7 @@ def presentation_fields(row_id, profile):
     rarity = getattr(u.UmbraItemRarity, RARITIES[rarity_index(row_id)])
     row = next(r for r in profile.rarities if r.rarity == rarity)
     fields = dict(rarity=rarity, rarity_color=row.color, tint_rarity_backgrounds=row.tint_backgrounds,
-                  flavor_text=DESCRIPTION, stackable_material=True)
+                  flavor_text=('精铸材料。用于装备强化至 +25。' if row_id==10140 else f'精铸材料。用于装备强化至 +{(row_id-10100)*3+1}～+{(row_id-10100)*3+3}。' if row_id in SMITHING_IDS else DESCRIPTION), stackable_material=True)
     for key in ('slot_background_texture', 'rarity_frame_texture',
                 'tooltip_title_background_texture', 'tooltip_icon_background_texture'):
         fields[key] = row.get_editor_property(key)

@@ -1,0 +1,17 @@
+{
+  "crop_rect": [
+    520,
+    58,
+    710,
+    304
+  ],
+  "original": "SourceArt/Rogue/FabSparrowGallery2HD.jpg",
+  "source_url": "https://media.fab.com/image_previews/gallery_images/f5aa7d76-563f-4f91-8f6c-59d066cf6a27/cedbb411-376b-4edd-ab57-96f248dbbc75.jpg",
+  "author": "Epic Games",
+  "listing": "https://www.fab.com/listings/7d76ddf0-d9ce-4d00-939e-d72793534d01",
+  "original_sha256": "6B2D867180A01062898A74D4DD962D0F9A43B36AD986B81862B471691A7CEFA8",
+  "license_note": "Existing Fab pack provenance applies; promotional image copyright Epic Games, no separate screenshot license established; retained official source and user-directed usage.",
+  "crop_sha256": "BB4279B8C77AF2C0B86B704942D04CCA8439FF4D37652B5EC58A0B3AA1520B5E",
+  "crop": "SourceArt/Rogue/FabSparrowHoodPortrait.png",
+  "asset": "/Game/Characters/Rogue/UI/T_SparrowFabPortrait"
+}

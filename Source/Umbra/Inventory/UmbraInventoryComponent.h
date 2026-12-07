@@ -42,6 +42,9 @@ class UMBRA_API UUmbraInventoryComponent : public UActorComponent
 {
 	GENERATED_BODY()
 public:
+	friend class UUmbraTradeRules;
+	friend class UUmbraUpgradeRules;
+	friend class AUmbraPlayerState;
 	UUmbraInventoryComponent();
 	/** Startup capacity; runtime snapshots are authoritative. Clamped to 0..512 cells. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory", meta = (ClampMin = "0", ClampMax = "512")) int32 InitialCapacity = 96;

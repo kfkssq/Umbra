@@ -1,10 +1,14 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Player/UmbraPlayerState.h"
+#include "Player/UmbraSurvivalComponent.h"
+#include "Skills/UmbraSurvivalAbility.h"
+#include "Player/UmbraProgressionComponent.h"
 #include "Umbra.h"
 #include "Stats/UmbraDerivedStatsComponent.h"
 #include "Equipment/UmbraEquipmentComponent.h"
 #include "Inventory/UmbraInventoryComponent.h"
+#include "Items/UmbraItemGeneration.h"
 
 #include "AbilitySystem/UmbraAbilitySystemComponent.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
@@ -14,6 +18,8 @@
 
 AUmbraPlayerState::AUmbraPlayerState()
 {
+    SurvivalComponent=CreateDefaultSubobject<UUmbraSurvivalComponent>(TEXT("SurvivalComponent"));
+	ProgressionComponent = CreateDefaultSubobject<UUmbraProgressionComponent>(TEXT("ProgressionComponent"));
 	AbilitySystemComponent = CreateDefaultSubobject<UUmbraAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 	AttributeSet = CreateDefaultSubobject<UUmbraAttributeSet>(TEXT("AttributeSet"));
 	DerivedStatsComponent = CreateDefaultSubobject<UUmbraDerivedStatsComponent>(TEXT("DerivedStatsComponent"));
@@ -59,7 +65,21 @@ void AUmbraPlayerState::InitializeInventory()
 			UE_LOG(LogUmbra, Warning, TEXT("Initial inventory item could not load: %s"), *Reference.ToString());
 			continue;
 		}
-		const auto Result = InventoryComponent->AddItem(Definition, FGuid::NewGuid());
+		EUmbraInventoryResult Result;
+		if (Definition->GenerationProfile)
+		{
+			FUmbraGenerationContext Context;
+			Context.SourceLevel = FMath::Max(1, Definition->ItemLevel);
+			FUmbraItemInstance Instance;
+			FString Error;
+			if (!UmbraItemGeneration::Generate(this, Definition, Context, FMath::Rand(), FGuid::NewGuid(), Instance, Error))
+			{
+				UE_LOG(LogUmbra, Warning, TEXT("Initial generated item failed for %s: %s"), *Reference.ToString(), *Error);
+				continue;
+			}
+			Result = InventoryComponent->AddInstance(Instance);
+		}
+		else Result = InventoryComponent->AddItem(Definition, FGuid::NewGuid());
 		if (Result != EUmbraInventoryResult::Success)
 			UE_LOG(LogUmbra, Warning, TEXT("Initial inventory grant failed for %s: %s"), *Reference.ToString(), *UEnum::GetValueAsString(Result));
 	}
@@ -103,7 +123,9 @@ void AUmbraPlayerState::GrantInitialAbilities()
 			UE_LOG(LogUmbra, Warning, TEXT("Skill slot rejected: %s %s"), *GetNameSafe(Slot.Definition), *Reason);
 			continue;
 		}
-		FGameplayAbilitySpec Spec(UUmbraSweepAbility::StaticClass(), 1, INDEX_NONE, Slot.Definition);
+		// Prototype: every equipped skill starts usable; points purchase subsequent ranks only.
+        const bool Survival=Slot.Definition->Execution==EUmbraSkillExecution::HealingPotion || Slot.Definition->Execution==EUmbraSkillExecution::BlinkDash;
+		FGameplayAbilitySpec Spec(Survival?UUmbraSurvivalAbility::StaticClass():UUmbraSweepAbility::StaticClass(), 1, INDEX_NONE, Slot.Definition);
 		Spec.GetDynamicSpecSourceTags().AddTag(Slot.InputTag);
 		AbilitySystemComponent->GiveAbility(Spec);
 		GrantedInputs.Add(Slot.InputTag);
@@ -115,6 +137,7 @@ void AUmbraPlayerState::GrantInitialAbilities()
 void AUmbraPlayerState::InitializeAttributes()
 {
 	AbilitySystemComponent->InitializeAttributes(InitialAttributesEffect, bUseDebugInitialAttributes ? &DebugInitialAttributes : nullptr);
+	ProgressionComponent->InitializeGrowth();
 	DerivedStatsComponent->Initialize(AbilitySystemComponent);
 	EquipmentComponent->Initialize(AbilitySystemComponent);
 }
@@ -173,25 +196,26 @@ EUmbraTransferResult AUmbraPlayerState::EquipFromInventory(EUmbraEquipmentSlot S
 	if (!Item) return EUmbraTransferResult::NotFound;
 	if (!IsValid(Item->Definition)) return EUmbraTransferResult::InvalidItem;
 
-	const FUmbraEquipmentSnapshot EquipSnap = EquipmentComponent->GetSnapshot();
-	if (EquipSnap.Items.ContainsByPredicate([Slot](const FUmbraEquippedItem& Entry) { return Entry.Slot == Slot; }))
+	const auto EquipSnap = EquipmentComponent->GetSnapshot();
+	const auto* Previous = EquipSnap.Items.FindByPredicate([Slot](const auto& Entry) { return Entry.Slot == Slot; });
+	if (Previous && InvSnap.Items.ContainsByPredicate([Previous](const auto& Entry) { return Entry.InstanceId == Previous->InstanceId; }))
+		return EUmbraTransferResult::DuplicateInstance;
+	FUmbraEquippedItem Replaced;
+	EUmbraTransferResult Mapped;
 	{
-		return EUmbraTransferResult::SlotOccupied;
-	}
-
-	const EUmbraEquipResult EquipResult = EquipmentComponent->EquipInstance(Slot, Item->GetInstance());
-	const EUmbraTransferResult Mapped = MapEquipResult(EquipResult);
-	if (Mapped != EUmbraTransferResult::Success && Mapped != EUmbraTransferResult::AppliedInvalid) return Mapped;
-
-	FUmbraInventoryItem Removed;
-	if (InventoryComponent->RemoveItem(InstanceId, Removed) != EUmbraInventoryResult::Success)
-	{
-		if (!EquipmentComponent->Unequip(Slot))
+		// Reserve storage during GAS callbacks; replacement uses the original cell even in a full bag.
+		TGuardValue<bool> StorageGuard(InventoryComponent->bPublishing, true);
+		Mapped = MapEquipResult(EquipmentComponent->EquipInstance(Slot, Item->GetInstance(), &Replaced));
+		if (Mapped != EUmbraTransferResult::Success && Mapped != EUmbraTransferResult::AppliedInvalid) return Mapped;
+		if (Replaced.InstanceId.IsValid())
 		{
-			UE_LOG(LogUmbra, Error, TEXT("EquipFromInventory rollback failed; instance %s may be stranded in equipment."), *InstanceId.ToString());
+			auto& Cell = *InventoryComponent->Snapshot.Items.FindByPredicate([InstanceId](const auto& Entry) { return Entry.InstanceId == InstanceId; });
+			Cell.SetInstance(Replaced.GetInstance());
+			InventoryComponent->KnownInstances.Add(Replaced.InstanceId, Replaced.GetInstance());
 		}
-		return EUmbraTransferResult::TransferFailed;
+		else InventoryComponent->Snapshot.Items.RemoveAll([InstanceId](const auto& Entry) { return Entry.InstanceId == InstanceId; });
 	}
+	InventoryComponent->Publish();
 	return Mapped;
 }
 
@@ -255,4 +279,12 @@ EUmbraTransferResult AUmbraPlayerState::UnequipToInventorySlot(EUmbraEquipmentSl
 	if (Stored) OutReturnedItem = *Stored;
 	else OutReturnedItem.SetInstance(RemovedEquip.GetInstance());
 	return Mapped;
+}
+
+EUmbraTransferResult AUmbraPlayerState::MoveEquippedRelic(FGuid InstanceId, EUmbraEquipmentSlot Target)
+{
+	if (!HasAuthority()) return EUmbraTransferResult::AuthorityRequired;
+	if (!EquipmentComponent || !InventoryComponent || bTransferInProgress || InventoryComponent->IsPublishing()) return EUmbraTransferResult::NotReady;
+	TGuardValue<bool> Guard(bTransferInProgress, true);
+	return MapEquipResult(EquipmentComponent->MoveRelic(InstanceId, Target));
 }

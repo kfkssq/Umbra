@@ -1,0 +1,91 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-11-30",
+  "source": "User-approved AI-generated painted board; individual transparent extractions",
+  "assets": [
+    {
+      "file": "T_Emblem_Cold.png",
+      "sha256": "9159bef7063e9d4a7ef51d7e681db1f6ef32795d9a1d011dbdf94ef5c03928ac",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Cold"
+    },
+    {
+      "file": "T_Emblem_Fire.png",
+      "sha256": "5ad9e983552f4756832e3622b832ebf279a539ac545017341fae50d7a0403175",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Fire"
+    },
+    {
+      "file": "T_Emblem_Lightning.png",
+      "sha256": "38a685348b3f162c5b560f8b44e57ba31f99bfad373716b75919da5d91fd556f",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Lightning"
+    },
+    {
+      "file": "T_Emblem_Poison.png",
+      "sha256": "b6038d0e7118cfa9dfb7681044bb8780244ba86ab20fe8e369bd9ec983ab01b1",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Poison"
+    },
+    {
+      "file": "T_Emblem_Radiant.png",
+      "sha256": "866195ff37ba77e76061bb0e074b4c0a10ea4ba1af52c28cf5510475f318a880",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Radiant"
+    },
+    {
+      "file": "T_Emblem_Shadow.png",
+      "sha256": "34efc14521ddd35209082ca0ba67a6f764800b5b98c70d2cc8a14a0f95e10157",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "asset": "/Game/UI/SchoolEmblemsPainted/T_Emblem_Shadow"
+    }
+  ]
+}

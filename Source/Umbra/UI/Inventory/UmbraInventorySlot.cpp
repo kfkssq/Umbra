@@ -1,4 +1,5 @@
 #include "UI/Inventory/UmbraInventorySlot.h"
+#include "UI/UmbraTradeMenu.h"
 #include "UI/Items/UmbraItemDragDropOperation.h"
 
 #include "Components/Image.h"
@@ -37,6 +38,7 @@ void UUmbraInventorySlot::RequestSelection()
 
 void UUmbraInventorySlot::RequestEquip()
 {
+	if (TradeMenu.IsValid()) { TradeMenu->ToggleCell(this); return; }
 	if (HasItem()) OnEquipRequested.Broadcast(this);
 }
 
@@ -125,11 +127,13 @@ FReply UUmbraInventorySlot::NativeOnMouseButtonDown(const FGeometry& Geometry, c
 
 void UUmbraInventorySlot::NativeOnDragDetected(const FGeometry& Geometry, const FPointerEvent& Event, UDragDropOperation*& Operation)
 {
+ if (TradeMenu.IsValid()) { Operation = UUmbraTradeDragOperation::Begin(this); return; }
  Operation = UUmbraItemDragDropOperation::Begin(this);
 }
 
 bool UUmbraInventorySlot::NativeOnDrop(const FGeometry& Geometry, const FDragDropEvent& Event, UDragDropOperation* Operation)
 {
+ if (auto* Trade = Cast<UUmbraTradeDragOperation>(Operation)) return Trade->Drop(this);
  if (auto* Drag = Cast<UUmbraItemDragDropOperation>(Operation)) return Drag->DropOn(this);
  return Super::NativeOnDrop(Geometry, Event, Operation);
 }

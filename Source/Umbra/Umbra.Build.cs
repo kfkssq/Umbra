@@ -29,6 +29,8 @@ public class Umbra : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { "SlateCore", "PhysicsCore", "Niagara" });
 		// Preserve loop playback while atomically initializing its reentry volume fader.
 		PrivateDependencyModuleNames.Add("SignalProcessing");
+		// Structured reproducible generation/migration reports in development automation.
+		PrivateDependencyModuleNames.Add("Json");
 
 		PublicIncludePaths.Add("Umbra");
 

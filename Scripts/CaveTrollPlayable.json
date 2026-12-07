@@ -1,0 +1,170 @@
+{
+  "wrist_limit_degrees": 35,
+  "grip": {
+    "location": [
+      -20.29631413904626,
+      26.34134250179592,
+      77.2688980194838
+    ],
+    "rotation": {
+      "pitch": -4.411262360916902,
+      "yaw": 1.8097420309676941,
+      "roll": 95.97951073522185
+    },
+    "scale": 1.0,
+    "model_grip_point": [
+      -1.0,
+      78.0,
+      0.0
+    ],
+    "palm_center": [
+      -27,
+      18,
+      0
+    ],
+    "reference": "Isolated study: original axe unit scale; shorter handle tail behind palm; source assets unchanged."
+  },
+  "clips": [
+    {
+      "suffix": "Idle",
+      "path": "/Game/Enemies/CaveTroll/Boss/FlatContact/A_Flat_Idle",
+      "source": "/Game/Enemies/CaveTroll/Boss/FootContact/A_Foot_Idle.A_Foot_Idle",
+      "changed_bones": [
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l"
+      ]
+    },
+    {
+      "suffix": "MoveWalkForward",
+      "path": "/Game/Enemies/CaveTroll/Boss/FlatContact/A_Flat_MoveWalkForward",
+      "source": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveWalkForward.A_Playable_MoveWalkForward",
+      "wrist_max": 26.938230580920923,
+      "changed_bones": [
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l"
+      ]
+    },
+    {
+      "suffix": "AttackPowerStomp01",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_AttackPowerStomp01",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_AttackPowerStomp01.A_Repair_AttackPowerStomp01",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "MoveTurnLeft45",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveTurnLeft45",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_MoveTurnLeft45.A_Repair_MoveTurnLeft45",
+      "wrist_max": 23.880640183096066
+    },
+    {
+      "suffix": "MoveTurnRight45",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveTurnRight45",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_MoveTurnRight45.A_Repair_MoveTurnRight45",
+      "wrist_max": 22.178347723817172
+    },
+    {
+      "suffix": "MoveTurnLeft90",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveTurnLeft90",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_MoveTurnLeft90.A_Repair_MoveTurnLeft90",
+      "wrist_max": 23.880640183096066
+    },
+    {
+      "suffix": "MoveTurnRight90",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveTurnRight90",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_MoveTurnRight90.A_Repair_MoveTurnRight90",
+      "wrist_max": 22.178347723817172
+    },
+    {
+      "suffix": "MoveTurn180",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_MoveTurn180",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_MoveTurn180.A_Repair_MoveTurn180",
+      "wrist_max": 26.583016573336742
+    },
+    {
+      "suffix": "IdleRestless",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_IdleRestless",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_IdleRestless.A_Repair_IdleRestless",
+      "wrist_max": 19.950157693320087
+    },
+    {
+      "suffix": "AttackSwingLow01",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_AttackSwingLow01",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_AttackSwingLow01.A_Repair_AttackSwingLow01",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "AttackSwingSmashDown01",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_AttackSwingSmashDown01",
+      "source": "/Game/Enemies/CaveTroll/Boss/Study/A_Study_AttackSwingSmashDown01.A_Study_AttackSwingSmashDown01",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "AttackSwingDoubleLow01",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_AttackSwingDoubleLow01",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_AttackSwingDoubleLow01.A_Repair_AttackSwingDoubleLow01",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "AttackSwingTurnAroundSmash",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_AttackSwingTurnAroundSmash",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_AttackSwingTurnAroundSmash.A_Repair_AttackSwingTurnAroundSmash",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "Attack3SwingCombo",
+      "path": "/Game/Enemies/CaveTroll/Boss/Playable/A_Playable_Attack3SwingCombo",
+      "source": "/Game/Enemies/CaveTroll/Boss/Repair/A_Repair_Attack3SwingCombo.A_Repair_Attack3SwingCombo",
+      "wrist_max": 35.00000648626817
+    },
+    {
+      "suffix": "CriticalHitKneelStart",
+      "path": "/Game/Enemies/CaveTroll/Boss/FlatContact/A_Flat_CriticalHitKneelStart",
+      "source": "/Game/Enemies/CaveTroll/Boss/FootContact/A_Foot_CriticalHitKneelStart.A_Foot_CriticalHitKneelStart",
+      "changed_bones": [
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "upperarm_twist_01_r",
+        "lowerarm_twist_01_r"
+      ]
+    },
+    {
+      "suffix": "CriticalHitKneelLoop",
+      "path": "/Game/Enemies/CaveTroll/Boss/FlatContact/A_Flat_CriticalHitKneelLoop",
+      "source": "/Game/Enemies/CaveTroll/Boss/FootContact/A_Foot_CriticalHitKneelLoop.A_Foot_CriticalHitKneelLoop",
+      "changed_bones": [
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "upperarm_twist_01_r",
+        "lowerarm_twist_01_r"
+      ]
+    },
+    {
+      "suffix": "CriticalHitKneelEnd",
+      "path": "/Game/Enemies/CaveTroll/Boss/FlatContact/A_Flat_CriticalHitKneelEnd",
+      "source": "/Game/Enemies/CaveTroll/Boss/FootContact/A_Foot_CriticalHitKneelEnd.A_Foot_CriticalHitKneelEnd",
+      "changed_bones": [
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "upperarm_twist_01_r",
+        "lowerarm_twist_01_r"
+      ]
+    }
+  ],
+  "note": "Idle/walk support contact corrected. Kneel retains original-retarget body with right-arm axe-head contact and 0.8s entry/exit blend. Fingers, weapon grip, other combat and no-damage AI unchanged.",
+  "animation_blueprint": "/Game/Enemies/CaveTroll/Boss/FlatContact/ABP_CaveTrollFlatContact"
+}

@@ -28,14 +28,18 @@ class UMBRA_API UUmbraDamageRules : public UDataAsset
 {
 	GENERATED_BODY()
 public:
+	/** Balance V1: K(attacker)/(K+side defense) times (1-type resistance fraction). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Defense") bool bUsePercentageResistance = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Defense") float DefenseKPerAttackerLevel = 10.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Defense") float MaximumTypeResistance = .70f;
 	/** New buckets only: separate base mechanisms, never A bonuses. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Damage Buckets", meta = (ClampMin = "1")) float BaseCriticalMultiplier = 1.5f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Damage Buckets", meta = (ClampMin = "1")) float BaseVulnerableMultiplier = 1.2f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense", meta = (ClampMin = "0.001")) float DefenseK = 100.f;
-	/** Optional X=defender level, Y=positive K. Overrides DefenseK. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense") TObjectPtr<UCurveFloat> DefenseKByLevel;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense", meta = (ClampMin = "0.001")) float TypeResistanceK = 100.f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense", meta = (ClampMin = "0", ClampMax = "1")) float MaxTypeReduction = 0.3f;
+	/** K_R for R=K_R/(K_R+max(0, armor-or-MR + current type resistance)).
+	 * 100 is provisional tuning, not final balance. Serialized name retained for existing assets. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense", meta = (DisplayName = "KR", ClampMin = "0.001")) float DefenseK = 100.f;
+	/** Optional X=defender level, Y=positive K_R. Overrides DefenseK. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Defense", meta = (DisplayName = "KR By Defender Level")) TObjectPtr<UCurveFloat> DefenseKByLevel;
 };
 
 USTRUCT(BlueprintType)
@@ -61,8 +65,6 @@ namespace UmbraTypedDamage
 	FName ADName(int32 Index);
 	FName APName(int32 Index);
 	inline const FName DefenseKName(TEXT("Umbra.Typed.DefenseK"));
-	inline const FName ResistanceKName(TEXT("Umbra.Typed.ResistanceK"));
-	inline const FName ReductionCapName(TEXT("Umbra.Typed.ReductionCap"));
 	inline const FName CanCriticalName(TEXT("Umbra.Typed.CanCritical"));
 	inline const FName ReadyName(TEXT("Umbra.Typed.Ready"));
 	inline const FName BucketsName(TEXT("Umbra.Typed.Buckets"));

@@ -1,0 +1,20 @@
+[
+  {
+    "character": "Greystone",
+    "author": "Epic Games",
+    "url": "https://media.fab.com/image_previews/gallery_images/0dddac88-0549-4b41-b887-391c5d473328/4110282a-795b-493f-8356-cfe1129a05e7.png",
+    "sha256": "9f63935b0f1665a9e0d86f231d0bdead71f32b88cb6b3791dda2948d786c32a9",
+    "asset": "/Game/Asset/ParagonArtwork/T_Greystone",
+    "usage": "Original promotional render, head/shoulder UV region in shop UMG; source unchanged",
+    "license": "Epic Paragon promotional image; no separate image license stated by source. Do not infer a standalone image license from the model pack."
+  },
+  {
+    "character": "Gideon",
+    "author": "Epic Games",
+    "url": "https://cdn2.unrealengine.com/orion/heroAssets/Gideon/Hero_Header_Gideon-1920x1024-1416894594.jpg",
+    "sha256": "e8e88f802ddc71b8ec2340bd8cf55a0af807cea863b47b5ebb1942153337b511",
+    "asset": "/Game/Asset/ParagonArtwork/T_Gideon",
+    "usage": "Original promotional render, head/shoulder UV region in shop UMG; source unchanged",
+    "license": "Epic Paragon promotional image; no separate image license stated by source. Do not infer a standalone image license from the model pack."
+  }
+]

@@ -32,6 +32,7 @@ void UUmbraInventoryMenu::SetPageActive(bool bActive)
 
 void UUmbraInventoryMenu::HandleTooltipHover(UUmbraInventorySlot* HoveredCell, bool bHovered)
 {
+	if (bApplyingCategoryFilter) return;
 	if (!bHovered)
 	{
 		if (HoveredTooltipSlot.Get() == HoveredCell) ClearHoveredTooltip();

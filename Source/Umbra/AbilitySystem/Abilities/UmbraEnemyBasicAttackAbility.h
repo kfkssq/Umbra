@@ -37,6 +37,8 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attack|Hit Detection", meta = (ClampMin = "1.0"))
 	float HitRadius = 300.0f;
+    /** Opt-in elite strike: one settled hit per living player in radius, with world-geometry LOS. */
+    UPROPERTY(EditDefaultsOnly,BlueprintReadOnly,Category="Attack|Hit Detection") bool bAreaAttack=false;
 
 private:
 	friend class FUmbraCombatMaintenanceTest;

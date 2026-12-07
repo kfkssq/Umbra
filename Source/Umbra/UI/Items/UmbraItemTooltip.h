@@ -32,8 +32,7 @@ public:
 	virtual void SetVisibility(ESlateVisibility InVisibility) override;
 	/** Horizontal distance from the hovered slot's left edge to the tooltip's right edge; 0 is flush, negative overlaps. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item Tooltip") float HorizontalOffsetFromSlot = 0.f;
-	/** Shared fit budget in unscaled Slate units, not a forced panel size. WBP defaults may override.
-	 * Items within this budget use the same viewport scale; exceptionally larger content still fits. */
+	/** Legacy serialized tuning retained for asset compatibility; fitting now uses actual content bounds. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item Tooltip", meta = (ClampMin = "1.0"))
 	FVector2D ViewportFitReferenceSize = FVector2D(400.0, 1440.0);
 	/** Present to the left of an anchor (viewport space) and clamp the final position inside the viewport. */
@@ -67,6 +66,9 @@ protected:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UImage> quality_bg;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UImage> SlotBackground;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> ItemTypeText;
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> ItemValueText;
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UWidget> ValueSection;
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> SchoolText;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> RarityText;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> ItemLevelText;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> TotalDamageText;
@@ -96,7 +98,7 @@ private:
 	void ClearRows();
 	void CaptureBackgrounds();
 	void ApplyBackground(UImage* Image, UTexture2D* Texture, const FSlateBrush& Default, bool bCaptured);
-	void AddKeyValueEntry(UVerticalBox* Container, const FText& Label, const FText& Value);
+	void AddKeyValueEntry(UVerticalBox* Container, const FText& Label, const FText& Value, FName AttributeId = NAME_None);
 	void AddAffixEntry(const FUmbraTooltipAffixDisplayData& Data);
 	void AddFullTextEntry(UVerticalBox* Container, const FText& Text, EUmbraTooltipRowStyle Style);
 	void AddScalingEntry(UUniformGridPanel* Panel, const FText& Attribute, const FText& Grade, int32 Index);
@@ -117,3 +119,4 @@ private:
 	bool bQualityBackgroundCaptured = false;
 	bool bSlotBackgroundCaptured = false;
 };
+

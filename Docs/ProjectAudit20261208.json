@@ -1,0 +1,1538 @@
+{
+  "date": "2026-12-08",
+  "scope": "Current Umbra workspace; filesystem, source/script structure, documentation links, LFS attributes, UE registry; not exhaustive manual code/asset review",
+  "removed_logical_bytes": 18801997968.0,
+  "removed_file_count": 5733,
+  "cleanup": [
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\DerivedDataCache",
+      "files": 959,
+      "bytes": 3764913820.0,
+      "reason": "Reproducible build or cache output",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Intermediate\\Build",
+      "files": 2190,
+      "bytes": 6807211300.0,
+      "reason": "Reproducible build or cache output",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\__pycache__",
+      "files": 39,
+      "bytes": 419558.0,
+      "reason": "Reproducible build or cache output",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\EquipmentImport\\__pycache__",
+      "files": 17,
+      "bytes": 197844.0,
+      "reason": "Reproducible build or cache output",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\tests\\__pycache__",
+      "files": 1,
+      "bytes": 17705.0,
+      "reason": "Reproducible build or cache output",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\files.txt",
+      "files": 1,
+      "bytes": 59665.0,
+      "reason": "Obsolete inventory, generated upgrade report, or stray non-build header copy",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\UpgradeLog.htm",
+      "files": 1,
+      "bytes": 62660.0,
+      "reason": "Obsolete inventory, generated upgrade report, or stray non-build header copy",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\ource",
+      "files": 1,
+      "bytes": 1663.0,
+      "reason": "Obsolete inventory, generated upgrade report, or stray non-build header copy",
+      "removed": true
+    }
+  ],
+  "staging_cleanup": [
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\TheDungeonsImport\\Stage",
+      "files": 2496,
+      "bytes": 8214893277.0,
+      "reason": "Completed import staging; retained original archive verified by SHA256; 1108 production packages present with no missing registry dependencies",
+      "removed": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\TheDungeonsImport\\Original",
+      "files": 28,
+      "bytes": 14220476.0,
+      "reason": "Completed import staging; retained original archive verified by SHA256; 1108 production packages present with no missing registry dependencies",
+      "removed": true
+    }
+  ],
+  "retained_archive": {
+    "path": "C:\\baidunetdiskdownload\\Content.rar",
+    "bytes": 7974428401,
+    "sha256": "5CD14DA144E3A39C8E4EFC74176FCD4E4F66ADCC1A875DBFEA4F216253CC4564"
+  },
+  "file_counts": {
+    "Config": 6,
+    "Docs": 265,
+    "Scripts": 1112,
+    "Source": 497
+  },
+  "scan_errors": [
+    "[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\kfkssq\\\\Documents\\\\Unreal Projects\\\\Umbra\\\\Saved\\\\ShaderDebugInfo\\\\PCD3D_SM6\\\\M_InwardGroundReview_21aa81dc232395e4\\\\Default\\\\FLocalVertexFactory\\\\FLumenTranslucencyRadianceCacheMarkPS\\\\0_2d8445964b3cbf5f\\\\DebugHash_c3f872a7e33c4065719676d539cf001124a84c837ba35744652795432ce9c21d'",
+    "[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\kfkssq\\\\Documents\\\\Unreal Projects\\\\Umbra\\\\Saved\\\\ShaderDebugInfo\\\\PCD3D_SM6\\\\M_InwardGroundReview_21aa81dc232395e4\\\\Default\\\\FLocalVertexFactory\\\\FRayTracingDecalMaterialCHS_AHS\\\\0_2d8445964b3cbf5f\\\\DebugHash_9ebc1dd3d1749c17e339e6097fb06329f4147105a98f1c1e41db9601bf588f03'",
+    "[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\kfkssq\\\\Documents\\\\Unreal Projects\\\\Umbra\\\\Saved\\\\ShaderDebugInfo\\\\PCD3D_SM6\\\\M_InwardGroundReview_21aa81dc232395e4\\\\Default\\\\FLocalVertexFactory\\\\TBasePassPSFNoLightMapPolicy\\\\1_2d8445964b3cbf5f\\\\DebugHash_b0fb5d6e3b4156c529c4bfe0b96e57fc0167b0a39f3046b2874dcc41e4f612be'",
+    "[WinError 3] 系统找不到指定的路径。: 'C:\\\\Users\\\\kfkssq\\\\Documents\\\\Unreal Projects\\\\Umbra\\\\Saved\\\\ShaderDebugInfo\\\\PCD3D_SM6\\\\M_InwardGroundReview_21aa81dc232395e4\\\\Default\\\\FLocalVertexFactory\\\\TBasePassPSFSelfShadowedTranslucencyPolicy\\\\0_2d8445964b3cbf5f\\\\DebugHash_036f341893abec4782c24fe01d0d8c0090ea064c8ee79856d19037b1c1d6cd30'"
+  ],
+  "retained_junctions": [
+    {
+      "path": "Saved\\DamageBucketsValidation\\Content",
+      "target": "\\\\?\\C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content"
+    },
+    {
+      "path": "Saved\\DerivedStatsValidation\\Content",
+      "target": "\\\\?\\C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content"
+    },
+    {
+      "path": "Saved\\PreviewRegression-20260929\\Content",
+      "target": "\\\\?\\C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content"
+    }
+  ],
+  "asset_packages": 32549,
+  "root_reachable_packages": 20518,
+  "vendor_candidates_not_deleted": 12031,
+  "vendor_candidate_bytes_not_deleted": 9774142102,
+  "lfs": {
+    "asset_files": 32549,
+    "non_lfs": []
+  },
+  "registry_health": {
+    "missing_game_dependencies": {
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/HitReact_Front": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Skeleton": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Blendspaces/IdleToRun_A_Combat": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_JogFwd": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/Barbar/Materials/ShockWaveEnergy/MI_Refraction_Inst": [
+        "/Game/Test/03/CurveAtlas"
+      ],
+      "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Physics": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_CylShadows": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget": [
+        "/Game/DemoTemplate/_Core/MI_Intro_Colorway"
+      ],
+      "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Death_A": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_MainMenu": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_MainMenu"
+      ],
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "/Game/Asset/Vefects/Free_Fire/Demo/Materials/MI_GridMetrics": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Characters/Rogue/Meshes/PA_SparrowClothBody": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Options": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Options"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero"
+      ],
+      "/Game/Asset/BlinkAndDashVFX/Materials/Shared/MI_VFX_Flare": [
+        "/Game/BlinkFX/Textures/FINAL/324"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Attack_A": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp": [
+        "/Game/Master/Assets/Texture/AsanoTexture/t_001"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Combat_JogFwd": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar"
+      ],
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Materials/M_Sparrow_Tough_Armor": [
+        "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Textures/Chinese_TraditionFlower_Partten"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Bag": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Bag"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor": [
+        "/Game/SlashTrail/Resource/mesh/ice_twist"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/Vefects/Level_Up_VFX/Demo/Materials/MI_GridMetrics": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Dynamics": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_Idle": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner": [
+        "/Game/MagicAbilitiesVol2/Blueprints/BP_Niagara_Respawner"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_Health": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_Health"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    "redirectors": [
+      "/Game/Items/Armor/DA_Armor_1730_Hands",
+      "/Game/ParagonSparrow/Characters/Global/MaterialLayers/Metal/T_Kurohane_Metal_Tiling_D",
+      "/Game/UI/CharacterMenu/WBP_AttributeMenu"
+    ]
+  },
+  "validation": {
+    "python_pipeline_tests": 9,
+    "python_import_tests": 55,
+    "build": {
+      "result": "Succeeded",
+      "target": "UmbraEditor Win64 Development",
+      "engine": "5.8.2",
+      "actions": 179,
+      "seconds": 358.47
+    },
+    "automation": {
+      "succeeded": 104,
+      "succeededWithWarnings": 7,
+      "failed": 13,
+      "notRun": 0,
+      "inProcess": 0,
+      "totalDuration": 737.9115600585938,
+      "mode": "NullRHI editor",
+      "process_exit_code": 0,
+      "failures": [
+        {
+          "test": "Umbra.Attributes.DebugInputAndWidget",
+          "errors": 1,
+          "messages": [
+            "Expected 'Enemy Health updates by delegate' to be 90.000000, but it was 100.000000 and outside tolerance 0.000100."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraAttributeDebugInputTests.cpp:70"
+          ]
+        },
+        {
+          "test": "Umbra.Combat.EnemyDefenses",
+          "errors": 2,
+          "messages": [
+            "Expected 'Exact breaking hit can freeze' to be true.",
+            "Expected 'Overflow hit admits elemental status' to be true."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraEnemyDefenseTests.cpp:72",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraEnemyDefenseTests.cpp:73"
+          ]
+        },
+        {
+          "test": "Umbra.Items.Generation.ProductionAssets",
+          "errors": 14056,
+          "messages": [
+            "Expected 'Armor/shield excludes offensive affixes' to be true."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraProductionLootTests.cpp:199"
+          ]
+        },
+        {
+          "test": "Umbra.Items.RandomBaseline.TransferAndEffects",
+          "errors": 6,
+          "messages": [
+            "Interrupted consume triggers rollback: The two values are not equal.",
+            "Expected 'Rollback preserves complete inventory instance' to be true.",
+            "Expected 'Rollback removes equipped copy' to be false.",
+            "Expected 'Rollback removes GE' to be 0, but it was 1.",
+            "Expected 'Rollback restores strength' to be 0.000000, but it was 10.000000 and outside tolerance 0.000100.",
+            "Equip complete instance: The two values are not equal."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:220",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:223",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:224",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:225",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:226",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraRandomEquipmentBaselineTests.cpp:228"
+          ]
+        },
+        {
+          "test": "Umbra.Items.Tooltip.Classification",
+          "errors": 4,
+          "messages": [
+            "Expected 'All concrete types localized' to be \"武器 · 双手剑\", but it was \"武器 · 重剑\".",
+            "Expected 'All concrete types localized' to be \"武器 · 双手斧\", but it was \"武器 · 重斧\".",
+            "Expected 'All concrete types localized' to be \"武器 · 双手锤\", but it was \"武器 · 重锤\".",
+            "Legacy type Unknown: The two values are not equal."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraItemTooltipUITests.cpp:45",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraItemTooltipUITests.cpp:82"
+          ]
+        },
+        {
+          "test": "Umbra.Loot.Armor1730Definitions",
+          "errors": 5,
+          "messages": [
+            "Expected 'No affixes' to be true.",
+            "Expected 'No primary requirement' to be 0.000000, but it was 10.000000 and outside tolerance 0.000100."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraArmorLootTests.cpp:53"
+          ]
+        },
+        {
+          "test": "Umbra.UI.CombatInfo.LiveBinding",
+          "errors": 1,
+          "messages": [
+            "Expected 'Crit is A fraction' to be true."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraCombatBindingTests.cpp:118"
+          ]
+        },
+        {
+          "test": "Umbra.UI.Equipment.PreviewLifecycle",
+          "errors": 3,
+          "messages": [
+            "Writes the authored full-body RT directly: The two values are not equal.",
+            "Closing retains RT assignment: The two values are not equal.",
+            "Expected 'Cannot overwrite another capture's RT' to be false."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraEquipmentTests.cpp:137",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraEquipmentTests.cpp:144",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraEquipmentTests.cpp:153"
+          ]
+        },
+        {
+          "test": "Umbra.UI.Items.TooltipHover",
+          "errors": 1,
+          "messages": [
+            "Replacement GUID same cell: The two values are not equal."
+          ],
+          "locations": [
+            "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Core\\Public\\Misc\\AutomationTest.h:2190"
+          ]
+        },
+        {
+          "test": "Umbra.UI.Items.TooltipLayoutStability",
+          "errors": 13,
+          "messages": [
+            "Expected 'Sword and mace have the same painted icon scale in the same viewport' to be true."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraItemTooltipUITests.cpp:408"
+          ]
+        },
+        {
+          "test": "Umbra.UI.Items.TooltipLifecycle",
+          "errors": 2,
+          "messages": [
+            "Expected 'Independent defense rows' to be 1, but it was 2.",
+            "Expected 'Defense appears outside affixes' to be 1, but it was 2."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraItemTooltipUITests.cpp:184",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraItemTooltipUITests.cpp:225"
+          ]
+        },
+        {
+          "test": "Umbra.UI.Items.TooltipTitleColor",
+          "errors": 2,
+          "messages": [
+            "Expected 'Title follows red rarity' to be (R=1.000000,G=0.000000,B=0.000000,A=1.000000), but it was (R=1.000000,G=1.000000,B=1.000000,A=1.000000).",
+            "Expected 'Reused title follows green rarity' to be (R=0.000000,G=1.000000,B=0.000000,A=1.000000), but it was (R=1.000000,G=1.000000,B=1.000000,A=1.000000)."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraWorldItemInteractionTests.cpp:229",
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraWorldItemInteractionTests.cpp:233"
+          ]
+        },
+        {
+          "test": "Umbra.UI.WorldPresentation",
+          "errors": 1,
+          "messages": [
+            "Expected 'Run in PIE or standalone game with a viewport' to be not null."
+          ],
+          "locations": [
+            "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Source\\Umbra\\Tests\\UmbraWorldPresentationTests.cpp:33"
+          ]
+        }
+      ]
+    },
+    "pie": {
+      "map": "/Game/Maps/L_Prototype",
+      "status": "passed",
+      "player_class": "BP_UmbraPlayerCharacter_C",
+      "observed_seconds": 8.0,
+      "error": "",
+      "mode": "NullRHI, nosound; no rendering or input validation",
+      "startup_condition_failed_log_lines": 13
+    },
+    "retest": {
+      "succeeded": 0,
+      "succeededWithWarnings": 0,
+      "failed": 4,
+      "notRun": 0,
+      "totalDuration": 33.33525466918945,
+      "process_exit_code": 0,
+      "tests": [
+        {
+          "fullTestPath": "Umbra.Attributes.DebugInputAndWidget",
+          "state": "Fail",
+          "duration": 0.23011140525341034,
+          "errors": 1
+        },
+        {
+          "fullTestPath": "Umbra.Combat.EnemyDefenses",
+          "state": "Fail",
+          "duration": 0.027998201549053192,
+          "errors": 2
+        },
+        {
+          "fullTestPath": "Umbra.Items.Generation.ProductionAssets",
+          "state": "Fail",
+          "duration": 33.02266311645508,
+          "errors": 14056
+        },
+        {
+          "fullTestPath": "Umbra.Items.RandomBaseline.TransferAndEffects",
+          "state": "Fail",
+          "duration": 0.054480597376823425,
+          "errors": 6
+        }
+      ]
+    },
+    "rendered_retest": {
+      "succeeded": 0,
+      "succeededWithWarnings": 0,
+      "failed": 9,
+      "notRun": 0,
+      "totalDuration": 1.3821358680725098,
+      "note": "Rendered editor: automation framework tore down PIE before tests; WorldPresentation still lacks game world in this pass.",
+      "tests": [
+        {
+          "fullTestPath": "Umbra.Items.Tooltip.Classification",
+          "state": "Fail",
+          "duration": 0.15084730088710785,
+          "errors": 4
+        },
+        {
+          "fullTestPath": "Umbra.Loot.Armor1730Definitions",
+          "state": "Fail",
+          "duration": 0.47305259108543396,
+          "errors": 5
+        },
+        {
+          "fullTestPath": "Umbra.UI.CombatInfo.LiveBinding",
+          "state": "Fail",
+          "duration": 0.022257599979639053,
+          "errors": 1
+        },
+        {
+          "fullTestPath": "Umbra.UI.Equipment.PreviewLifecycle",
+          "state": "Fail",
+          "duration": 0.023659396916627884,
+          "errors": 3
+        },
+        {
+          "fullTestPath": "Umbra.UI.Items.TooltipHover",
+          "state": "Fail",
+          "duration": 0.06961129605770111,
+          "errors": 1
+        },
+        {
+          "fullTestPath": "Umbra.UI.Items.TooltipLayoutStability",
+          "state": "Fail",
+          "duration": 0.5914443135261536,
+          "errors": 13
+        },
+        {
+          "fullTestPath": "Umbra.UI.Items.TooltipLifecycle",
+          "state": "Fail",
+          "duration": 0.022876501083374023,
+          "errors": 2
+        },
+        {
+          "fullTestPath": "Umbra.UI.Items.TooltipTitleColor",
+          "state": "Fail",
+          "duration": 0.019619502127170563,
+          "errors": 2
+        },
+        {
+          "fullTestPath": "Umbra.UI.WorldPresentation",
+          "state": "Fail",
+          "duration": 0.008767399936914444,
+          "errors": 1
+        }
+      ]
+    },
+    "world_presentation_standalone": {
+      "succeeded": 1,
+      "succeededWithWarnings": 0,
+      "failed": 0,
+      "notRun": 0,
+      "totalDuration": 0.022599201649427414,
+      "mode": "Rendered offscreen standalone -game, 1280x720, DPI 0.666"
+    },
+    "combined_unique_tests": {
+      "total": 124,
+      "passed_across_suitable_environments": 112,
+      "reproduced_failures": 12,
+      "note": "Not a single all-green batch; full NullRHI run had 13 failures, WorldPresentation passed in required rendered standalone environment."
+    }
+  },
+  "dependency_types": [
+    {
+      "package": "/Game/Asset/Barbar/Materials/ShockWaveEnergy/MI_Refraction_Inst",
+      "missing": [
+        "/Game/Test/03/CurveAtlas"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Test/03/CurveAtlas"
+      ],
+      "searchable": [
+        "/Game/Test/03/CurveAtlas"
+      ]
+    },
+    {
+      "package": "/Game/Asset/BlinkAndDashVFX/Materials/Shared/MI_VFX_Flare",
+      "missing": [
+        "/Game/BlinkFX/Textures/FINAL/324"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/BlinkFX/Textures/FINAL/324"
+      ],
+      "searchable": [
+        "/Game/BlinkFX/Textures/FINAL/324"
+      ]
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp",
+      "missing": [
+        "/Game/Master/Assets/Texture/AsanoTexture/t_001"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Master/Assets/Texture/AsanoTexture/t_001"
+      ],
+      "searchable": [
+        "/Game/Master/Assets/Texture/AsanoTexture/t_001"
+      ]
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4",
+      "missing": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "searchable": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ]
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5",
+      "missing": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ],
+      "searchable": [
+        "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+      ]
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor",
+      "missing": [
+        "/Game/SlashTrail/Resource/mesh/ice_twist"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/SlashTrail/Resource/mesh/ice_twist"
+      ],
+      "searchable": [
+        "/Game/SlashTrail/Resource/mesh/ice_twist"
+      ]
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner",
+      "missing": [
+        "/Game/MagicAbilitiesVol2/Blueprints/BP_Niagara_Respawner"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/MagicAbilitiesVol2/Blueprints/BP_Niagara_Respawner"
+      ],
+      "searchable": [
+        "/Game/MagicAbilitiesVol2/Blueprints/BP_Niagara_Respawner"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+      "missing": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ]
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ]
+    },
+    {
+      "package": "/Game/Asset/Vefects/Free_Fire/Demo/Materials/MI_GridMetrics",
+      "missing": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "searchable": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ]
+    },
+    {
+      "package": "/Game/Asset/Vefects/Level_Up_VFX/Demo/Materials/MI_GridMetrics",
+      "missing": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ],
+      "searchable": [
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+        "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Bag",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Bag"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Bag"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Bag"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_Health",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_Health"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_Health"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_Health"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_MainMenu",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_MainMenu"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_MainMenu"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_MainMenu"
+      ]
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Options",
+      "missing": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Options"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Options"
+      ],
+      "searchable": [
+        "/Game/Assets/ClassicRPGUI/Widgets/WB_Options"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU",
+      "missing": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+      "missing": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02",
+      "missing": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03",
+      "missing": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack",
+      "missing": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump",
+      "missing": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ],
+      "searchable": [
+        "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny"
+      ]
+    },
+    {
+      "package": "/Game/Characters/Rogue/Meshes/PA_SparrowClothBody",
+      "missing": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ]
+    },
+    {
+      "package": "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget",
+      "missing": [
+        "/Game/DemoTemplate/_Core/MI_Intro_Colorway"
+      ],
+      "hard": [
+        "/Game/DemoTemplate/_Core/MI_Intro_Colorway"
+      ],
+      "soft": [],
+      "searchable": [
+        "/Game/DemoTemplate/_Core/MI_Intro_Colorway"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Attack_A",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Blendspaces/IdleToRun_A_Combat",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Combat_JogFwd",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Death_A",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/HitReact_Front",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_Idle",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_JogFwd",
+      "missing": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ],
+      "searchable": [
+        "/Game/Characters/Minions/LaneMinions/Meshes/Melee/Minion_Lane_Melee_Dawn"
+      ]
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_CylShadows",
+      "missing": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ]
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Dynamics",
+      "missing": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ]
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Physics",
+      "missing": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ]
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Skeleton",
+      "missing": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ],
+      "searchable": [
+        "/Game/Characters/Heroes/Sparrow/Meshes/Sparrow"
+      ]
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Materials/M_Sparrow_Tough_Armor",
+      "missing": [
+        "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Textures/Chinese_TraditionFlower_Partten"
+      ],
+      "hard": [],
+      "soft": [
+        "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Textures/Chinese_TraditionFlower_Partten"
+      ],
+      "searchable": [
+        "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Textures/Chinese_TraditionFlower_Partten"
+      ]
+    }
+  ],
+  "long_path_rechecks": [
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ShaderDebugInfo\\PCD3D_SM6\\M_InwardGroundReview_21aa81dc232395e4\\Default\\FLocalVertexFactory\\FLumenTranslucencyRadianceCacheMarkPS\\0_2d8445964b3cbf5f\\DebugHash_c3f872a7e33c4065719676d539cf001124a84c837ba35744652795432ce9c21d",
+      "bytes": 0,
+      "resolved_with_extended_path": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ShaderDebugInfo\\PCD3D_SM6\\M_InwardGroundReview_21aa81dc232395e4\\Default\\FLocalVertexFactory\\FRayTracingDecalMaterialCHS_AHS\\0_2d8445964b3cbf5f\\DebugHash_9ebc1dd3d1749c17e339e6097fb06329f4147105a98f1c1e41db9601bf588f03",
+      "bytes": 0,
+      "resolved_with_extended_path": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ShaderDebugInfo\\PCD3D_SM6\\M_InwardGroundReview_21aa81dc232395e4\\Default\\FLocalVertexFactory\\TBasePassPSFNoLightMapPolicy\\1_2d8445964b3cbf5f\\DebugHash_b0fb5d6e3b4156c529c4bfe0b96e57fc0167b0a39f3046b2874dcc41e4f612be",
+      "bytes": 0,
+      "resolved_with_extended_path": true
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ShaderDebugInfo\\PCD3D_SM6\\M_InwardGroundReview_21aa81dc232395e4\\Default\\FLocalVertexFactory\\TBasePassPSFSelfShadowedTranslucencyPolicy\\0_2d8445964b3cbf5f\\DebugHash_036f341893abec4782c24fe01d0d8c0090ea064c8ee79856d19037b1c1d6cd30",
+      "bytes": 0,
+      "resolved_with_extended_path": true
+    }
+  ],
+  "cleanup_net": {
+    "scope": "Only cleanup targets and retained root-file recovery; excludes new audit reports and unrelated filesystem changes; logical bytes not physical free-space delta",
+    "targets": [
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\DerivedDataCache",
+        "before": 3764913820,
+        "after": 1627828
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Intermediate\\Build",
+        "before": 6807211300,
+        "after": 3470195285
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\__pycache__",
+        "before": 419558,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\EquipmentImport\\__pycache__",
+        "before": 197844,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Scripts\\tests\\__pycache__",
+        "before": 17705,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\files.txt",
+        "before": 59665,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\UpgradeLog.htm",
+        "before": 62660,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\ource",
+        "before": 1663,
+        "after": 0
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\TheDungeonsImport\\Stage",
+        "before": 8214893277,
+        "after": 0,
+        "absent": true
+      },
+      {
+        "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\TheDungeonsImport\\Original",
+        "before": 14220476,
+        "after": 0,
+        "absent": true
+      }
+    ],
+    "recovery_bytes": 123988,
+    "net_reduction_bytes": 15330050867
+  }
+}

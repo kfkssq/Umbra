@@ -19,6 +19,19 @@ AUmbraDirectionalSkillEffect::AUmbraDirectionalSkillEffect()
 void AUmbraDirectionalSkillEffect::Initialize(const UUmbraSweepDefinition* Data,AActor* Caster,FVector Origin,FVector Forward,bool bDamage)
 {
     Definition=Data; Source=Caster; CastOrigin=Origin; Direction=Forward.GetSafeNormal2D(); bApplyDamage=bDamage;
+    if (bDamage)
+    {
+        FUmbraDamageRequest Capture(EUmbraDamageSource::Skill);
+        Capture.Config.Typed.Model=EUmbraDamageModel::ExplicitChannels;
+        if (UmbraDamage::CaptureOffense(UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Caster),Capture))
+        {
+            ReactionCast.bReactionOffenseCaptured=true;
+            ReactionCast.ReactionAP=Capture.CapturedAP;
+            ReactionCast.ReactionAttackerLevel=Capture.CapturedLevel;
+            ReactionCast.ReactionSourceTags=Capture.CapturedSourceTags;
+            ReactionCast.ReactionBonuses=Capture.CapturedBonuses;
+        }
+    }
     FVector Ground=Origin;
     if (const auto* C=Cast<ACharacter>(Caster)) Ground.Z-=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     SetActorLocation(Ground+FVector(0,0,8)); SetActorRotation(FRotator(-90,0,0));
@@ -65,8 +78,9 @@ void AUmbraDirectionalSkillEffect::Tick(float DeltaSeconds)
             FHitResult Blocker;
             if (GetWorld()->LineTraceSingleByObjectType(Blocker,CastOrigin+FVector(0,0,50),
                 Target->GetActorLocation()+FVector(0,0,50),WorldGeometry,Query) && Blocker.GetActor()!=Target) continue;
-            FUmbraDamageRequest Request(EUmbraDamageSource::Skill);
+            FUmbraDamageRequest Request(EUmbraDamageSource::Skill); Request.SkillDefinition=Definition;
             Request.Config=Definition->Damage; Request.EffectClass=Definition->DamageEffect; Request.Level=1.f;
+            Request.SkillDamage=ReactionCast;
             if (ASC && UmbraDamage::Apply(ASC,UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target),Request))
             {
                 HitActors.Add(Target);

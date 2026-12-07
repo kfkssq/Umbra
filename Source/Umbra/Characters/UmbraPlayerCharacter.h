@@ -52,14 +52,31 @@ public:
 	/** Applies movement input toward a world-space location. */
 	void MoveTowardWorldLocation(const FVector& WorldLocation);
 
+	/** Per-hero opt-in for coasting to a ground-click target with separate braking friction. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Movement|Auto Move")
+	bool bUsePredictiveAutoMoveBraking = false;
+
 	/** Gives one attack instance exclusive stationary-facing ownership. */
-	void BeginPrimaryAttackFacing(uint32 AttackInstanceId, const FVector& WorldLocation);
+	void BeginPrimaryAttackFacing(uint32 AttackInstanceId, const FVector& WorldLocation, float WindupSeconds = 0.f);
+    /** Opt-in only: finish the turn within the captured windup; zero preserves existing heroes. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Animation|Attack", meta=(ClampMin="0", Units="s"))
+    float PrimaryAttackTurnDuration = 0.f;
 
 	/** Returns facing to CharacterMovement without changing the actor's current rotation. */
 	void EndPrimaryAttackFacing(uint32 AttackInstanceId);
+    void BeginMobileCastFacing(const FVector& Point, AActor* Target = nullptr);
+    // A completed volley can enter the next draw during the authored hold window.
+    double BowReadyUntil = 0.;
+    double WaveReadyUntil = 0.;
+    UFUNCTION(BlueprintPure, Category="Animation") bool IsMobileWavePresentation() const;
+    UFUNCTION(BlueprintPure, Category="Animation") bool IsCoreBowPresentation() const;
+    UFUNCTION(BlueprintPure, Category="Animation") float GetBowMovementDirection() const { return BowMovementDirection; }
+    float BowMovementDirection = 0.f;
+    void EndMobileCastFacing();
+    FVector GetMobileCastFacingPoint() const { return MobileCastFacingPoint; }
 
 	/** Maximum two-dimensional distance at which a basic attack may begin. */
-	float GetPrimaryAttackRange() const { return PrimaryAttackRange; }
+	float GetPrimaryAttackRange() const;
 	bool IsTargetInPrimaryAttackRange(const AActor* TargetActor, float ExtraTolerance = 0.f) const;
 
 	/**
@@ -68,6 +85,9 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Animation|Locomotion")
 	float GetLocomotionAnimationPlayRate() const;
+	UFUNCTION(BlueprintPure, Category="Animation|Locomotion") float GetCastMovementDirection() const;
+	UFUNCTION(BlueprintPure, Category="Animation|Locomotion") float GetCastMovementPlayRate() const;
+	UFUNCTION(BlueprintPure, Category="Animation|Locomotion") bool UseDirectionalCastLocomotion() const;
 
 	/** Returns the movement-facing yaw rate for a given MoveSpeed without changing the character. */
 	UFUNCTION(BlueprintPure, Category = "Movement|Rotation")
@@ -126,12 +146,18 @@ protected:
 	/** Maximum two-dimensional distance to the selected target before attacking. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Basic Attack", meta = (ClampMin = "0.0", UIMin = "0.0"))
 	float PrimaryAttackRange = 200.0f;
+    /** Ranged characters seek a clear firing line instead of firing repeatedly through cover. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Basic Attack") bool bRequirePrimaryAttackSight = false;
 
 	/** MaxWalkSpeed at which locomotion start/stop animations play at their authored 1x rate. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Animation|Locomotion",
 		meta = (ClampMin = "1.0", UIMin = "1.0", Units = "cm/s",
 			ToolTip = "Set this to the movement speed for which the locomotion clips were authored."))
 	float LocomotionAnimationReferenceSpeed = 500.f;
+
+    /** Optional core-bow cycle calibration in cm/s: forward, sideways, backward. Zero keeps legacy pacing. */
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Animation|Locomotion")
+    FVector BowLocomotionReferenceSpeeds = FVector::ZeroVector;
 
 	/** Lower safety bound applied to the Anim Blueprint locomotion play-rate output. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Animation|Locomotion",
@@ -172,6 +198,13 @@ private:
 	void InitializeAbilitySystem();
 
 	uint32 PrimaryAttackFacingInstanceId = 0;
+    float AttackTurnStartYaw = 0.f;
+    float AttackTurnTargetYaw = 0.f;
+    float AttackTurnElapsed = 0.f;
+    float AttackTurnDuration = 0.f;
+    UPROPERTY(Replicated) bool bMobileCastFacing = false;
+    UPROPERTY(Replicated) TObjectPtr<AActor> MobileCastFacingActor;
+    UPROPERTY(Replicated) FVector MobileCastFacingPoint = FVector::ZeroVector;
 	bool bMovementEnabled = true;
 	bool bContinuePrimaryAttack = false;
 	TWeakObjectPtr<AActor> PrimaryAttackTarget;

@@ -1,4 +1,5 @@
 #include "Items/UmbraItemTooltipData.h"
+#include "Items/UmbraUpgradeRules.h"
 #include "Items/UmbraItemGeneration.h"
 #include "Equipment/UmbraEquipmentEffect.h"
 #include "UI/Combat/UmbraCombatStatData.h"
@@ -29,7 +30,7 @@ FText UmbraTooltipFormatting::DamageName(EUmbraWeaponDamageType Type)
 	switch (Type)
 	{
 	case EUmbraWeaponDamageType::Slashing: return LOCTEXT("Slashing", "斩击");
-	case EUmbraWeaponDamageType::Blunt: return LOCTEXT("Blunt", "打击");
+	case EUmbraWeaponDamageType::Blunt: return LOCTEXT("Blunt", "钝击");
 	case EUmbraWeaponDamageType::Piercing: return LOCTEXT("Piercing", "穿刺");
 	case EUmbraWeaponDamageType::Fire: return LOCTEXT("Fire", "火焰");
 	case EUmbraWeaponDamageType::Lightning: return LOCTEXT("Lightning", "闪电");
@@ -43,6 +44,17 @@ FText UmbraTooltipFormatting::DamageName(EUmbraWeaponDamageType Type)
 
 FText UmbraTooltipFormatting::StatName(FName Id)
 {
+	if (Id == TEXT("HealthRegen")) return LOCTEXT("HealthRegen", "生命恢复");
+	if (Id == TEXT("ResourceRegen")) return LOCTEXT("ResourceRegen", "资源恢复");
+	if (Id == TEXT("AbilityHaste")) return LOCTEXT("AbilityHaste", "技能急速");
+	if (Id == TEXT("Thorn")) return LOCTEXT("Thorn", "荆棘");
+	if (Id == TEXT("DodgeChance")) return LOCTEXT("DodgeChance", "闪避率");
+	if (Id == TEXT("BlockChance")) return LOCTEXT("BlockChance", "格挡率");
+	if (Id == TEXT("BlockReduction")) return LOCTEXT("BlockReduction", "格挡减伤");
+	if (Id == TEXT("ShieldStrength")) return LOCTEXT("ShieldStrength", "护盾强度");
+	if (Id == TEXT("HealingBonus")) return LOCTEXT("HealingBonus", "治疗加成");
+	if (Id == TEXT("ShieldGeneration")) return LOCTEXT("ShieldGeneration", "护盾生成加成");
+	if (Id == TEXT("LuckyHitChance")) return LOCTEXT("LuckyHitChance", "幸运一击几率");
 	if (Id == TEXT("Strength")) return LOCTEXT("Strength", "力量");
 	if (Id == TEXT("Dexterity")) return LOCTEXT("Dexterity", "敏捷");
 	if (Id == TEXT("Intelligence")) return LOCTEXT("Intelligence", "智力");
@@ -50,9 +62,15 @@ FText UmbraTooltipFormatting::StatName(FName Id)
 	if (Id == TEXT("MaxHealth")) return LOCTEXT("MaxHealth", "最大生命");
 	if (Id == TEXT("MaxResource")) return LOCTEXT("MaxResource", "最大资源");
 	if (Id == TEXT("AttackSpeed")) return LOCTEXT("AttackSpeed", "攻击速度");
+	if (Id == TEXT("BaseAttackRate")) return LOCTEXT("BaseAttackRate", "基础攻速（次/秒）");
 	if (Id == TEXT("CriticalChance")) return LOCTEXT("CriticalChance", "暴击率");
 	if (Id == TEXT("Armor")) return LOCTEXT("Armor", "护甲");
 	if (Id == TEXT("MagicResistance")) return LOCTEXT("MagicResistance", "魔法抗性");
+	if (Id == TEXT("AttackPowerBonus")) return LOCTEXT("AttackPowerBonus", "攻击力");
+	if (Id == TEXT("AbilityPowerBonus")) return LOCTEXT("AbilityPowerBonus", "法强");
+	if (Id == TEXT("MoveSpeedBonus")) return LOCTEXT("MoveSpeedBonus", "移动速度");
+	if (Id == TEXT("CooldownReduction")) return LOCTEXT("CooldownReduction", "冷却缩减");
+	if (Id == TEXT("ResourceCostReduction")) return LOCTEXT("ResourceCostReduction", "资源消耗降低");
 	if (Id == TEXT("MoveSpeed")) return LOCTEXT("MoveSpeed", "移动速度");
 	for (uint8 Index = 0; Index < 9; ++Index)
 	{
@@ -136,17 +154,46 @@ namespace
 		{
 			const auto Stat = Identity.Attribute;
 			Line.StatId = FName(*StaticEnum<EUmbraEquipmentAffixStat>()->GetNameStringByValue(int64(Stat)));
-			Line.Unit = Stat == EUmbraEquipmentAffixStat::AttackSpeed || Stat == EUmbraEquipmentAffixStat::CriticalChance ? EUmbraTooltipUnit::Percent
+			Line.Unit = Stat == EUmbraEquipmentAffixStat::AttackSpeed || Stat == EUmbraEquipmentAffixStat::CriticalChance || Stat == EUmbraEquipmentAffixStat::DodgeChance || Stat == EUmbraEquipmentAffixStat::BlockChance || Stat == EUmbraEquipmentAffixStat::BlockReduction || Stat == EUmbraEquipmentAffixStat::ShieldStrength || Stat == EUmbraEquipmentAffixStat::HealingBonus || Stat == EUmbraEquipmentAffixStat::ShieldGeneration || Stat == EUmbraEquipmentAffixStat::LuckyHitChance || Stat == EUmbraEquipmentAffixStat::AttackPowerBonus || Stat == EUmbraEquipmentAffixStat::AbilityPowerBonus || Stat == EUmbraEquipmentAffixStat::MoveSpeedBonus || Stat == EUmbraEquipmentAffixStat::CooldownReduction || Stat == EUmbraEquipmentAffixStat::ResourceCostReduction ? EUmbraTooltipUnit::Percent
 				: Stat == EUmbraEquipmentAffixStat::MoveSpeed ? EUmbraTooltipUnit::CentimetersPerSecond
-				: Stat >= EUmbraEquipmentAffixStat::SlashingResistance ? EUmbraTooltipUnit::Rating : EUmbraTooltipUnit::Points;
+				: (Stat >= EUmbraEquipmentAffixStat::SlashingResistance && Stat <= EUmbraEquipmentAffixStat::ShadowResistance) || Stat == EUmbraEquipmentAffixStat::AbilityHaste ? EUmbraTooltipUnit::Rating : EUmbraTooltipUnit::Points;
 		}
+		if (Identity.SchoolBudgetGroup.ToString().StartsWith(TEXT("BalanceV1.Resistance"))) Line.Unit = EUmbraTooltipUnit::Percent;
 		Line.Text = bPreview ? FText::GetEmpty() : UmbraTooltipFormatting::Format(Line);
 	}
 	bool ReadInstance(FUmbraItemTooltipData& Out, const FUmbraItemInstance& Instance)
 	{
 		if (!Instance.IsValid()) return false;
 		Out.ItemLevel = Instance.GetItemLevel();
+		// Currency tooltips appraise the displayed stack; trade pricing remains per unit.
+		Out.GoldValue = Instance.Definition->DefinitionId == TEXT("Currency.Gold") ? Instance.Quantity : Instance.GetGoldValue();
 		Out.RequiredLevel = Out.ItemLevel;
+		for (auto& Line : Out.Stats)
+		{
+			if (Line.Source == EUmbraTooltipStatSource::Intrinsic && Line.StatId == TEXT("Armor"))
+			{ Line.RawValue = Instance.GetIntrinsicArmor(); Line.Text = UmbraTooltipFormatting::Format(Line); }
+			if (Line.Source == EUmbraTooltipStatSource::Intrinsic && Line.StatId == TEXT("MagicResistance"))
+			{ Line.RawValue = Instance.GetIntrinsicMagicResistance(); Line.Text = UmbraTooltipFormatting::Format(Line); }
+		}
+		// Fixed affixes share the same effective values as the equipment GE.
+        for (auto* Lines : {&Out.Stats, &Out.SpecialEffectStats})
+            for (auto& Line : *Lines)
+                if (Line.Source == EUmbraTooltipStatSource::FixedAffix)
+                {
+                    if (Line.bDamageBonus) Line.RawValue = UUmbraUpgradeRules::ScaleDamage(Line.DamageBonus, Line.RawValue, Instance.GetUpgradeMultiplier());
+                    else
+                    {
+                        const int64 Stat = StaticEnum<EUmbraEquipmentAffixStat>()->GetValueByNameString(Line.StatId.ToString());
+                        if (Stat == INDEX_NONE || UUmbraUpgradeRules::Scales(EUmbraEquipmentAffixStat(Stat))) Line.RawValue *= Instance.GetUpgradeMultiplier();
+                    }
+                    if (Line.bDamageBonus) Line.DamageBonus.Magnitude = FScalableFloat(Line.RawValue);
+                    Line.Text = UmbraTooltipFormatting::Format(Line);
+                }
+        const float WeaponFactor = Instance.GetWeaponLevelFactor();
+		Out.TotalBaseDamage *= WeaponFactor;
+		Out.TotalMinBaseDamage *= WeaponFactor; Out.TotalMaxBaseDamage *= WeaponFactor;
+		for (auto& Channel : Out.DamageChannels)
+		{ Channel.MinBaseDamage *= WeaponFactor; Channel.MaxBaseDamage *= WeaponFactor; Channel.BaseDamage *= WeaponFactor; }
 		Out.DisplayName = Instance.GetDisplayName();
 		Out.Rarity = Instance.GetRarity();
 		Out.RarityColor = Instance.GetRarityColor();
@@ -161,8 +208,19 @@ namespace
 				}
 		Out.Stats.RemoveAll([](const auto& Line) { return Line.bConfigurationPreview; });
 		Out.SpecialEffectStats.RemoveAll([](const auto& Line) { return Line.bConfigurationPreview; });
-		for (const auto& Roll : Instance.RolledAffixes)
-			AddRolledLine(Out, Roll, Roll.CandidateValues, Roll.SelectedTier, Roll.Value, false);
+		for (const auto& Roll : Instance.GetEffectiveAffixes())
+		{
+			auto DisplayRoll = Roll;
+			if (Instance.Definition->GenerationProfile && Instance.Definition->GenerationProfile->Balance
+				&& Roll.Kind == EUmbraAffixKind::Attribute && Roll.Attribute >= EUmbraEquipmentAffixStat::SlashingResistance
+				&& Roll.Attribute <= EUmbraEquipmentAffixStat::ShadowResistance && !Roll.SchoolBudgetGroup.ToString().StartsWith(TEXT("BalanceV1.Resistance")))
+			{
+				DisplayRoll.SchoolBudgetGroup = TEXT("BalanceV1.Resistance.Display"); DisplayRoll.Value *= .01f;
+				for (auto& Candidate : DisplayRoll.CandidateValues) Candidate *= .01f;
+			}
+			AddRolledLine(Out, DisplayRoll, DisplayRoll.CandidateValues, DisplayRoll.SelectedTier, DisplayRoll.Value, false);
+			if (!(Roll.Kind == EUmbraAffixKind::Damage && Roll.DamageBonus.Bucket == EUmbraDamageBucket::Multiplicative)) Out.Stats.Last().AffixTierId = Roll.AffixTierId;
+		}
 		return true;
 	}
 	void AddStat(FUmbraItemTooltipData& Out, FName Id, double Value, EUmbraTooltipStatSource Source, EUmbraTooltipUnit Unit)
@@ -179,6 +237,7 @@ namespace
 	{
 		if (!Weapon) return true;
 		if (!IsValid(Weapon)) return false;
+		if (!FMath::IsFinite(Weapon->BaseAttackRate) || Weapon->BaseAttackRate < .25f || Weapon->BaseAttackRate > 3.f) return false;
 		const FUmbraScalingGradeOverride Overrides[] = {Weapon->StrengthGrade, Weapon->DexterityGrade, Weapon->IntelligenceGrade, Weapon->FaithGrade};
 		Out.Scaling.SetNum(4);
 		TSet<EUmbraWeaponDamageType> Types;
@@ -224,7 +283,7 @@ namespace
 	bool SetContext(FUmbraItemTooltipData& Out, const UUmbraEquipmentComponent* Equipment)
 	{
 		// Materials have no equip requirements, including when an equipment context is bound.
-		if (Out.ItemDefinition && Out.ItemDefinition->ItemCategory == EUmbraItemCategory::Material
+		if (Out.ItemDefinition && (Out.ItemDefinition->ItemCategory == EUmbraItemCategory::Material || Out.ItemDefinition->ItemCategory == EUmbraItemCategory::Currency)
 			&& Out.ItemDefinition->AllowedSlots.IsEmpty()) return !Out.bHasTargetSlot;
 		if (!Equipment) return true;
 		if (!IsValid(Equipment) || !Equipment->IsRegistered()) return false;
@@ -262,7 +321,9 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromDefinition(UUmbraItemDef
 	for (float Value : Definition->Requirements.ToArray()) if (!TooltipNonnegative(Value)) return Failure(EUmbraTooltipResult::InvalidDefinition);
 	for (float Value : Definition->PrimaryBonuses.ToArray()) if (!TooltipNonnegative(Value)) return Failure(EUmbraTooltipResult::InvalidDefinition);
 	for (auto Slot : Definition->GetAllowedEquipmentSlots())
-		if (!TooltipValidSlot(Slot) || (Definition->Weapon && Slot != EUmbraEquipmentSlot::MainHand)) return Failure(EUmbraTooltipResult::InvalidDefinition);
+		if (!TooltipValidSlot(Slot) || (Definition->Weapon && Slot != EUmbraEquipmentSlot::MainHand
+			&& !(Slot == EUmbraEquipmentSlot::OffHand && Definition->Weapon->Damage.bUseMultiplicativeScaling)))
+			return Failure(EUmbraTooltipResult::InvalidDefinition);
 	if (!GetDefault<UUmbraTooltipSettings>()->IsValidThresholds()) return Failure(EUmbraTooltipResult::InvalidConfiguration);
 	FUmbraItemTooltipData Out;
 	Out.ItemDefinition = Definition;
@@ -272,6 +333,9 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromDefinition(UUmbraItemDef
 	Out.ItemCategory = Definition->ItemCategory;
 	Out.WeaponType = Definition->WeaponType;
 	Out.ItemType = UmbraItemClassification::Describe(*Definition, Out.ClassificationWarnings);
+	FUmbraItemInstance ValuePreview;
+	ValuePreview.Definition = Definition;
+	Out.GoldValue = ValuePreview.GetGoldValue();
 	for (const FText& Warning : Out.ClassificationWarnings)
 		UE_LOG(LogUmbra, Warning, TEXT("Item classification %s: %s"), *Definition->GetPathName(), *Warning.ToString());
 	Out.Rarity = Definition->Rarity;
@@ -289,14 +353,15 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromDefinition(UUmbraItemDef
 	if (!ReadWeapon(Definition->Weapon, Out)) return Failure(EUmbraTooltipResult::InvalidDefinition);
 	AddStat(Out, TEXT("Armor"), Definition->Armor, EUmbraTooltipStatSource::Intrinsic, EUmbraTooltipUnit::Points);
 	AddStat(Out, TEXT("MagicResistance"), Definition->MagicResistance, EUmbraTooltipStatSource::Intrinsic, EUmbraTooltipUnit::Points);
+	if (Definition->Weapon) AddStat(Out, TEXT("BaseAttackRate"), Definition->Weapon->BaseAttackRate, EUmbraTooltipStatSource::Intrinsic, EUmbraTooltipUnit::Points);
 	const auto Primaries = Definition->PrimaryBonuses.ToArray();
 	for (int32 Index = 0; Index < 4; ++Index)
 		AddStat(Out, FName(*StaticEnum<EUmbraPrimaryAttribute>()->GetNameStringByValue(Index)), Primaries[Index], EUmbraTooltipStatSource::FixedAffix, EUmbraTooltipUnit::Points);
 	for (const auto& Affix : Definition->AttributeBonuses)
 	{
-		const auto Unit = Affix.Stat == EUmbraEquipmentAffixStat::AttackSpeed || Affix.Stat == EUmbraEquipmentAffixStat::CriticalChance ? EUmbraTooltipUnit::Percent
+		const auto Unit = Affix.Stat == EUmbraEquipmentAffixStat::AttackSpeed || Affix.Stat == EUmbraEquipmentAffixStat::CriticalChance || Affix.Stat == EUmbraEquipmentAffixStat::DodgeChance || Affix.Stat == EUmbraEquipmentAffixStat::BlockChance || Affix.Stat == EUmbraEquipmentAffixStat::BlockReduction || Affix.Stat == EUmbraEquipmentAffixStat::ShieldStrength || Affix.Stat == EUmbraEquipmentAffixStat::HealingBonus || Affix.Stat == EUmbraEquipmentAffixStat::ShieldGeneration || Affix.Stat == EUmbraEquipmentAffixStat::LuckyHitChance || Affix.Stat == EUmbraEquipmentAffixStat::AttackPowerBonus || Affix.Stat == EUmbraEquipmentAffixStat::AbilityPowerBonus || Affix.Stat == EUmbraEquipmentAffixStat::MoveSpeedBonus || Affix.Stat == EUmbraEquipmentAffixStat::CooldownReduction || Affix.Stat == EUmbraEquipmentAffixStat::ResourceCostReduction ? EUmbraTooltipUnit::Percent
 			: Affix.Stat == EUmbraEquipmentAffixStat::MoveSpeed ? EUmbraTooltipUnit::CentimetersPerSecond
-			: Affix.Stat >= EUmbraEquipmentAffixStat::SlashingResistance ? EUmbraTooltipUnit::Rating : EUmbraTooltipUnit::Points;
+			: (Affix.Stat >= EUmbraEquipmentAffixStat::SlashingResistance && Affix.Stat <= EUmbraEquipmentAffixStat::ShadowResistance) || Affix.Stat == EUmbraEquipmentAffixStat::AbilityHaste ? EUmbraTooltipUnit::Rating : EUmbraTooltipUnit::Points;
 		AddStat(Out, FName(*StaticEnum<EUmbraEquipmentAffixStat>()->GetNameStringByValue(int64(Affix.Stat))), Affix.Magnitude, EUmbraTooltipStatSource::FixedAffix, Unit);
 	}
 	for (const auto& Bonus : Definition->DamageBonuses)
@@ -305,6 +370,7 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromDefinition(UUmbraItemDef
 		Line.StatId = TEXT("DamageBonus");
 		Line.bDamageBonus = true;
 		Line.DamageBonus = Bonus;
+		Line.Source = EUmbraTooltipStatSource::FixedAffix;
 		Line.RawValue = Bonus.Magnitude.GetValueAtLevel(1.f);
 		Line.Unit = Bonus.Bucket == EUmbraDamageBucket::Additive ? EUmbraTooltipUnit::Percent : EUmbraTooltipUnit::Factor;
 		Line.Text = UmbraTooltipFormatting::Format(Line);
@@ -336,6 +402,9 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromInventory(const FUmbraIn
 	if (!ReadInstance(Out, Entry->GetInstance())) return Failure(EUmbraTooltipResult::InvalidSnapshot);
 	if (bHasTargetSlot && (!TooltipValidSlot(TargetSlot) || !Entry->Definition->CanEquipInSlot(TargetSlot))) return Failure(EUmbraTooltipResult::InvalidSlot);
 	Out.Source = EUmbraTooltipSource::Inventory;
+	if (Equipment && Equipment->SchoolRules && (Entry->Definition->ItemCategory==EUmbraItemCategory::Accessory || Entry->Definition->AllowedSlots.ContainsByPredicate([](EUmbraEquipmentSlot Slot)
+		{ return IsUmbraEquipmentSlotActive(Slot) && !IsUmbraRelicSlot(Slot); })))
+		Out.School = Equipment->SchoolRules->Resolve(Entry->GetInstance());
 	Out.InstanceId = Entry->InstanceId;
 	Out.InventorySlot = SlotIndex;
 	Out.bHasTargetSlot = bHasTargetSlot;
@@ -379,6 +448,8 @@ FUmbraItemTooltipData UUmbraItemTooltipDataBuilder::FromEquipment(const FUmbraEq
 	if (!Out.bValid) return Out;
 	if (!ReadInstance(Out, Entry->GetInstance())) return Failure(EUmbraTooltipResult::InvalidSnapshot);
 	Out.Source = EUmbraTooltipSource::Equipment;
+	if (Equipment && Equipment->SchoolRules && (!IsUmbraRelicSlot(Slot) || Entry->Definition->ItemCategory==EUmbraItemCategory::Accessory))
+		Out.School = Equipment->SchoolRules->Resolve(Entry->GetInstance());
 	Out.InstanceId = Entry->InstanceId;
 	Out.bEquipped = true;
 	Out.bHasTargetSlot = true;

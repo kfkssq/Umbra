@@ -4,6 +4,7 @@
 #include "Components/TextBlock.h"
 #include "Engine/LocalPlayer.h"
 #include "UmbraPlayerController.h"
+#include "UI/UmbraSchoolStyle.h"
 
 namespace
 {
@@ -101,6 +102,18 @@ FString UUmbraDamageNumber::FormatDamage(double Damage, bool bEnableAbbreviation
 	const double AbsoluteDamage = FMath::Abs(SafeDamage);
 	const double SafeStart = FMath::IsFinite(StartValue) && StartValue >= 1.0 ? StartValue : 1000.0;
 	const int32 SafeDecimals = FMath::Clamp(DecimalPlaces, 0, 6);
+	// Preserve fractional settled damage in the label without changing combat
+	// values. Integer formatting otherwise makes a positive DOT tick look like zero.
+	if (SafeDamage > 0.0 && SafeDamage < 1.0)
+	{
+		FNumberFormattingOptions SmallOptions;
+		SmallOptions.SetUseGrouping(false);
+		SmallOptions.SetMinimumFractionalDigits(0);
+		SmallOptions.SetMaximumFractionalDigits(2);
+		return SafeDamage < 0.01
+			? FString(TEXT("<")) + FText::AsNumber(0.01, &SmallOptions).ToString()
+			: FText::AsNumber(SafeDamage, &SmallOptions).ToString();
+	}
 
 	TArray<FUmbraDamageAbbreviationUnit> ValidUnits;
 	if (bEnableAbbreviation && AbsoluteDamage >= SafeStart)
@@ -244,10 +257,44 @@ void UUmbraDamageNumber::Start(float Damage, bool bMagical, bool bCritical, FVec
 	UpdateAnimation();
 }
 
+FVector UUmbraDamageNumber::StartTyped(float Damage, uint8 Type, bool bCritical, FVector WorldPosition, int32 PartIndex, int32 PartCount, const FVector* SharedTravel, bool bStatusDamage)
+{
+    bStatusMotion = bStatusDamage;
+	Start(Damage, Type != 0, bCritical, WorldPosition);
+	// Parallel trajectories keep simultaneous numbers apart for the entire animation.
+	if (SharedTravel) WorldTravel = *SharedTravel;
+	if (DamageText && Type >= 2 && Type <= 7)
+		DamageText->SetColorAndOpacity(GetDefault<UUmbraSchoolStyle>()->Color(EUmbraWeaponDamageType(Type + 1)));
+	if (PartCount > 1)
+		if (auto* PC = GetOwningPlayer())
+		{
+			FVector2D Pixels;
+			const float DPI = UWidgetLayoutLibrary::GetViewportScale(this);
+			if (DPI > 0.f && PC->ProjectWorldLocationToScreen(WorldPosition, Pixels, false))
+			{
+				const float PartOffset = float(PartIndex) - float(PartCount - 1) * .5f;
+				Pixels += FVector2D(PartOffset * FMath::Max(0.f, ComponentSpacing), -FMath::Abs(PartOffset) * 12.f) * DPI;
+				FVector Origin, Direction, ViewLocation; FRotator ViewRotation;
+				PC->GetPlayerViewPoint(ViewLocation, ViewRotation);
+				if (PC->DeprojectScreenPositionToWorld(Pixels.X, Pixels.Y, Origin, Direction))
+				{
+					const double Denominator = FVector::DotProduct(Direction, ViewRotation.Vector());
+					if (!FMath::IsNearlyZero(Denominator))
+					{
+						const double Distance = FVector::DotProduct(WorldPosition - Origin, ViewRotation.Vector()) / Denominator;
+						if (FMath::IsFinite(Distance) && Distance >= 0.) WorldOrigin = Origin + Direction * Distance;
+					}
+				}
+			}
+		}
+	UpdateAnimation();
+	return WorldTravel;
+}
+
 void UUmbraDamageNumber::NativeTick(const FGeometry& Geometry, float DeltaTime)
 {
 	Super::NativeTick(Geometry, DeltaTime);
-	if (!bStarted)
+	if (!bStarted || bPreviewFrozen)
 	{
 		return;
 	}
@@ -267,8 +314,14 @@ void UUmbraDamageNumber::UpdateAnimation()
 	{
 		FVector2D Pixels;
 		const float DPI = UWidgetLayoutLibrary::GetViewportScale(this);
-		if (DPI > 0.f && PC->ProjectWorldLocationToScreen(WorldOrigin + WorldTravel * Smooth, Pixels, true))
+		if (DPI > 0.f && PC->ProjectWorldLocationToScreen(WorldOrigin + (bStatusMotion ? FVector::ZeroVector : WorldTravel * Smooth), Pixels, true))
 		{
+            if (bStatusMotion)
+            {
+                const float T = FMath::Clamp(Elapsed / FMath::Max(.001f, Appear + Hold + Fade), 0.f, 1.f);
+                Pixels.Y += DPI * (-4.f * FMath::Max(0.f, StatusPopHeight) * T * (1.f - T)
+                    + FMath::Max(0.f, StatusFallDistance) * T * T);
+            }
 			int32 Width = 0, Height = 0;
 			PC->GetViewportSize(Width, Height);
 			const ULocalPlayer* LP = PC->GetLocalPlayer();

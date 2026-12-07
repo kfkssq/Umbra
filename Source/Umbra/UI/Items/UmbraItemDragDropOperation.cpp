@@ -11,8 +11,8 @@
 bool UUmbraItemDragDropOperation::IsLive(UUmbraInventorySlot* Cell)
 {
 	auto* Menu = Cell ? Cell->InteractionMenu.Get() : nullptr;
-	return Menu && Menu->bObserving && Menu->bPageActive && Menu->IsVisible()
-		&& Menu->bBindInventoryData && Menu->bInventoryDataReady && Menu->Slots.Contains(Cell)
+	return Menu && Cell->GetIsEnabled() && Menu->bObserving && Menu->bPageActive && Menu->IsVisible()
+		&& Menu->bAllowItemTransfers && Menu->bBindInventoryData && Menu->bInventoryDataReady && Menu->Slots.Contains(Cell)
 		&& Menu->BoundInventory.IsValid() && Menu->BoundInventory->GetOwner() == Menu->GetOwningPlayerState<AUmbraPlayerState>();
 }
 
@@ -114,6 +114,15 @@ bool UUmbraItemDragDropOperation::DropOn(UUmbraEquipmentSlotWidget* Target)
 	bConsumed = true;
 	if (!IsSourceCurrent() || !IsLive(Target) || Target->GetOwningPlayerState<AUmbraPlayerState>() != Owner.Get()) return Reject(Target);
 	if (auto* Source = InventorySource.Get()) Source->InteractionMenu->RequestEquipInSlot(InstanceId, Target->GetSlotType());
-	else if (EquipmentSource.Get() != Target) return Reject(Target);
+	else if (EquipmentSource.Get() != Target)
+	{
+		if (!IsUmbraRelicSlot(EquipmentSlot) || !IsUmbraRelicSlot(Target->GetSlotType())) return Reject(Target);
+		auto* Controller = Cast<AUmbraPlayerController>(Target->GetOwningPlayer());
+		if (!Controller) return Reject(Target);
+		const auto Context = EquipmentSource->GetItemDisplay().AudioContext;
+		const auto Result = Controller->RequestItemTransfer(EUmbraItemTransferOperation::MoveRelic, InstanceId, Target->GetSlotType(), INDEX_NONE);
+		if (Result != EUmbraTransferResult::Pending)
+			UUmbraAudioFunctionLibrary::PlayUI(Controller, Result == EUmbraTransferResult::Success ? EUmbraAudioEvent::InventoryTransfer : EUmbraAudioEvent::EquipFailed, Context);
+	}
 	return true;
 }

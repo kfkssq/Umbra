@@ -128,3 +128,11 @@ WBP_StatEntry : UmbraStatEntry
 - `Docs/Architecture.md`、`EditorSetup.md`、`Progress.md`、`CharacterStatsPanel.md`、`EquipmentMenu.md`、`EquipmentBlueprintGuide.md`
 
 本地 Saved 下另有只读检查脚本、JSON、验证副本与日志，属于生成/验证数据，不提交。没有修改 `.uasset`、`.umap`、Preview 源码或战斗源码。
+
+## 2026-11-26 主副手与遗物空槽图接入
+
+采用先前对话生成的暗色浮雕三图，原图保存在 SourceArt/EquipmentSlots；哈希见 EquipmentSlotArtHashes.json。生成来源为对话 01a212cc-885b-7f40-979b-3682423cca84，参考项目已有 Classic RPG UI 的 melee_background、Hand_eq_icon_nb、Hand2_eq_icon_nb、jewelry_eq_icon_nb。衍生图沿用源资源许可约束，不声明为独立 CC0 资源。
+
+纹理位于 /Game/UI/CharacterMenu/EquipmentMenu/Textures：MainHand 使用 T_EmptyMainHand（拇指朝右），OffHand 使用 T_EmptyOffHand（拇指朝左），Amulet/Amulet2/Ring1/Ring2 共用 T_EmptyRelic。由 Scripts/configure_empty_slot_art.py 经 UE 导入并保存；UI 压缩、sRGB、无 mipmap。WBP_EquipmentSlot 类默认映射及 WBP_Equipment、WBP_ForgeEquipment 的实例映射同步更新；实例映射优先于类默认，运行时按 SlotType 查表，已装备时仍隐藏 EmptyIcon。
+
+本轮 UE 5.8 编辑器导入、三个 WBP 编译/保存及 21 个配置对象检查通过，记录 Saved/SlotIconIntegration/configuration.json。PIE 检查入口 Scripts/smoke_empty_slot_art.py，结果见同目录 pie.json。未修改 C++，未做完整构建、渲染截图、多分辨率、穿脱交互或打包验证。启动/退出日志包含既有引擎诊断与服务 socket 报错，不声称全日志零错误。

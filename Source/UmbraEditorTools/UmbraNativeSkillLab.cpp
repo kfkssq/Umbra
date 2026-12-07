@@ -23,6 +23,7 @@
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
 #include "EngineUtils.h"
+#include "Engine/GameViewportClient.h"
 #include "UmbraPlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "EnhancedInputSubsystems.h"
@@ -33,7 +34,10 @@
 bool UUmbraSkillEditorLibrary::ConfigureLabNavigation(UObject* WorldContext)
 {
     UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
-    if (!World || World->WorldType != EWorldType::Editor || !World->GetPackage()->GetName().StartsWith(TEXT("/Game/SkillLab/"))) return false;
+    if (!World || World->WorldType != EWorldType::Editor || !(World->GetPackage()->GetName().StartsWith(TEXT("/Game/SkillLab/"))
+        || World->GetPackage()->GetName().StartsWith(TEXT("/Game/Enemies/DarkKnight/Maps/"))
+        // Only the isolated gameplay copy may use this authoring helper; never the vendor map.
+        || World->GetPackage()->GetName() == TEXT("/Game/Dungeons/HallowedDepths/Maps/L_HallowedDepths_CombatLab"))) return false;
     ANavMeshBoundsVolume* Bounds = nullptr;
     for (TActorIterator<ANavMeshBoundsVolume> It(World); It; ++It) { Bounds = *It; break; }
     if (!Bounds) Bounds = World->SpawnActor<ANavMeshBoundsVolume>();
@@ -81,6 +85,18 @@ TArray<FVector> UUmbraSkillEditorLibrary::GetLabNavigationPath(AActor* Player, F
     return Path && Path->IsValid() && !Path->IsPartial() ? Path->PathPoints : TArray<FVector>();
 }
 
+bool UUmbraSkillEditorLibrary::SetLabHardwareInputEnabled(AActor* Player, bool bEnabled)
+{
+    auto* Pawn = Cast<APawn>(Player);
+    auto* PC = Pawn ? Cast<AUmbraPlayerController>(Pawn->GetController()) : nullptr;
+    if (!PC || !PC->IsLocalController() || PC->GetWorld()->WorldType != EWorldType::PIE) return false;
+    auto* Viewport = PC->GetWorld()->GetGameViewport();
+    if (!Viewport) return false;
+    PC->FlushPressedKeys();
+    Viewport->SetIgnoreInput(!bEnabled);
+    return true;
+}
+
 bool UUmbraSkillEditorLibrary::InjectLabGroundClick(AActor* Player, FVector Destination, bool bPressed)
 {
     auto* Pawn = Cast<APawn>(Player);
@@ -93,6 +109,10 @@ bool UUmbraSkillEditorLibrary::InjectLabGroundClick(AActor* Player, FVector Dest
     if (!Subsystem || !Action || !PC->ProjectWorldLocationToScreen(Destination, Screen)) return false;
     PC->SetMouseLocation(FMath::RoundToInt(Screen.X), FMath::RoundToInt(Screen.Y));
     Subsystem->InjectInputForAction(Action, FInputActionValue(bPressed), {}, {});
+    // The physical primary button drives both mappings; enemy clicks use the separate attack action.
+    const auto* AttackProperty = FindFProperty<FObjectPropertyBase>(PC->GetClass(), TEXT("PrimaryAttackAction"));
+    if (auto* AttackAction = AttackProperty ? Cast<UInputAction>(AttackProperty->GetObjectPropertyValue_InContainer(PC)) : nullptr)
+        Subsystem->InjectInputForAction(AttackAction, FInputActionValue(bPressed), {}, {});
     return true;
 }
 

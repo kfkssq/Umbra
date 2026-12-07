@@ -15,6 +15,7 @@
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "UI/Items/UmbraItemDragDropOperation.h"
+#include "Skills/UmbraSweepAbility.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraInventoryInteractionTest, "Umbra.UI.Inventory.EquipInteraction",
  EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -74,7 +75,8 @@ bool FUmbraInventoryInteractionTest::RunTest(const FString& Parameters)
  TestEqual(TEXT("Repeated GUID cannot equip"), Menu->RequestEquipItem(SwordId), EUmbraTransferResult::NotFound);
  TestEqual(TEXT("Invalid GUID rejected"), Menu->RequestEquipItem(FGuid()), EUmbraTransferResult::InvalidIdentity);
  const auto SecondId = FGuid::NewGuid(); Inventory->AddItem(Sword, SecondId);
- TestEqual(TEXT("Occupied does not replace"), Menu->RequestEquipItem(SecondId), EUmbraTransferResult::SlotOccupied);
+ TestEqual(TEXT("Explicit occupied slot replaces"), Menu->RequestEquipInSlot(SecondId, EUmbraEquipmentSlot::MainHand), EUmbraTransferResult::Success);
+ TestEqual(TEXT("Replacement restores original"), Menu->RequestEquipInSlot(SwordId, EUmbraEquipmentSlot::MainHand), EUmbraTransferResult::Success);
  TestEqual(TEXT("Wrong explicit slot"), Menu->RequestEquipInSlot(SecondId, EUmbraEquipmentSlot::Head), EUmbraTransferResult::InvalidSlot);
  auto* Ring = NewObject<UUmbraItemDefinition>(State);
  Ring->AllowedSlots = {EUmbraEquipmentSlot::Ring1, EUmbraEquipmentSlot::Ring2};
@@ -128,6 +130,11 @@ bool FUmbraInventoryInteractionTest::RunTest(const FString& Parameters)
  Menu->SetPageActive(true); EquipmentMenu->SetPageActive(true);
  // Exercise the actual drag operation against live menus and full inventory snapshots.
  auto* SwordCell = Menu->GetInventorySlot(Removed.SlotIndex);
+ Menu->bAllowItemTransfers = false;
+ TestNull(TEXT("Read-only trade inventory cannot start a storage transfer"), UUmbraItemDragDropOperation::Begin(SwordCell));
+ TestEqual(TEXT("Read-only trade inventory rejects equip"), Menu->RequestEquipItem(SwordId), EUmbraTransferResult::NotReady);
+ TestEqual(TEXT("Read-only inventory keeps real item identity"), SwordCell->GetItemDisplay().InstanceId, SwordId);
+ Menu->bAllowItemTransfers = true;
  auto* MoveDrag = UUmbraItemDragDropOperation::Begin(SwordCell);
  if (TestNotNull(TEXT("Live inventory drag begins"), MoveDrag))
  {
@@ -174,24 +181,57 @@ bool FUmbraInitialInventoryTest::RunTest(const FString& Parameters)
  auto* StateClass = LoadClass<AUmbraPlayerState>(nullptr, TEXT("/Game/Blueprints/Player/BP_UmbraPlayerState.BP_UmbraPlayerState_C"));
  if (!TestNotNull(TEXT("Existing PlayerState Blueprint loads"), StateClass)) { World->DestroyWorld(false); return false; }
  auto* State = World->SpawnActor<AUmbraPlayerState>(StateClass);
- TestEqual(TEXT("Two configured starting items on real BP"), State->InitialInventoryItems.Num(), 2);
+ // This isolated world has no possession flow to register the GAS attribute set.
+ State->GetUmbraAbilitySystemComponent()->InitAbilityActorInfo(State, State);
+ State->GetUmbraAbilitySystemComponent()->AddAttributeSetSubobject(State->GetAttributeSet());
+ const int32 ExpectedCount = State->InitialInventoryItems.Num();
+ TestEqual(TEXT("36 skill samples and six evade talismans configured"), ExpectedCount, 42);
  State->InitializeInventory();
  const auto First = State->GetInventoryComponent()->GetSnapshot();
- TestEqual(TEXT("Both real definitions granted"), First.Items.Num(), 2);
- if (First.Items.Num() == 2)
+ TestEqual(TEXT("All configured definitions granted"), First.Items.Num(), ExpectedCount);
+ if (First.Items.Num() == ExpectedCount && ExpectedCount >= 2)
  {
-  TestEqual(TEXT("Sword item asset loaded"), First.Items[0].Definition->GetPathName(), FString(TEXT("/Game/Items/Weapons/DA_Item_TestSword.DA_Item_TestSword")));
-  TestEqual(TEXT("Mace item asset loaded"), First.Items[1].Definition->GetPathName(), FString(TEXT("/Game/Items/Weapons/DA_Item_TestMace.DA_Item_TestMace")));
+  TSet<FString> Combinations;
+  TSet<int32> TalismanSchools;
+  TSet<FGuid> Identities;
+  const auto* Rules = State->GetEquipmentComponent()->SchoolRules.Get();
+  if (TestNotNull(TEXT("School rules configured"), Rules))
+  for (const auto& Entry : First.Items)
+  {
+   const auto School = Rules->Resolve(Entry.GetInstance());
+   TestTrue(TEXT("Every starter resolves a school"), School.bHasSchool && School.UnresolvedCandidates == 0);
+   const auto Slots = Entry.Definition->GetAllowedEquipmentSlots();
+   if (Entry.Definition->ItemCategory==EUmbraItemCategory::Accessory)
+   {
+    TestEqual(TEXT("Talismans use four shared accessory slots"),Slots.Num(),4);
+    TalismanSchools.Add(int32(School.Element));
+   }
+   else
+   {
+    TestEqual(TEXT("Each skill sample targets one skill slot"), Slots.Num(), 1);
+    if (Slots.Num() == 1) Combinations.Add(FString::Printf(TEXT("%d/%d"), int32(Slots[0]), int32(School.Element)));
+   }
+   Identities.Add(Entry.InstanceId);
+  }
+  TestEqual(TEXT("All 36 school/slot combinations unique"), Combinations.Num(), 36);
+  TestEqual(TEXT("All six talisman schools available"),TalismanSchools.Num(),6);
+  TestEqual(TEXT("All starter identities unique"), Identities.Num(), ExpectedCount);
   TestTrue(TEXT("Initial identities distinct and valid"), First.Items[0].InstanceId.IsValid() && First.Items[1].InstanceId.IsValid() && First.Items[0].InstanceId != First.Items[1].InstanceId);
   State->InitializeInventory(); State->InitializeAttributes(); State->InitializeInventory();
   auto* Inventory = State->GetInventoryComponent();
   Inventory->UnregisterComponent(); Inventory->RegisterComponent(); State->InitializeInventory();
-  TestEqual(TEXT("Repeated initialization does not duplicate"), Inventory->GetSnapshot().Items.Num(), 2);
+  TestEqual(TEXT("Repeated initialization does not duplicate"), Inventory->GetSnapshot().Items.Num(), ExpectedCount);
   TestEqual(TEXT("Repeated initialization preserves identity"), Inventory->GetSnapshot().Items[0].InstanceId, First.Items[0].InstanceId);
   FUmbraInventoryItem Removed; Inventory->RemoveItem(First.Items[0].InstanceId, Removed); State->InitializeInventory();
-  TestEqual(TEXT("Consumed initial item is never respawned"), Inventory->GetSnapshot().Items.Num(), 1);
+  TestEqual(TEXT("Consumed initial item is never respawned"), Inventory->GetSnapshot().Items.Num(), ExpectedCount - 1);
  }
  TestTrue(TEXT("Starts in bag, not equipped"), State->GetEquipmentComponent()->GetSnapshot().Items.IsEmpty());
+ State->GrantInitialAbilities();
+ int32 SkillCount = 0;
+ for (const auto& Spec : State->GetUmbraAbilitySystemComponent()->GetActivatableAbilities())
+  if (Spec.Ability && Spec.Ability->IsA<UUmbraSweepAbility>())
+  { ++SkillCount; TestEqual(TEXT("Every active skill starts at rank one"), Spec.Level, 1); }
+ TestEqual(TEXT("All six skills granted"), SkillCount, 6);
  World->DestroyWorld(false);
  return true;
 }

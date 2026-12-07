@@ -78,6 +78,8 @@ protected:
 	FName TextureParameterName = TEXT("PortraitTexture");
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	TObjectPtr<UImage> CharacterPreview;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UProgressBar> EquipLoadBar;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UTextBlock> EquipLoadText;
 
 private:
 	EUmbraUnequipResult UnequipToCell(UUmbraEquipmentSlotWidget* EquipmentSlot, int32 TargetSlot);

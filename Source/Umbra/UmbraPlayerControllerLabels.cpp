@@ -106,7 +106,7 @@ void AUmbraPlayerController::LayoutWorldItemLabels(float DeltaTime)
 }
 AUmbraWorldItem* AUmbraPlayerController::GetWorldItemLabelUnderCursor() const
 {
-	if (!IsLocalPlayerController() || bCharacterMenuOpen || IsPointerOverAttributeDebugPanel()) return nullptr;
+	if (!IsLocalPlayerController() || IsCharacterMenuOpen() || IsPointerOverAttributeDebugPanel()) return nullptr;
 	float X, Y;
 	if (!GetMousePosition(X, Y)) return nullptr;
 	FVector2D Mouse;

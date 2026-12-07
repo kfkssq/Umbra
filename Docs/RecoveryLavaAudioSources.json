@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "file": "mixkit-bubbling-volcano-lava-flow-2444.wav",
+      "asset": "/Game/Asset/DownloadedAudio/MixkitLava/SW_BubblingVolcanoLavaFlow.SW_BubblingVolcanoLavaFlow",
+      "duration": 60.14700698852539,
+      "source": "https://mixkit.co/free-sound-effects/volcano/",
+      "license": "Mixkit Sound Effects Free License; https://mixkit.co/license/#sfxFree",
+      "sha256": "3e88608bf3057ee82543da94b035fb0db7d201d7e4cb4d0f50ba992b3c5a0a3c"
+    },
+    {
+      "file": "sfxmint-volcano-02.wav",
+      "asset": "/Game/Asset/DownloadedAudio/SFXMintVolcano/SW_Volcano02.SW_Volcano02",
+      "duration": 3.476167917251587,
+      "source": "https://sfxmint.com/sounds/volcano-02",
+      "license": "CC0 1.0; AI-generated",
+      "sha256": "3db0052cb1dde6a0aef7f5afe82de768afc6b873d169088297a0029c2a6164da"
+    }
+  ],
+  "trigger": "PS_Impact_ExplosionHeavy_LavaPuddle.OnComponentActivated",
+  "visual_delay": 1.5,
+  "visual_lifetime": 4.5,
+  "fade_out": 0.35,
+  "loop_asset": "/Game/Skills/Greystone/Audio/Recovery/SW_Recovery_LavaLoop.SW_Recovery_LavaLoop",
+  "loop_duration": 6.0,
+  "eruption_asset": "/Game/Skills/Greystone/Audio/Recovery/SW_Recovery_LavaEruption.SW_Recovery_LavaEruption",
+  "eruption_duration": 3.476167917251587,
+  "eruption_trim_seconds": 0.0
+}

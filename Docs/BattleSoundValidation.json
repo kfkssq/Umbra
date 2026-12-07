@@ -1,0 +1,18 @@
+{
+  "expected": 4145,
+  "registered": 4145,
+  "failed": [],
+  "zero_duration": [],
+  "categories": {
+    "Combined_Clips__Battle": 2925,
+    "Battle_1": 345,
+    "Battle": 300,
+    "Combined_Clips__Magic": 218,
+    "Magic__Stereo": 156,
+    "Magic__Mono": 156,
+    "UnityDemoAudio": 45
+  },
+  "total_duration_seconds": 5507.412250429392,
+  "duration_mismatch": [],
+  "passed": true
+}

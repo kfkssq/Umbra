@@ -1,0 +1,53 @@
+[
+  {
+    "archive": "C:\\baidunetdiskdownload\\a251_魔法弹道\\ProjectileHitVFX.rar",
+    "sha256": "67b1226eb051cfae06e3be6d5a5dbc4239a2d9b4f7a35192a68f6e2533a36a18",
+    "assets": 401,
+    "projects": [],
+    "existing_icons": 0
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\a316_法师特效\\50 种游戏材料和 TRAIL PACK，带来无尽的冒险.rar",
+    "sha256": "0e7153db57f350c4355cb68078b377c1d025b754afcd204d999a59f555517748",
+    "assets": 1304,
+    "projects": [
+      "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\VFXImport\\Extract1\\50 种游戏材料和 TRAIL PACK，带来无尽的冒险\\coloso-trail\\Coloso_Trail.uproject"
+    ],
+    "existing_icons": 0,
+    "current_status": "Removed from Content at user request on 2026-11-15, including bundled ParagonPhase. Source archives retained."
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\a316_法师特效\\60 种游戏材料和精灵包，带来无尽的冒险.rar",
+    "sha256": "67f65c79c58235ecf92b9cf92dd285b0afbcb25c9feee06a265eeb2fab450874",
+    "assets": 1315,
+    "projects": [
+      "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\VFXImport\\Extract2\\60 种游戏材料和精灵包，带来无尽的冒险\\coloso-sprite\\Coloso_Sprite.uproject"
+    ],
+    "existing_icons": 0,
+    "current_status": "Removed from Content at user request on 2026-11-15, including bundled ParagonPhase. Source archives retained."
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\a316_法师特效\\62 种游戏素材和 MESH FX PACK，带来无尽的冒险.rar",
+    "sha256": "684cb307fda87cab24ea68f29ee92b0c9e67d7187a000013c8ebd97679399cc4",
+    "assets": 1317,
+    "projects": [
+      "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\VFXImport\\Extract3\\62 种游戏素材和 MESH FX PACK，带来无尽的冒险\\Coloso_Mesh.uproject"
+    ],
+    "existing_icons": 0,
+    "current_status": "Removed from Content at user request on 2026-11-15, including bundled ParagonPhase. Source archives retained."
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\ue0861\\data\\Content.rar",
+    "sha256": "5ef6facc732d10b423a6e771ea1265f031696a520a62a2639885563a398a3b36",
+    "assets": 141,
+    "projects": [],
+    "existing_icons": 0
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\300+ Flat Icons Skills\\300-flat-icons-skills.rar",
+    "sha256": "8e9ae5bf8a696fc3c2cad95f12b4c9311d37b65d62dbae09d0068b521575305a",
+    "assets": 646,
+    "projects": [],
+    "existing_icons": 646
+  }
+]

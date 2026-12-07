@@ -3,6 +3,7 @@
 #include "AbilitySystem/UmbraAbilitySystemComponent.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
 #include "AbilitySystem/Damage/UmbraDamage.h"
+#include "AbilitySystem/Damage/UmbraDamageNotification.h"
 #include "AbilitySystem/Damage/UmbraTypedDamageExecution.h"
 #include "Equipment/UmbraEquipmentComponent.h"
 #include "Stats/UmbraDerivedStatsComponent.h"
@@ -34,10 +35,13 @@ bool FUmbraDamageChannelsIntegrationTest::RunTest(const FString& Parameters)
 	int32 Submissions = 0, HealthChanges = 0;
 	float LastCritical = -1.f, LastDisplayType = -1.f, LastMarker = 0.f;
 	FGameplayTagContainer LastTags;
+ TArray<float> DisplayAmounts; TArray<uint8> DisplayTypes;
 	const auto AppliedHandle = Target->OnGameplayEffectAppliedDelegateToSelf.AddLambda(
 		[&](UAbilitySystemComponent*, const FGameplayEffectSpec& Spec, FActiveGameplayEffectHandle)
 		{
 			++Submissions;
+   double DisplayTotal=0.; for(int32 I=0;I<9;++I) DisplayTotal+=Spec.GetSetByCallerMagnitude(UmbraDamageNumbers::ResultKey(I),false,0.f);
+   UmbraDamageNumbers::BuildParts(Spec,float(DisplayTotal),DisplayAmounts,DisplayTypes);
 			LastCritical = Spec.GetSetByCallerMagnitude(UmbraGameplayTags::Damage_ResultCritical, false, -1.f);
 			LastDisplayType = Spec.GetSetByCallerMagnitude(UmbraGameplayTags::Damage_Type, false, -1.f);
 			LastMarker = Spec.GetSetByCallerMagnitude(UmbraGameplayTags::Damage_SourcePrimaryAttack, false, 0.f);
@@ -76,6 +80,13 @@ bool FUmbraDamageChannelsIntegrationTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Native typed GE needs no BP effect"), UmbraDamage::Apply(Source, Target, Hit));
 	TestEqual(TEXT("Full weapon inherits 160 + 70 exactly once"), Lost(), 230.f);
 	TestEqual(TEXT("One mixed-hit spec"), Submissions, 1);
+ TestEqual(TEXT("Mixed hit has two display parts"),DisplayAmounts.Num(),2);
+ if(DisplayAmounts.Num()==2) {
+  TestEqual(TEXT("Physical displayed independently"),DisplayAmounts[0],160.f);
+  TestEqual(TEXT("Fire displayed independently"),DisplayAmounts[1],70.f);
+  TestEqual(TEXT("Physical display style"),DisplayTypes[0],uint8(0));
+  TestEqual(TEXT("Fire display style"),DisplayTypes[1],uint8(2));
+ }
 	TestEqual(TEXT("One mixed-hit health event"), HealthChanges, 1);
 	TestEqual(TEXT("Meta damage cleared"), Target->GetNumericAttribute(UUmbraAttributeSet::GetIncomingDamageAttribute()), 0.f);
 	TestEqual(TEXT("Player measurement marker preserved"), LastMarker, 1.f);
@@ -88,18 +99,19 @@ bool FUmbraDamageChannelsIntegrationTest::RunTest(const FString& Parameters)
 	Target->SetNumericAttributeBase(UUmbraAttributeSet::GetFireResistanceAttribute(), 25.f);
 	Reset();
 	UmbraDamage::Apply(Source, Target, Hit);
-	TestEqual(TEXT("160*0.5*0.7 + 70*0.25*0.8 = 70"), Lost(), 70.f);
+	const float MixedExpected = 160.f * 100.f / 300.f + 70.f * 100.f / 425.f;
+	TestTrue(TEXT("Combined defense once per channel"), FMath::IsNearlyEqual(Lost(), MixedExpected, .001f));
 	Source->SetNumericAttributeBase(UUmbraAttributeSet::GetCriticalChanceAttribute(), 1.f);
 	Reset(); UmbraDamage::Apply(Source, Target, Hit);
-	TestEqual(TEXT("One crit doubles all channels"), Lost(), 140.f);
+	TestTrue(TEXT("One crit doubles all channels"), FMath::IsNearlyEqual(Lost(), 2.f * MixedExpected, .001f));
 	TestEqual(TEXT("Crit notification marker"), LastCritical, 1.f);
 	Hit.Config.Typed.bCanCritical = false;
 	Reset(); UmbraDamage::Apply(Source, Target, Hit);
-	TestEqual(TEXT("Non-crittable attack ignores chance1"), Lost(), 70.f);
+	TestTrue(TEXT("Non-crittable attack ignores chance1"), FMath::IsNearlyEqual(Lost(), MixedExpected, .001f));
 	TestEqual(TEXT("Noncrit notification marker"), LastCritical, 0.f);
 	Hit.Config.Typed.WeaponMultiplier = 2.f;
 	Reset(); UmbraDamage::Apply(Source, Target, Hit);
-	TestEqual(TEXT("Weapon multiplier applied once"), Lost(), 140.f);
+	TestTrue(TEXT("Weapon multiplier applied once"), FMath::IsNearlyEqual(Lost(), 2.f * MixedExpected, .001f));
 
 	FUmbraDamageRequest Skill(EUmbraDamageSource::Skill);
 	Skill.Config.Typed.Model = EUmbraDamageModel::ExplicitChannels;
@@ -109,7 +121,7 @@ bool FUmbraDamageChannelsIntegrationTest::RunTest(const FString& Parameters)
 	SkillFire.BaseDamage = 10.f; SkillFire.AttackPowerCoefficient = 0.5f; SkillFire.AbilityPowerCoefficient = 2.f;
 	Skill.Config.Typed.Channels = {SkillFire};
 	Reset(); TestTrue(TEXT("Explicit typed skill"), UmbraDamage::Apply(Source, Target, Skill));
-	TestEqual(TEXT("(10 + 160*0.5 + 70*2) *0.25*0.8 =46, no implicit weapon"), Lost(), 46.f);
+	TestTrue(TEXT("230 * 100/425, no implicit weapon"), FMath::IsNearlyEqual(Lost(), 230.f * 100.f / 425.f, .001f));
 	TestTrue(TEXT("Skill classified independently"), LastTags.HasTagExact(UmbraGameplayTags::Damage_Source_Skill));
 	TestFalse(TEXT("Skill has no basic tag"), LastTags.HasTagExact(UmbraGameplayTags::Damage_Source_BasicAttack));
 	TestEqual(TEXT("Skill not player-primary measurement"), LastMarker, 0.f);
@@ -132,7 +144,7 @@ bool FUmbraDamageChannelsIntegrationTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("Other type resistance never leaks"), Lost(), Index < 3 ? 50.f : 25.f);
 		Target->SetNumericAttributeBase(ResistanceAttributes[Index], 100000.f);
 		Reset(); UmbraDamage::Apply(Source, Target, Skill);
-		TestEqual(TEXT("Own type correctly maps and caps30 percent"), Lost(), Index < 3 ? 35.f : 17.5f);
+		TestTrue(TEXT("Own type correctly maps without old cap"), FMath::IsNearlyEqual(Lost(), 10000.f / (100100.f + (Index < 3 ? 100.f : 300.f)), .001f));
 		Target->SetNumericAttributeBase(ResistanceAttributes[Index], -100.f);
 		TestEqual(TEXT("Negative rating clamped"), Target->GetNumericAttribute(ResistanceAttributes[Index]), 0.f);
 		Target->SetNumericAttributeBase(ResistanceAttributes[(Index + 1) % 9], 0.f);

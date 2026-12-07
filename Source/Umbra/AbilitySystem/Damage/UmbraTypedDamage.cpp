@@ -5,6 +5,7 @@
 #include "Equipment/UmbraEquipmentComponent.h"
 #include "Curves/CurveFloat.h"
 #include "GameplayEffect.h"
+#include "Characters/UmbraEnemyCharacter.h"
 
 FName UmbraTypedDamage::BaseName(int32 Index) { return FName(*FString::Printf(TEXT("Umbra.Typed.Base.%d"), Index)); }
 FName UmbraTypedDamage::ADName(int32 Index) { return FName(*FString::Printf(TEXT("Umbra.Typed.AD.%d"), Index)); }
@@ -24,10 +25,15 @@ bool UmbraTypedDamage::Prepare(UAbilitySystemComponent* Source, UAbilitySystemCo
 	int32 DefenderLevel = 1;
 	if (const AActor* Owner = Target->GetOwnerActor())
 		if (const auto* Equipment = Owner->FindComponentByClass<UUmbraEquipmentComponent>()) DefenderLevel = Equipment->CharacterLevel;
-	const float K = Rules->DefenseKByLevel ? Rules->DefenseKByLevel->GetFloatValue(float(DefenderLevel)) : Rules->DefenseK;
-	if (DefenderLevel < 1 || !FMath::IsFinite(K) || K <= 0.f
-		|| !FMath::IsFinite(Rules->TypeResistanceK) || Rules->TypeResistanceK <= 0.f
-		|| !Nonnegative(Rules->MaxTypeReduction) || Rules->MaxTypeReduction > 1.f) return false;
+	int32 AttackerLevel = 1;
+	if (const AActor* Owner = Source->GetOwnerActor())
+		if (const auto* Equipment = Owner->FindComponentByClass<UUmbraEquipmentComponent>()) AttackerLevel = Equipment->CharacterLevel;
+	if (const auto* Enemy = Cast<AUmbraEnemyCharacter>(Source->GetAvatarActor())) AttackerLevel = Enemy->GetCombatLevel();
+	const float K = Rules->bUsePercentageResistance ? Rules->DefenseK + Rules->DefenseKPerAttackerLevel * FMath::Max(1, AttackerLevel)
+		: Rules->DefenseKByLevel ? Rules->DefenseKByLevel->GetFloatValue(float(DefenderLevel)) : Rules->DefenseK;
+	Spec.SetSetByCallerMagnitude(TEXT("Umbra.Typed.PercentageResistance"), Rules->bUsePercentageResistance ? 1.f : 0.f);
+	Spec.SetSetByCallerMagnitude(TEXT("Umbra.Typed.ResistanceCap"), FMath::Clamp(Rules->MaximumTypeResistance, 0.f, 1.f));
+	if (DefenderLevel < 1 || !FMath::IsFinite(K) || K <= 0.f) return false;
 	TArray<FUmbraAttackDamageChannel> Channels;
 	if (Config.Model == EUmbraDamageModel::WeaponChannels)
 	{
@@ -74,8 +80,6 @@ bool UmbraTypedDamage::Prepare(UAbilitySystemComponent* Source, UAbilitySystemCo
 		Spec.SetSetByCallerMagnitude(APName(uint8(Channel.Type)), Channel.AbilityPowerCoefficient);
 	}
 	Spec.SetSetByCallerMagnitude(DefenseKName, K);
-	Spec.SetSetByCallerMagnitude(ResistanceKName, Rules->TypeResistanceK);
-	Spec.SetSetByCallerMagnitude(ReductionCapName, Rules->MaxTypeReduction);
 	Spec.SetSetByCallerMagnitude(CanCriticalName, Config.bCanCritical ? 1.f : 0.f);
 	Spec.SetSetByCallerMagnitude(ReadyName, 1.f);
 	Spec.SetSetByCallerMagnitude(BucketsName, Config.bUseDamageBuckets ? 1.f : 0.f);

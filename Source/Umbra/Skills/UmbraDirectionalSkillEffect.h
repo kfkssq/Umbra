@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Skills/UmbraSkillDamage.h"
 #include "UmbraDirectionalSkillEffect.generated.h"
 
 class UUmbraSweepDefinition;
@@ -18,6 +19,7 @@ private:
     UPROPERTY() TObjectPtr<class UDecalComponent> Decal;
     UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> Material;
     TWeakObjectPtr<AActor> Source;
+    FUmbraSkillDamageSnapshot ReactionCast;
     TSet<TWeakObjectPtr<AActor>> HitActors;
     FVector CastOrigin;
     FVector Direction;

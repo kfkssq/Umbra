@@ -1,0 +1,42 @@
+{
+  "author": "ralph.whitehead",
+  "title": "Coin Bag Pickup Drop.wav",
+  "selection": "G2",
+  "source_url": "https://freesound.org/people/ralph.whitehead/sounds/565699/",
+  "download_url": "https://cdn.freesound.org/previews/565/565699_1971023-hq.ogg",
+  "source_type": "Public HQ OGG preview, not the original WAV",
+  "license": "CC0 1.0",
+  "attribution_required": false,
+  "sha256": "3543b0b409481f673249e3140caa4e4abbe46b8ff656d19790a2cf6f5069a7ac",
+  "asset": "/Game/Asset/DownloadedAudio/Freesound/RalphWhitehead/SW_CoinBagPickupDrop.SW_CoinBagPickupDrop",
+  "duration": 1.5357083082199097,
+  "processing": "No trimming; pitch variation 0.97..1.03 at playback",
+  "changes": [
+    {
+      "event": "<UmbraAudioEvent.PICKUP_SUCCESS: 16>",
+      "before": [
+        "/Game/Asset/Audio/Asset/UI/put_item.put_item"
+      ],
+      "after": [
+        "/Game/Asset/Audio/Asset/UI/put_item.put_item"
+      ]
+    },
+    {
+      "event": "<UmbraAudioEvent.GOLD_PICKUP: 34>",
+      "before": [
+        "/Game/Asset/DownloadedAudio/Freesound/RalphWhitehead/SW_CoinBagPickupDrop.SW_CoinBagPickupDrop"
+      ],
+      "after": [
+        "/Game/Asset/DownloadedAudio/Freesound/RalphWhitehead/SW_CoinBagPickupDrop.SW_CoinBagPickupDrop"
+      ]
+    }
+  ],
+  "ordinary_source": [
+    "C:/Users/kfkssq/Downloads/freesound_community-put_item-83043.mp3"
+  ],
+  "preview_mp3_sha256": "62f185fce914460ce1fcee3108d34e626f665fc9f6089d335f581a7aef3f5f3a",
+  "previous_binding": {
+    "PickupSuccess": "/Game/Asset/Audio/Asset/Loot/Pickup",
+    "GoldPickup": "/Game/Asset/DownloadedAudio/Freesound/LeMudCrab/SW_MoneyPickup"
+  }
+}

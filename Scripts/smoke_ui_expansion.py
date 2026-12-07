@@ -84,7 +84,8 @@ def tick(delta):
   if state['stage']=='skills' and time.monotonic()-stamp>1:
    switch=lib.find_presentation_widget(menu,'MainPageSwitcher');assert switch.get_active_widget_index()==1, 'Skills switch index='+str(switch.get_active_widget_index())
    assert not equipment.is_page_active(),'Hidden equipment preview still active'
-   assert switch.get_active_widget().get_children_count()==0,'Skills page not empty'
+   assert switch.get_active_widget().get_children_count()==1,'Skills page must contain the authored skill tree'
+   assert lib.find_presentation_widget(menu,'SkillTreeView.BranchPlaceholderCanvas'),'Missing editable skill tree placeholders'
    shot('skills-page');stamp=time.monotonic();state['stage']='skills-shot';return
   if state['stage']=='skills-shot' and time.monotonic()-stamp>.5:
    menu.show_character_page();stamp=time.monotonic();state['stage']='return';return

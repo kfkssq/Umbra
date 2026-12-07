@@ -1,0 +1,42 @@
+组号 25 | /Game/Asset/Fire_EXP_Vol01_Free
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 36 个文件，0.038 GiB
+资产类型：MaterialInstanceConstant=12, NiagaraSystem=9, Texture2D=8, Material=5, World=1, StaticMesh=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+25-0001 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Debris/MI_Sub_Debris_Wood_001.uasset | 引用者 1
+25-0002 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/EXP/MI_Sub_EXP_Mid_002_02.uasset | 引用者 1
+25-0003 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/EXP/MI_Sub_EXP_Small_002.uasset | 引用者 1
+25-0004 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireLarge_Loop_04_Flame.uasset | 引用者 2
+25-0005 | 0.007 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireLarge_Loop_04_Smoke.uasset | 引用者 2
+25-0006 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireMid_Loop_01_Flame.uasset | 引用者 2
+25-0007 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireMid_Loop_01_Smoke.uasset | 引用者 2
+25-0008 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireSmall_Loop_01_Flame.uasset | 引用者 2
+25-0009 | 0.007 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_FireSmall_Loop_01_Smoke.uasset | 引用者 2
+25-0010 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_Torch_Loop_02_Flame.uasset | 引用者 1
+25-0011 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Fire/MI_Torch_Loop_02_Smoke.uasset | 引用者 1
+25-0012 | 0.005 MiB | MaterialInstanceConstant | Content/Asset/Fire_EXP_Vol01_Free/MI/Spark/MI_Spark_Square.uasset | 引用者 0
+25-0013 | 0.007 MiB | Material | Content/Asset/Fire_EXP_Vol01_Free/Map/M_Floor.uasset | 引用者 1
+25-0014 | 0.171 MiB | World | Content/Asset/Fire_EXP_Vol01_Free/Map/Map_Overview.umap | 引用者 0
+25-0015 | 0.015 MiB | StaticMesh | Content/Asset/Fire_EXP_Vol01_Free/Map/SM_Border_Floor.uasset | 引用者 1
+25-0016 | 0.025 MiB | Material | Content/Asset/Fire_EXP_Vol01_Free/Material/M_Select_EXP_Master.uasset | 引用者 0
+25-0017 | 0.024 MiB | Material | Content/Asset/Fire_EXP_Vol01_Free/Material/M_Select_Fire_Master.uasset | 引用者 0
+25-0018 | 0.020 MiB | Material | Content/Asset/Fire_EXP_Vol01_Free/Material/M_Sub_FireMaster.uasset | 引用者 8
+25-0019 | 0.026 MiB | Material | Content/Asset/Fire_EXP_Vol01_Free/Material/M_Translucent_Master.uasset | 引用者 0
+25-0020 | 1.609 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/EXP/NS_Sub_EXP_Mid_002_02.uasset | 引用者 1
+25-0021 | 1.609 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/EXP/NS_Sub_EXP_Small_002.uasset | 引用者 1
+25-0022 | 0.866 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Loop/NS_Sub_FireLarge_Loop_004.uasset | 引用者 1
+25-0023 | 0.866 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Loop/NS_Sub_FireMid_Loop_001.uasset | 引用者 1
+25-0024 | 0.866 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Loop/NS_Sub_FireSmall_Loop_001.uasset | 引用者 1
+25-0025 | 0.867 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Loop/NS_Sub_FireTorch_Loop_002.uasset | 引用者 1
+25-0026 | 0.944 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Rate/NS_Sub_FireLarge_Rate_004.uasset | 引用者 1
+25-0027 | 0.944 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Rate/NS_Sub_FireMid_Rate_001.uasset | 引用者 1
+25-0028 | 0.944 MiB | NiagaraSystem | Content/Asset/Fire_EXP_Vol01_Free/Niagara/Fire/Rate/NS_Sub_FireSmall_Rate_001.uasset | 引用者 1
+25-0029 | 0.035 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Debris/T_Sub_Debris_Wood_001.uasset | 引用者 1
+25-0030 | 4.896 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/EXP/T_Sub_EXP_Mid_002_02.uasset | 引用者 1
+25-0031 | 2.167 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/EXP/T_Sub_EXP_Small_002.uasset | 引用者 1
+25-0032 | 5.384 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Fire/T_Sub_FireSmall_Loop_001.uasset | 引用者 2
+25-0033 | 2.912 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Fire/T_Sub_FireSmall_Torch_Loop_002.uasset | 引用者 2
+25-0034 | 6.840 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Fire/T_Sub_Fire_Large_Loop_004.uasset | 引用者 2
+25-0035 | 6.861 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Fire/T_Sub_Fire_Mid_Loop_001.uasset | 引用者 2
+25-0036 | 0.011 MiB | Texture2D | Content/Asset/Fire_EXP_Vol01_Free/Texture/Spark/T_Spark_Square_001.uasset | 引用者 1

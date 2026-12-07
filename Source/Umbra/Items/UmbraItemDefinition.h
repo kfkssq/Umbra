@@ -23,7 +23,10 @@ enum class EUmbraEquipmentAffixStat : uint8
 {
 	MaxHealth, MaxResource, AttackSpeed, CriticalChance, Armor, MagicResistance, MoveSpeed,
 	SlashingResistance, BluntResistance, PiercingResistance, FireResistance, LightningResistance,
-	ColdResistance, RadiantResistance, PoisonResistance, ShadowResistance
+	ColdResistance, RadiantResistance, PoisonResistance, ShadowResistance,
+	// Append only: preserve serialized identities.
+	HealthRegen, ResourceRegen, AbilityHaste, Thorn, DodgeChance, BlockChance, BlockReduction, ShieldStrength, HealingBonus, ShieldGeneration, LuckyHitChance,
+	AttackPowerBonus, AbilityPowerBonus, MoveSpeedBonus, CooldownReduction, ResourceCostReduction
 };
 
 USTRUCT(BlueprintType)
@@ -54,6 +57,8 @@ USTRUCT(BlueprintType)
 struct FUmbraAffixIdentity
 {
 	GENERATED_BODY()
+	/** Stable school comparison budget; copied with the roll, never inferred from its candidate index. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName SchoolBudgetGroup;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName AffixId;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) EUmbraAffixKind Kind = EUmbraAffixKind::Attribute;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) EUmbraPrimaryAttribute Primary = EUmbraPrimaryAttribute::Strength;
@@ -74,7 +79,7 @@ struct FUmbraAffixRollConfig : public FUmbraAffixIdentity
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<float> ExplicitValues;
 	/** Round uniform candidates to integral native units. Explicit candidates must already be integral. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bIntegerValues = false;
-	bool BuildCandidates(TArray<float>& Out) const;
+	UMBRA_API bool BuildCandidates(TArray<float>& Out) const;
 };
 
 USTRUCT(BlueprintType)
@@ -170,4 +175,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment", meta = (ClampMin = "0")) float Armor = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment", meta = (ClampMin = "0")) float MagicResistance = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment", meta = (ClampMin = "0")) float Weight = 0.f;
+	/** Original imported units; -1 means no verified source record. Weight is the gameplay override. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment|Source") float SourceWeight = -1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment|Template") FName EquipmentTemplate;
+	/** Explicit migration keeps old definitions' intrinsic MR unchanged. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Equipment|Template") bool bScaleIntrinsicMagicResistance = false;
 };

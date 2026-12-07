@@ -1,0 +1,913 @@
+{
+  "date": "2026-12-08",
+  "engine": "5.8.2",
+  "repaired_packages": 62,
+  "registry": {
+    "packages": 32550,
+    "missing": {},
+    "redirectors": [
+      "/Game/Items/Armor/DA_Armor_1730_Hands",
+      "/Game/ParagonSparrow/Characters/Global/MaterialLayers/Metal/T_Kurohane_Metal_Tiling_D",
+      "/Game/UI/CharacterMenu/WBP_AttributeMenu"
+    ]
+  },
+  "file_integrity": {
+    "baseline_count": 32977,
+    "changed": [
+      "Content/Asset/Barbar/Materials/ShockWaveEnergy/MI_Refraction_Inst.uasset",
+      "Content/Asset/BlinkAndDashVFX/Materials/Shared/MI_VFX_Flare.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Bag.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_Health.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_MainMenu.uasset",
+      "Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Options.uasset",
+      "Content/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp.uasset",
+      "Content/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4.uasset",
+      "Content/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5.uasset",
+      "Content/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor.uasset",
+      "Content/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose.uasset",
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose.uasset",
+      "Content/Asset/Vefects/Free_Fire/Demo/Materials/MI_GridMetrics.uasset",
+      "Content/Asset/Vefects/Level_Up_VFX/Demo/Materials/MI_GridMetrics.uasset",
+      "Content/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD.uasset",
+      "Content/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU.uasset",
+      "Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.uasset",
+      "Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02.uasset",
+      "Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03.uasset",
+      "Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack.uasset",
+      "Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump.uasset",
+      "Content/Characters/Rogue/Meshes/PA_SparrowClothBody.uasset",
+      "Content/LevelPrototyping/Interactable/Target/BP_WobbleTarget.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Attack_A.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Combat_JogFwd.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Death_A.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/HitReact_Front.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_Idle.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_JogFwd.uasset",
+      "Content/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Blendspaces/IdleToRun_A_Combat.uasset",
+      "Content/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_CylShadows.uasset",
+      "Content/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Dynamics.uasset",
+      "Content/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Physics.uasset",
+      "Content/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Skeleton.uasset",
+      "Content/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Materials/M_Sparrow_Tough_Armor.uasset"
+    ],
+    "missing": [],
+    "added": [
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny.uasset"
+    ],
+    "unexpected_changes": []
+  },
+  "animation_count": 14,
+  "animation_frames": 739,
+  "animation_bone_transforms": 69188,
+  "blueprints_compiled": 12,
+  "rogue_pie_cases": 9,
+  "enemy_montages": [
+    {
+      "asset": "/Game/Blueprints/Enemies/Animation/AM_Enemy_BasicAttack.AM_Enemy_BasicAttack",
+      "duration": 1.0
+    },
+    {
+      "asset": "/Game/Blueprints/Enemies/Animation/AM_Enemy_HitReact_Front.AM_Enemy_HitReact_Front",
+      "duration": 0.6666666865348816
+    },
+    {
+      "asset": "/Game/Blueprints/Enemies/Animation/AM_Enemy_Death.AM_Enemy_Death",
+      "duration": 2.133333444595337
+    }
+  ],
+  "world_presentation_passed": true,
+  "automation": {
+    "tests": 124,
+    "succeeded": 104,
+    "succeeded_with_warnings": 7,
+    "failed": 13,
+    "not_run": 0,
+    "in_process": 0,
+    "new_failures": [],
+    "state_changes": [],
+    "failures": [
+      {
+        "test": "Umbra.Attributes.DebugInputAndWidget",
+        "errors": 1,
+        "previous_errors": 1
+      },
+      {
+        "test": "Umbra.Combat.EnemyDefenses",
+        "errors": 2,
+        "previous_errors": 2
+      },
+      {
+        "test": "Umbra.Items.Generation.ProductionAssets",
+        "errors": 14056,
+        "previous_errors": 14056
+      },
+      {
+        "test": "Umbra.Items.RandomBaseline.TransferAndEffects",
+        "errors": 6,
+        "previous_errors": 6
+      },
+      {
+        "test": "Umbra.Items.Tooltip.Classification",
+        "errors": 4,
+        "previous_errors": 4
+      },
+      {
+        "test": "Umbra.Loot.Armor1730Definitions",
+        "errors": 5,
+        "previous_errors": 5
+      },
+      {
+        "test": "Umbra.UI.CombatInfo.LiveBinding",
+        "errors": 1,
+        "previous_errors": 1
+      },
+      {
+        "test": "Umbra.UI.Equipment.PreviewLifecycle",
+        "errors": 3,
+        "previous_errors": 3
+      },
+      {
+        "test": "Umbra.UI.Items.TooltipHover",
+        "errors": 1,
+        "previous_errors": 1
+      },
+      {
+        "test": "Umbra.UI.Items.TooltipLayoutStability",
+        "errors": 13,
+        "previous_errors": 13
+      },
+      {
+        "test": "Umbra.UI.Items.TooltipLifecycle",
+        "errors": 2,
+        "previous_errors": 2
+      },
+      {
+        "test": "Umbra.UI.Items.TooltipTitleColor",
+        "errors": 2,
+        "previous_errors": 2
+      },
+      {
+        "test": "Umbra.UI.WorldPresentation",
+        "errors": 1,
+        "previous_errors": 1
+      }
+    ],
+    "total_duration": 769.3673706054688
+  },
+  "combined_known_failures": 12,
+  "build": "UmbraEditor Win64 Development succeeded; build-final.log",
+  "preview_mesh_recovery": {
+    "source": "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SKM_Manny",
+    "target": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny",
+    "skeleton": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin"
+  },
+  "asset_packages": [
+    {
+      "package": "/Game/Asset/Barbar/Materials/ShockWaveEnergy/MI_Refraction_Inst",
+      "properties": [
+        "ScalarParameterValues"
+      ],
+      "actions": [
+        "remap_curve_atlas_to_existing_Barbar_atlas_keep_scalar_values"
+      ],
+      "before_sha256": "3962286b1c30bd6520807900af0395b2de5b087b0e6839609ebd87db90d7320e",
+      "after_sha256": "44195f7426c90b58f962b595f02801a3fab34b4472f34529db31612c124a511a"
+    },
+    {
+      "package": "/Game/Asset/BlinkAndDashVFX/Materials/Shared/MI_VFX_Flare",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "9c84574036ef3c76803d322fd32cd6c2c3437458231f5aa5b566e3d8d06bc58b",
+      "after_sha256": "19554ee8fe7b7bd52fc1d1a6047b0c8859dbfcc1e8eadf81bacb055417e48d7b"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "f74342c02c2d0841f48f4d0e236351854cf936bb2af83b0ea846538a6a4b0468",
+      "after_sha256": "976ca6ed4ee6e4eb3d23227cd8efabb87c46a85c8efcf7cbe4177247057bdadd"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "41c531447dd7ec29ffcb184d78b9814bca3bc7397cb6ef60638aab79e5b7a7ff",
+      "after_sha256": "0a13d63572c1a479e83af9f7c507957e1feb80ea1007799931d6f3ba96f7bfd5"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "f4745634e68b731f140957405e0dd2638432133f2329efad879a8f2893b7a46b",
+      "after_sha256": "43258f6c29816948a891192f8cf7a626e8a5ddb295cff4cd898b021d0b64caf0"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor",
+      "properties": [
+        "PreviewMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "363d05dee8507fcb7fe844e3dd3d4544e4ce80b40e24ef1bed15c3543e6cf481",
+      "after_sha256": "85924d72b5206883651e6a2eb5ebdabdf65e3472b6689e210a6a5165ad1ccb8f"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "e046b14bd4d5d9e694edcf98814b7c6711cf4ae357f03029c41d990920f7fd05",
+      "after_sha256": "ee1eb93f204749e8c74f22dceb10505dd0ff0a07787de3f23c3a7ae9df8a9c43"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "beb79500fb3bb040c41fe934c1d5383149302a872da376a9bcbc60dea6d2343c",
+      "after_sha256": "b13b44e06a3f866024ca6622905731ccf8cf3f29262f72a81800d8826550c3be"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "c7f0f0a921d83cc86e7bd4dce08f506880a2bb66fd08c3887e2277e9561ed759",
+      "after_sha256": "1d94f20ce0a2c476c15c5b09a7c02ee9236f597185e6bf08bb8ab4616f921366"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin",
+      "properties": [],
+      "actions": [
+        "resave_already_resolved_state_without_property_edits"
+      ],
+      "before_sha256": "b1d17f434426d0f426d152671b697a7a44c2b2f479be581ee311d148482192e9",
+      "after_sha256": "b1d17f434426d0f426d152671b697a7a44c2b2f479be581ee311d148482192e9"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "b81e4928373426e1390c2ad2492ada2bfd762768acb59646f9c2c3977b91398b",
+      "after_sha256": "b81e4928373426e1390c2ad2492ada2bfd762768acb59646f9c2c3977b91398b"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "9ecce3f8494dcf6788b14b3021eedbf4250e0bf13a748f240a9930f69c21473e",
+      "after_sha256": "3328d2f794c1b0674089d885d1d3f76e5054d5cbcb66073e94eef1da6257aca4"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "185ce2b36d32d7cde5412aa9752e072eb0fde630ddb3074b7588cb40f1391c68",
+      "after_sha256": "00b161587a071c7daa3886e20daaa47c9375d74903219b6bc2a88ea5dfc93231"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "6edbe03849f5208d23c63bc9ebe6395e5e5e33b58daf5874de2fc0bfedc832ec",
+      "after_sha256": "bc41ba0771caf89149409a79dd911c24d3c2d5a94b92401a1ac352c3470cb3c2"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "264138c19c26ef543afb2e1103600ce6443b599f551cdeb0248ab32cbdb365ec",
+      "after_sha256": "4b0acc60f4f8edc5e1d912c53d8698fd9bd81d8e4ca349abb2d133d9ed6758a4"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "0826bf3e777b82dcc11922158d3f6266c7fdb8f29f43c82cee7df24ff3c931b3",
+      "after_sha256": "2c41d00ec707bf49bfbbfb834f33d589cbd22f2f4a11150e74b038e79dec426d"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "81273063543036948aea9eeec4e4cbfdec17b48b27ba054ab7a88396722a65ff",
+      "after_sha256": "ab7d7ee05b02b42c13e07d35262c7a1cfcef44cf4383e92f9b6aa66ceec5bb8a"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "495db22ca20052a0fbf34568019860a047ec0ef49407b63b98bd92479d513b0e",
+      "after_sha256": "718af6a027afb175a75b32b2f326247743b34c4c65fc646089bc3f03430ec0c0"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "9416f4274b21c4e0bb0e84a7a02dc31340e7a08595bc709425560d05e19c27a2",
+      "after_sha256": "53b4b6e2cfefd95fbf1e75da403dcdc00b57a293ee0ed671252d2216a0ed45b4"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "e37d259fc92a5ed39f89c689dc3010ccd44b4bd98483146322c1df7cbb20a074",
+      "after_sha256": "cad24e84117f69f9d7f2f2d48146bfce6e1c6456933ccaae34da954c21b8e2b7"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "12a478772f3113ca98bb78d18f2e318a0a233fad64b5c59a14264c314c2b3736",
+      "after_sha256": "a18fe2e3adfc0ff1110318c71ebb4fcc0bab657799c7b2539fab10e5b4d4986d"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "09f98a592e5cf05700faeed63d816f08339fd84e9ce1f991133a58f0b2dcee3d",
+      "after_sha256": "2451a8cc0f6f217cbf4db1e30e45b79d1a465b1c7cc251b9bb03b2a583943f71"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "c15541cd237730405ddc189de949e755028700096c71b54a5ade31a08cf21acc",
+      "after_sha256": "950f3502105a8f88ccd0488e5d77a8ab9d173d98a399a16ff740cd410adf4c93"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "a039eb590612457328ddf348b87150ec52116a8ea4de7935fcc405052e656a90",
+      "after_sha256": "39d95fcd1be077f35f14efdc7407a80e710975e4cfe1154858471cc36d45fe01"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "0b3dfacd1f3d1ef781a9548ec67294727432b2ec555365d13308fb1c90516771",
+      "after_sha256": "750273356cd3f56c70403734c6e63ddc86ff73c370375bbca6a51bc52d799a81"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "881d6db07e5ea8d69a7f4d0b28116b013b5892f78d0d2c69743cfae012384094",
+      "after_sha256": "4b7772b22eded7bc7f962efc15759fd15683f69a0448d2a37d4f31849a47fdcd"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "bcacc2fab9ea723753035188de718afe16940b4f1af8828e3f6fab4b32abb694",
+      "after_sha256": "8e975fd7ffb9aa9fe91b703e363293ca881afa77d30aeccda6b702cb7cb58f05"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "a51a725bbc70656f41ac1165530800b3095664c63c15c7bdc80c60de7aa81098",
+      "after_sha256": "c1dcb6289e8d9e15830204a8445b0648831c39acfb96750948b2e000ce7d676a"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose",
+      "properties": [
+        "PreviewSkeletalMesh",
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "6e0fb1efde5e278c938829af370603b4c565aab92d2b2e0d03121020806f72a0",
+      "after_sha256": "8fef7d178daeb6f772e9d378373de4768dea315382ffd1f434403d79fc99e22f"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose",
+      "properties": [
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty"
+      ],
+      "before_sha256": "9e62bcc274e2bda3e16116e4080f6a082290762bcc760b907061c7f7dec93421",
+      "after_sha256": "134d73a9f9022975f0bc139b120ef7e07afb90ac88ca337d000832a85625e45a"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose",
+      "properties": [
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty"
+      ],
+      "before_sha256": "6cb524f5c507cba38fde07e178d56afd6331c40a1e1f91335f8fa637b2ca9bf7",
+      "after_sha256": "a02706269e5fd003b40c66c054afff13fc414c68c2267c2a30c102f4854675ae"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose",
+      "properties": [
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty"
+      ],
+      "before_sha256": "a9eaa5daee4107f9596abaf8132b0eccb7f46918ea4fce28fd12865d30947b1e",
+      "after_sha256": "e9c01e97d244e44193d0867e0641bb25b92619ae6739aab2559eb566b7d1bf56"
+    },
+    {
+      "package": "/Game/Asset/Vefects/Free_Fire/Demo/Materials/MI_GridMetrics",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "9c3468e074e3e4cd6ee4d93cd35788ceeced60fd7f6a7c0b572267af3239a35e",
+      "after_sha256": "76e08ac0fc5c54c615d2782d441fbf3c16588e99b40be47027f0432db6614db9"
+    },
+    {
+      "package": "/Game/Asset/Vefects/Level_Up_VFX/Demo/Materials/MI_GridMetrics",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "ec5a448f6b112c8bf2b0b5c882c7e4e3774e7ad39e3d99dc39d5bcc96af86b3b",
+      "after_sha256": "7e5dbf7531bd1af3a486bfcdacf037f486281f477b89a738c66b1e540d595a93"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Bag",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "ccc4adba4532ed6832ad049a7839f169cac16a3b464adc54a598dc29a0b2903b",
+      "after_sha256": "aae75592e9246fc22346668d0fefeabc29d681baeba75d9d848e85bb18ea317d"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "c18ebe749cfc29521a88cc2f393c3ee6f74850505e27b1be3e7fc1740636fbe6",
+      "after_sha256": "95d9b2ce15a5f88425de7c26e86dc634d15e1cf0bb1cf7a46f8d8ff081952bbb"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_Health",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "625db3afbf554f95ec2f506e8424c3f9d346cccb6f1380c80055e14b3c8cc0cc",
+      "after_sha256": "c64bd0508de599d313a54ab9ee5574f3572a71fda451ecd845c43a28a5d0ac97"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "5ad8e3f003bbdad222a58ab57756577e418a1e442e057894384da27da54883e2",
+      "after_sha256": "f3a73d0e43697ecc0fc0b783fa8fe4b26255b65efb4447815263d5a10b4f748a"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "a3d5c11f7c9de75fc7dede3eaa2d00bbcc779dcb4b5e2e6bd644510739e76569",
+      "after_sha256": "d6000ca79561b0fefd9cc3740829faff968fa1dc2586a809efde35c5ac526f3a"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_MainMenu",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "293f1898d7173ea32231dfb2ebcab5f6b541be05ed4bbd8e7f878506bce9f3f5",
+      "after_sha256": "1b44c4f026e1bbf79f20e4b5a4896b729176418fb69061400c6f95cc666b1eb9"
+    },
+    {
+      "package": "/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Options",
+      "properties": [
+        "LastEditedDocuments"
+      ],
+      "actions": [
+        "remap_last_edited_documents_to_own_package"
+      ],
+      "before_sha256": "fddfb4a574450e80260530c8b282367330dce288d0d62518df2cc07809eb9704",
+      "after_sha256": "9c3857f4833e003068d25d5f80349343e5683ebf97c1f5048229a3f64946359f"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD",
+      "properties": [
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty"
+      ],
+      "before_sha256": "84bc38026ea29082bebd43c3bf6a753d4b20c8db3daefd3c564b20b0a32ac2ea",
+      "after_sha256": "e9d663bf1a774f941665a4030f16ea64cba5ff0f68695e6e4393b04f1ed171a6"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU",
+      "properties": [
+        "RetargetSourceAsset"
+      ],
+      "actions": [
+        "clear_dead_animation_source_link_only_if_cached_reference_pose_empty"
+      ],
+      "before_sha256": "64a1f8fc514344166e3b7c8fefec2240f78cfd8a13a95819eeed56b01e1b3556",
+      "after_sha256": "50306891773e4018d07d6dd659fbcb08f19ea019e13d29fc16cd76362eb68760"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+      "properties": [
+        "PathToLevelSequence",
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "clear_missing_editor_level_sequence_link_preserve_baked_animation",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "f7afc3249b6568bfe1bccdc646b96cb62bc0a9a1f14d523ea910f84eca6702f7",
+      "after_sha256": "3fc838bff645dfd065d67c7706f0f05c93182830abf130363664441b1c45f28a"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02",
+      "properties": [
+        "PathToLevelSequence",
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "clear_missing_editor_level_sequence_link_preserve_baked_animation",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "8768b3b8dd21b8c4d3efcfd6920446cf00e2c3f56ad859f9776a3b359fd4ac7c",
+      "after_sha256": "b0aa15f7d55d6b17f508cfc09789e89a413a69f2aef5080b144a362f265a5253"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03",
+      "properties": [
+        "PathToLevelSequence",
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "clear_missing_editor_level_sequence_link_preserve_baked_animation",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "205d5d86b30237dcdc311f1f31a2785c4a5ca76dedce21f31dd729b0872220cc",
+      "after_sha256": "ae5a6cf89667dcc829ab583fde13e60ec095b6a10023358e511c373639029781"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack",
+      "properties": [
+        "PathToLevelSequence",
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "clear_missing_editor_level_sequence_link_preserve_baked_animation",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "471c05db7bfa5f010b3fdd26d05d3b136ba53d0ec8258fea0e88ffcb01f5c6c4",
+      "after_sha256": "9155a5a16393f7da184c1f2d2c50d4e39c0d45f5780c8676a325b931cb19c594"
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump",
+      "properties": [
+        "PathToLevelSequence",
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "clear_missing_editor_level_sequence_link_preserve_baked_animation",
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "636979a45e3cff94d21fabcd44da5be8fc88bae98525d28866c2f2df57bae4a5",
+      "after_sha256": "459c3ec0275dc5776c219376265e7e435e0cabd84b4181448c352b234525bf5a"
+    },
+    {
+      "package": "/Game/Characters/Rogue/Meshes/PA_SparrowClothBody",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "e37f9ad6c41c4d7e97623a1df0c541401108ff667684d469ddfc32ab0eb3f4d7",
+      "after_sha256": "ed16cb4cca0baaf7e984645d7f3a299f8a5df2534fbd7d5f1b0a520918ae1daa"
+    },
+    {
+      "package": "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget",
+      "properties": [],
+      "actions": [
+        "resave_already_resolved_state_without_property_edits"
+      ],
+      "before_sha256": "8bd8784bf03cb945d63deb2c4c22261a9a9ea2af1f84766805ca92ec7b521ab3",
+      "after_sha256": "823006c903e3e1585a35b707a3c4c5f20fdf63c33433be821866e144819a577f"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Attack_A",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "f93b36e8769739a27df248e262a3bad878424e5d9b39b73c11d6be8427a0b096",
+      "after_sha256": "26c8256534fb2b9cba671b81e0d31aece000c29956753d66e03c4546d9431823"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Blendspaces/IdleToRun_A_Combat",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "fb887a1b3adc031bf2dabc87d4785c86ffdfed0fc837e5bf47f7cddae8413df1",
+      "after_sha256": "955587d34f8686d3855c81026fa5d64792e9baad9c2a56940db7349fc9db029c"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Combat_JogFwd",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "0e1bdf8412287bc5946bc7d2d0ddfd69c70bb28b3fdb11592eeeac87ff811d45",
+      "after_sha256": "626bdf35911dac3395ad5e47b26ff707b47bd18cace0e71db716b3c92b8e170a"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/Death_A",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "c1f538a4b7add5847603b3bf98208b98942c15eddaac6a1475a80c77b26c77bc",
+      "after_sha256": "fb4d47d9dcc0d28712f18ce6389f94827822074690884f92c8c50eb72c1c4f3e"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/HitReact_Front",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "038fe8e8300ce578c14104770ee6c986ae8c4296b815171f06b5ad4dd3540aba",
+      "after_sha256": "62b279adc6b0dc89dd141cc6546f5a21d05e4f9d0b2bc7813aa43f9dc17516eb"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_Idle",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "3f7520bf06b055a67c1637271c06e269b3d7490a311d21cbfb73301685f1ca18",
+      "after_sha256": "ca952bdaeb139d6bb82c2f0de612f0cd6757e1e55bebe41aa328766e464d2297"
+    },
+    {
+      "package": "/Game/ParagonMinions/Characters/Minions/Down_Minions/Animations/Melee/NonCombat_JogFwd",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "a4483345f887f466a4c4ab41f60e151c3ab2257b94f5c77402f649c3d22363fe",
+      "after_sha256": "f5061fbe0ef29a0de70e13e9deda299612c7733a7d9b68f5c49463db6b9ba606"
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_CylShadows",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "42384b5238aca9df51a62ad1410f7c36422a0a012ee868fe8585457ac2f4e6a9",
+      "after_sha256": "c259915c3190937407cdb77c5c8dce129af18a4d5a186860e81588f1628ac061"
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Dynamics",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "63185361092089e33af855ac476eb1f7a43947cdc9bb5c85a40dea9ab74f7572",
+      "after_sha256": "ce5b0e38f755f0f3631ab48988938d67b3983e844122ea72908a109d570c5660"
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Physics",
+      "properties": [
+        "PreviewSkeletalMesh"
+      ],
+      "actions": [
+        "repair_preview_mesh_path"
+      ],
+      "before_sha256": "f2929c3f1bdfc650e9b1636a3ac408e561e992301192bf11b62d039097e98be6",
+      "after_sha256": "e195fc70e1c88b2903c6ace22573409530b86bb59171eb212afc100bddae390f"
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow_Skeleton",
+      "properties": [],
+      "actions": [
+        "resave_already_resolved_state_without_property_edits"
+      ],
+      "before_sha256": "b5cc8e875e65bef55ef886b7d79ae5bf23c23c86ef9fb3eef20759c2217a1de2",
+      "after_sha256": "490604b653a1ef0340d756dc202f564f7c25dd8f27410722379559e43e842978"
+    },
+    {
+      "package": "/Game/ParagonSparrow/Characters/Heroes/Sparrow/Skins/Tough/Materials/M_Sparrow_Tough_Armor",
+      "properties": [
+        "TextureStreamingData"
+      ],
+      "actions": [
+        "remove_only_missing_unnamed_streaming_cache_entries"
+      ],
+      "before_sha256": "e817931ad1148760662d4f306f5f3250afb3daebcd77c2ebf73ba30c216912f3",
+      "after_sha256": "1b573776d91fd7fa66838a7aae472c9b9b426ef2339eb33bdf899bab2834fc0b"
+    }
+  ],
+  "not_validated": [
+    "Full Cook/package",
+    "Multiplayer",
+    "Exhaustive visual/audio review"
+  ],
+  "local_evidence": "Saved/DependencyRepair20261208"
+}

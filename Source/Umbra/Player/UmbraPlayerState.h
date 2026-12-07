@@ -12,6 +12,7 @@
 #include "Inventory/UmbraInventoryComponent.h"
 #include "UmbraPlayerState.generated.h"
 
+class UUmbraProgressionComponent;
 class UUmbraAbilitySystemComponent;
 class UUmbraAttributeSet;
 class UUmbraGameplayAbility;
@@ -53,6 +54,20 @@ class UMBRA_API AUmbraPlayerState : public APlayerState, public IAbilitySystemIn
 
 public:
 	AUmbraPlayerState();
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Survival") TObjectPtr<class UUmbraSurvivalComponent> SurvivalComponent;
+	/** Authored identity, independent of equipped weapons and current abilities. */
+	/** Authored hero identity; empty keeps the session player-name fallback. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") FText CharacterDisplayName;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") FText CharacterClassName;
+	/** Optional class artwork; null preserves existing widget-authored portraits. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") TObjectPtr<class UTexture2D> CharacterPortrait;
+	/** Static portrait crop: normalized left, top, right, bottom. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") FVector4 CharacterPortraitUV = FVector4(0,0,1,1);
+	/** Optional character-specific rigs; unset preserves the existing character's UI configuration. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") TSubclassOf<AActor> PortraitCaptureClass;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") TSubclassOf<AActor> FullBodyPreviewClass;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Identity") TObjectPtr<class UMaterialInterface> DynamicPortraitMaterial;
+	UFUNCTION(BlueprintPure, Category="Progression") UUmbraProgressionComponent* GetProgressionComponent() const { return ProgressionComponent; }
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	void GrantInitialAbilities();
@@ -77,7 +92,7 @@ public:
 	/** The configured primary attack CDO supplies the same 1x period used by combat. */
 	const UUmbraBasicAttackAbility* GetPrimaryAttackAbilityDefaults() const;
 
-	/** Consume an inventory item (by identity) and equip it to an empty slot. Fails without touching either side. */
+	/** Equip by identity; displaced equipment returns to the incoming item's inventory cell. */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Inventory|Transfer")
 	EUmbraTransferResult EquipFromInventory(EUmbraEquipmentSlot Slot, FGuid InstanceId);
 
@@ -86,6 +101,7 @@ public:
 	EUmbraTransferResult UnequipToInventory(EUmbraEquipmentSlot Slot, FGuid ExpectedInstanceId, FUmbraInventoryItem& OutReturnedItem);
 	EUmbraTransferResult UnequipToInventorySlot(EUmbraEquipmentSlot Slot, FGuid ExpectedInstanceId, int32 TargetSlot, FUmbraInventoryItem& OutReturnedItem);
 	EUmbraInventoryResult MoveInventoryItem(FGuid InstanceId, int32 TargetSlot);
+	EUmbraTransferResult MoveEquippedRelic(FGuid InstanceId, EUmbraEquipmentSlot Target);
 
 	UFUNCTION(BlueprintPure, Category = "Inventory")
 	UUmbraInventoryComponent* GetInventoryComponent() const { return InventoryComponent; }
@@ -96,6 +112,7 @@ protected:
 	virtual void BeginPlay() override;
 
 private:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Progression", meta=(AllowPrivateAccess="true")) TObjectPtr<UUmbraProgressionComponent> ProgressionComponent;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UUmbraInventoryComponent> InventoryComponent;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Equipment", meta = (AllowPrivateAccess = "true"))

@@ -1,0 +1,81 @@
+{
+  "license": "Pixabay Content License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "status": "imported_bound_center_reaction",
+  "sample_rate": 44100,
+  "processing": "Full source lengths; simultaneous file starts; no trim, pitch, EQ or compression. Stereo preserved; sinc resampling; separate peak calibration; shared output gain.",
+  "sources": [
+    {
+      "id": "explosion",
+      "author": "JuveriSetila (Freesound), distributed by freesound_community",
+      "url": "https://pixabay.com/sound-effects/film-special-effects-medium-explosion-40472/",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\Source\\freesound_community-medium-explosion-40472.mp3",
+      "sha256": "62394a4fb8554b89e4fa830caf9b84bc2b6a0e0a42f9acc3180531b1a46ce32e",
+      "sample_rate": 24000,
+      "duration": 2.16,
+      "peak": 0.8946413397789001,
+      "peak_dbfs": -0.9670207545426606,
+      "rms": 0.15566944534358812,
+      "frames": 51840,
+      "channels": 2,
+      "asset_path": "/Game/Asset/DownloadedAudio/Pixabay/freesound_community/SW_MediumExplosion40472",
+      "import_wav_sha256": "64d270efe24854c0cde37ab53be64406472b745c07de6274e55fc5faca597d3e",
+      "import_conversion": "Decode full MP3 to PCM16 WAV at native rate, stereo; no trim or gain."
+    },
+    {
+      "id": "fire",
+      "author": "biww",
+      "url": "https://pixabay.com/sound-effects/film-special-effects-big-fire-blast-whoosh-sound-effect-561961/",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\Source\\biww-big-fire-blast-whoosh-sound-effect-561961.mp3",
+      "sha256": "835b4eac70ddb7b114292f7a6ace5f8d3f0c0218e04b83e8dac6357db63474ce",
+      "sample_rate": 44100,
+      "duration": 2.403265306122449,
+      "peak": 0.840753436088562,
+      "peak_dbfs": -1.5066269816937758,
+      "rms": 0.1228942676143401,
+      "frames": 105984,
+      "channels": 2,
+      "asset_path": "/Game/Asset/DownloadedAudio/Pixabay/biww/SW_BigFireBlast561961",
+      "import_wav_sha256": "5b9f495ef87c0b3ea87aa6f12dca1e18c411eb256aaacf784866fff55e02c5e7",
+      "import_conversion": "Decode full MP3 to PCM16 WAV at native rate, stereo; no trim or gain."
+    }
+  ],
+  "mixes": [
+    {
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\01_Balanced.wav",
+      "fire_relative_peak_db": -4.0,
+      "explosion_relative_peak_db": 0.0,
+      "common_output_gain": 0.7012670767128,
+      "duration": 2.403265306122449,
+      "sha256": "6ce314c9a9e5cf5f327c5f0e6090ee4143b95a4d4312d0b1f313d2198e9b7d56",
+      "peak": 0.70794677734375,
+      "peak_dbfs": -2.9999878172428636,
+      "rms": 0.1255026322215844,
+      "frames": 105984,
+      "channels": 2
+    },
+    {
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\02_ExplosionForward.wav",
+      "fire_relative_peak_db": -8.0,
+      "explosion_relative_peak_db": 0.0,
+      "common_output_gain": 0.7276823948297776,
+      "duration": 2.403265306122449,
+      "sha256": "e70685b53e6e4a7c0ef719237156e0e10db57251e37cdafc855afc558402d24d",
+      "peak": 0.70794677734375,
+      "peak_dbfs": -2.9999878172428636,
+      "rms": 0.12192720467928204,
+      "frames": 105984,
+      "channels": 2
+    }
+  ],
+  "validation": {
+    "decode_and_readback": "passed",
+    "stereo_44100_pcm16": "passed",
+    "sample_peak_clipping": "none; peak -3 dBFS",
+    "listening_review": "User selected mix 01_Balanced",
+    "unreal_import": "passed",
+    "gameplay_binding": "PIE passed: 8 committed reactions, 8 central PoisonFireExplosion dispatches across four enemy variants and both orders; subjective in-game listening and multiplayer not verified"
+  },
+  "selected_mix": "01_Balanced.wav",
+  "selected_asset": "/Game/Combat/Elements/Audio/SW_PoisonFireBalanced"
+}

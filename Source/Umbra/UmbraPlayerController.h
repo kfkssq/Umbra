@@ -3,7 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/SlateWrapperTypes.h"
 #include "Inventory/UmbraItemTransferRequest.h"
+#include "Inventory/UmbraTradeRules.h"
+#include "Items/UmbraUpgradeRules.h"
 #include "Audio/UmbraAudioTypes.h"
 #include "GameFramework/PlayerController.h"
 #include "GameplayEffectTypes.h"
@@ -13,6 +16,7 @@
 #include "UmbraPlayerController.generated.h"
 
 class UInputMappingContext;
+class UUmbraCameraPresentationComponent;
 class UInputAction;
 class UUserWidget;
 class UUmbraDamageNumber;
@@ -21,6 +25,15 @@ class UAbilitySystemComponent;
 class UGameplayEffect;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FUmbraHighlightedTargetChanged);
+
+/** Pawn presentation and its independent, session-local progression owner. */
+USTRUCT(BlueprintType)
+struct FUmbraPlayableCharacter
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TSoftClassPtr<class AUmbraPlayerCharacter> PawnClass;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TSoftClassPtr<class AUmbraPlayerState> PlayerStateClass;
+};
 
 UENUM(BlueprintType)
 enum class EUmbraPrimaryActionContext : uint8
@@ -43,12 +56,34 @@ enum class EUmbraQueuedPlayerCommand : uint8
  *  Basic PlayerController class for a third person game
  *  Manages input mappings
  */
-UCLASS(abstract)
+UCLASS(abstract, Config=Game)
 class AUmbraPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 
 public:
+	/** Standalone prototype: preserves each character's PlayerState until this session ends. */
+	UFUNCTION(BlueprintCallable, Category="Character Switching") bool SwitchToNextCharacter();
+	UFUNCTION(BlueprintCallable, Category="Character Switching") bool SwitchToCharacter(int32 CharacterIndex);
+	UFUNCTION(BlueprintPure, Category="Character Switching") int32 GetActiveCharacterIndex() const;
+	/** Returns only a live session state; reading the roster never initializes gameplay. */
+	UFUNCTION(BlueprintPure, Category="Character Switching") class AUmbraPlayerState* GetCharacterState(int32 CharacterIndex) const;
+	/** Static roster identity is available before the inactive character has been spawned. */
+	UFUNCTION(BlueprintPure, Category="Character Switching") class UTexture2D* GetCharacterPortrait(int32 CharacterIndex) const;
+	UPROPERTY(EditDefaultsOnly, Config, BlueprintReadOnly, Category="Character Switching")
+	TArray<FUmbraPlayableCharacter> PlayableCharacters;
+	UPROPERTY(EditDefaultsOnly, Config, BlueprintReadOnly, Category="Character Switching")
+	FKey SwitchCharacterKey = EKeys::Q;
+	/** Cosmetic burst after a successful switch; asset and tuning belong to BP defaults. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Switching|Presentation") TObjectPtr<class UNiagaraSystem> CharacterSwitchEffect;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Character Switching|Presentation", meta=(ClampMin="0")) float CharacterSwitchEffectScale = .65f;
+	/** Only sent after authoritative currency inventory transfer succeeds. */
+	UFUNCTION(Client, Reliable) void ClientGoldPickup();
+	/** One notification per authoritative XP grant, including multi-level grants. */
+	UFUNCTION(Client, Reliable) void ClientLevelUp(int32 NewLevel);
+	/** Blueprint presentation defaults; one-shot spawned at the pawn's feet. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Progression|Presentation") TSoftObjectPtr<class UNiagaraSystem> LevelUpEffect;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Progression|Presentation", meta=(ClampMin="0.1",ClampMax="3")) float LevelUpEffectScale = 0.7f;
 	AUmbraPlayerController();
 	/** Hover takes priority over the persistent auto-attack highlight. */
 	UFUNCTION(BlueprintPure, Category="UI|Target") AActor* GetHighlightedEnemyForUI() const;
@@ -93,6 +128,11 @@ public:
 	virtual void SetPawn(APawn* InPawn) override;
 	UFUNCTION(Client, Unreliable)
 	void ClientShowDamageNumber(FVector WorldPosition, float Damage, uint8 Type, bool bCritical);
+	/** One packet per settled hit keeps simultaneous components together. */
+	UFUNCTION(Client, Unreliable)
+	void ClientShowDamageNumbers(FVector WorldPosition, const TArray<float>& Amounts, const TArray<uint8>& Types, bool bCritical, bool bStatusDamage = false);
+    /** Temporary review opt-in. Keep false in saved player BP until visual approval. */
+    UPROPERTY(EditAnywhere, Category="Debug|Presentation") bool bPreviewStatusDamageMotion = false;
 	/** Shows the server's finished basic-attack damage measurement to the owning player. */
 	UFUNCTION(Client, Reliable)
 	void ClientShowAttackDamageMeasurement(float Seconds, int32 AttackStarts, int32 DamagingHits,
@@ -104,6 +144,7 @@ public:
 
 	void RequestAttributeDebugOperation(AActor* Target, EUmbraAttributeDebugOperation Operation);
 	void StopPointerActionsForDebugUI();
+    void ClearPrimaryAttackIntent();
 	bool IsPointerOverAttributeDebugPanel() const;
 	void AttributeDebugPanelRemoved(UUmbraAttributeDebugPanel* RemovedPanel);
 
@@ -122,6 +163,9 @@ public:
 
 	/** Returns the current visibility-channel hit under the mouse cursor. */
 	bool GetCursorGroundHit(FHitResult& OutHitResult) const;
+	bool GetCameraAwareCursorHit(FHitResult& OutHitResult, bool bTraceComplex = false) const;
+	void AddCameraCursorIgnores(FCollisionQueryParams& Query) const;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera") TObjectPtr<UUmbraCameraPresentationComponent> CameraPresentation;
 
 	/** Stops following the current navigation path. */
 	void CancelAutoMove();
@@ -150,9 +194,30 @@ public:
 	void ToggleCharacterMenu();
 
 	UFUNCTION(BlueprintPure, Category = "UI|Character Menu")
-	bool IsCharacterMenuOpen() const { return bCharacterMenuOpen; }
+	bool IsCharacterMenuOpen() const { return bCharacterMenuOpen || ServiceScreen != nullptr; }
+	UFUNCTION(BlueprintCallable, Category="Service") void BeginServiceInteraction(class AUmbraServiceActor* Service);
+	UFUNCTION(BlueprintCallable, Category="Service") void CloseServiceScreen();
+	void RequestMerchantStock(AUmbraServiceActor* Merchant, FGuid Session);
+	void SubmitForgeUpgrade(AUmbraServiceActor* Forge, FGuid Session, FGuid Item, int32 Revision);
+	void SubmitMerchantTrade(AUmbraServiceActor* Merchant, FGuid Session, int32 PlayerRevision, int32 MerchantRevision, const TArray<FUmbraTradeLine>& PlayerOffer, const TArray<FUmbraTradeLine>& MerchantOffer);
+	UFUNCTION(BlueprintPure, Category="Service") UUserWidget* GetServiceScreen() const { return ServiceScreen; }
 
 protected:
+	UPROPERTY(Transient) TArray<TObjectPtr<class AUmbraPlayerState>> CharacterStates;
+	bool bSwitchingCharacter = false;
+	void RefreshCharacterWidgets();
+	void CleanupCharacterStates();
+	/** BP defaults select presentation assets; null disables the respective feedback. */
+	UPROPERTY(EditDefaultsOnly, Category="UI|Pointer Feedback")
+	TObjectPtr<class UTexture2D> AttackCursorTexture;
+	/** Logical Slate units; BP defaults override this native size. */
+	UPROPERTY(EditDefaultsOnly, Category="UI|Pointer Feedback", meta=(ClampMin="8", ClampMax="128"))
+	float AttackCursorSize = 40.f;
+	UPROPERTY(EditDefaultsOnly, Category="UI|Pointer Feedback")
+	TObjectPtr<class UNiagaraSystem> MoveClickEffect;
+	/** Uniform scale of the authored Niagara effect; BP defaults override this value. */
+	UPROPERTY(EditDefaultsOnly, Category="UI|Pointer Feedback", meta=(ClampMin="0.01"))
+	float MoveClickEffectScale = 1.f;
 	/** Root combat HUD configured by BP_UmbraPlayerController. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<UUserWidget> CombatHUDClass;
@@ -212,6 +277,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Auto Move", meta = (ClampMin = "1.0", UIMin = "1.0"))
 	float AutoMoveAcceptanceRadius = 60.0f;
 
+	/** Opt-in for zero-friction separate braking: leave room for the next input tick and deceleration. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Auto Move")
+	bool bUsePredictiveAutoMoveBraking = false;
+
 	/** Distance at which the next point along an automatic path becomes active. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Auto Move", meta = (ClampMin = "1.0", UIMin = "1.0"))
 	float PathPointAcceptanceRadius = 50.0f;
@@ -254,6 +323,30 @@ protected:
 	bool ShouldUseTouchControls() const;
 
 private:
+	class AUmbraServiceActor* GetServiceUnderCursor() const;
+	void UpdateServiceInteraction();
+	void ShowServiceScreen(TSubclassOf<UUserWidget> WidgetClass);
+	UFUNCTION() void OpenServiceTrade();
+	UFUNCTION() void OpenServiceForge();
+	UFUNCTION() void PlayServiceRumour();
+	UPROPERTY(Transient) TObjectPtr<UUserWidget> ServiceScreen;
+	TWeakObjectPtr<class AUmbraServiceActor> HoveredService;
+	TWeakObjectPtr<class AUmbraServiceActor> PendingService;
+	TWeakObjectPtr<class AUmbraServiceActor> ActiveService;
+	double ServiceApproachDeadline = 0;
+	UPROPERTY(EditDefaultsOnly, Category="UI|Pointer Feedback") TObjectPtr<class UTexture2D> InteractionCursorTexture;
+	UPROPERTY(Transient) TObjectPtr<class UUmbraAttackCursor> InteractionCursorWidget;
+	void InitializePointerFeedback();
+	void UpdatePointerFeedback();
+	void ShowMoveClickFeedback(const FVector& Destination);
+	void ClearPointerFeedback();
+	UPROPERTY(Transient) TObjectPtr<class UUmbraAttackCursor> AttackCursorWidget;
+	UPROPERTY(Transient) TObjectPtr<class UNiagaraComponent> ActiveMoveClickEffect;
+	UFUNCTION(Server, Reliable) void ServerForgeUpgrade(AUmbraServiceActor* Forge, FGuid Session, FGuid Item, int32 Revision);
+	UFUNCTION(Client, Reliable) void ClientForgeUpgrade(FGuid Session, EUmbraUpgradeResult Result);
+	UFUNCTION(Server, Reliable) void ServerMerchantStock(AUmbraServiceActor* Merchant, FGuid Session);
+	UFUNCTION(Server, Reliable) void ServerMerchantTrade(AUmbraServiceActor* Merchant, FGuid Session, int32 PlayerRevision, int32 MerchantRevision, const TArray<FUmbraTradeLine>& PlayerOffer, const TArray<FUmbraTradeLine>& MerchantOffer);
+	UFUNCTION(Client, Reliable) void ClientMerchantStock(FGuid Session, EUmbraTradeResult Result, FUmbraInventorySnapshot PlayerSnapshot, FUmbraInventorySnapshot MerchantSnapshot);
 	UFUNCTION(Server, Reliable) void ServerItemTransfer(FUmbraItemTransferRequest Request);
 	UFUNCTION(Client, Reliable) void ClientItemTransferResult(FUmbraItemTransferResponse Response);
 	int32 NextItemTransferRequest = 0;
@@ -301,6 +394,9 @@ private:
 	/** Strong reflected reference prevents the viewport widget from being garbage collected. */
 	UPROPERTY(Transient)
 	TObjectPtr<UUserWidget> CombatHUD;
+	void UpdateDialogueHUDVisibility(bool bDialogueOpen);
+	TOptional<ESlateVisibility> CombatHUDVisibilityBeforeDialogue;
+	TOptional<ESlateVisibility> SkillBarVisibilityBeforeDialogue;
 	UPROPERTY(EditDefaultsOnly, Category="UI|Skills")
 	TSubclassOf<UUserWidget> SkillBarClass;
 	/** DPI-independent offset from bottom center, configured alongside the existing HUD. */

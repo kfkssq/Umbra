@@ -63,6 +63,11 @@ FUmbraItemTransferResponse AUmbraPlayerController::ProcessItemTransfer(const FUm
 		default: Response.Result = EUmbraTransferResult::TransferFailed; break;
 		}
 	}
+	else if (Request.Operation == EUmbraItemTransferOperation::MoveRelic)
+	{
+		for (const auto& Entry : Equipment.Items) if (Entry.InstanceId == Request.InstanceId) Response.Instance = Entry.GetInstance();
+		Response.Result = State->MoveEquippedRelic(Request.InstanceId, Request.EquipmentSlot);
+	}
 	else Response.Result = EUmbraTransferResult::InvalidItem;
 	return Response;
 }

@@ -5,6 +5,7 @@
 #include "GameplayEffectTypes.h"
 #include "Items/UmbraItemDefinition.h"
 #include "Items/UmbraItemInstance.h"
+#include "Equipment/UmbraSchoolRules.h"
 #include "UmbraEquipmentComponent.generated.h"
 
 class UUmbraAbilitySystemComponent;
@@ -69,7 +70,14 @@ public:
 	UUmbraEquipmentComponent();
 	/** Startup opt-in, requires weapon-derived mode. Disabled preserves InitialWeapon workflow. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment") bool bEnableEquipment = false;
-	/** Prototype progression input, fixed for this component's lifetime. */
+	/** Global offhand point-damage contribution. -1 means not tuned; rejects offhand weapons. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment|Power") float OffhandWeaponContribution = -1.f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment|School") TObjectPtr<UUmbraSchoolRules> SchoolRules;
+	/** Reads the current equipped instance; relics do not assign skill schools. */
+	UFUNCTION(BlueprintPure, Category = "Equipment|School") FUmbraSchoolResult ReadSchool(EUmbraEquipmentSlot Slot) const;
+    /** Snapshot insertion order is equip order; MoveRelic only swaps slot identities. Never skip an unenchanted first accessory. */
+    UFUNCTION(BlueprintPure, Category="Equipment|School") FUmbraSchoolResult ReadFirstAccessorySchool() const;
+	/** Player progression mirrors its authoritative level here; enemies retain configured defaults. */
 	UPROPERTY(Replicated, EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment", meta = (ClampMin = "1")) int32 CharacterLevel = 1;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment|Penalty", meta = (ClampMin = "0", ClampMax = "1")) float UnmetWeaponBaseMultiplier = 0.5f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Equipment|Penalty", meta = (ClampMin = "0", ClampMax = "1")) float UnmetWeaponScalingMultiplier = 0.f;
@@ -92,6 +100,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Equipment") FUmbraEquipmentSnapshot GetSnapshot() const { return Snapshot; }
 	UPROPERTY(BlueprintAssignable, Category = "Equipment") FUmbraEquipmentChanged OnEquipmentChanged;
 	bool IsReadyForCombat() const;
+	/** Relic slots share rules: move identities and their existing GAS handles together. */
+	EUmbraEquipResult MoveRelic(FGuid InstanceId, EUmbraEquipmentSlot Target);
 	/** Read-only. Excludes the existing target-slot GE, including self when inspecting worn gear.
 	 * No target means a generic preview with all currently worn items contributing. */
 	bool QueryRequirements(const UUmbraItemDefinition* Item, bool bHasTargetSlot, EUmbraEquipmentSlot TargetSlot,

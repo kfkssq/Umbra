@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Styling/SlateBrush.h"
 #include "Equipment/UmbraEquipmentSlot.h"
+#include "Items/UmbraItemDefinition.h"
 #include "Audio/UmbraAudioTypes.h"
 #include "UmbraEquipmentTypes.generated.h"
 
@@ -28,6 +29,9 @@ struct UMBRA_API FUmbraEquipmentItemDisplay
 	UPROPERTY(BlueprintReadOnly, Category = "Equipment") FGuid InstanceId;
 	UPROPERTY(BlueprintReadOnly, Category = "Inventory") int32 Quantity = 1;
 	UPROPERTY(BlueprintReadOnly, Category = "Inventory") bool bShowQuantity = false;
+	UPROPERTY(BlueprintReadOnly, Category = "Inventory") bool bIsCurrency = false;
+	UPROPERTY(BlueprintReadOnly, Category = "Inventory") EUmbraItemCategory Category = EUmbraItemCategory::Unknown;
+	UPROPERTY(BlueprintReadOnly, Category = "Inventory") int64 GoldValue = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Equipment") FUmbraAudioContext AudioContext;
 	UPROPERTY(BlueprintReadOnly, Category = "Equipment") bool bFromEquipmentSnapshot = false;
 	UPROPERTY(BlueprintReadOnly, Category = "Equipment") bool bRequirementsMet = false;

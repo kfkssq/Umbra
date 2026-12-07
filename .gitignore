@@ -36,6 +36,7 @@
 *.log
 *.pdb
 *.obj
+!SourceAssets/UmbraCoin/*.obj
 *.ipch
 *.tmp
 *.temp

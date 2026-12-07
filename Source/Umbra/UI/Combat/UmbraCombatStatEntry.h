@@ -22,6 +22,8 @@ public:
 
 protected:
 	virtual void NativePreConstruct() override;
+	virtual void ChangePoints(int32 Direction) override;
+	virtual void RefreshAdjustmentButtons() override;
 
 	/** WBP_CombatInfo row instance overrides the WBP row default; includes units such as %. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat UI|Test Data", meta = (ExposeOnSpawn = "true"))

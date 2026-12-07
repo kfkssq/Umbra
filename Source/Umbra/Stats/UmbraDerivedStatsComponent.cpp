@@ -1,4 +1,5 @@
 #include "Stats/UmbraDerivedStatsComponent.h"
+#include "Stats/UmbraWeaponScalingRules.h"
 
 #include "AbilitySystem/UmbraAbilitySystemComponent.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
@@ -56,7 +57,8 @@ void UUmbraDerivedStatsComponent::Initialize(UUmbraAbilitySystemComponent* ASC)
 		BoundASC.Reset();
 		return;
 	}
-	for (const FGameplayAttribute& Attribute : Primaries())
+	auto Inputs = Primaries(); Inputs.Add(UUmbraAttributeSet::GetAttackPowerBonusAttribute()); Inputs.Add(UUmbraAttributeSet::GetAbilityPowerBonusAttribute());
+	for (const FGameplayAttribute& Attribute : Inputs)
 		PrimaryHandles.Add(Attribute, ASC->GetGameplayAttributeValueChangeDelegate(Attribute)
 			.AddUObject(this, &ThisClass::OnPrimaryChanged));
 	FGameplayEffectApplicationQuery Query;
@@ -66,11 +68,20 @@ void UUmbraDerivedStatsComponent::Initialize(UUmbraAbilitySystemComponent* ASC)
 	Refresh();
 }
 
-bool UUmbraDerivedStatsComponent::Calculate(const FUmbraWeaponDamageProfile& Profile, FUmbraDerivedStatsSnapshot& Out, float BaseFactor, float ScalingFactor) const
+bool UUmbraDerivedStatsComponent::Calculate(const FUmbraWeaponDamageProfile& Profile, FUmbraDerivedStatsSnapshot& Out, float BaseFactor, float ScalingFactor, int32 UpgradeLevel) const
 {
 	const UUmbraAbilitySystemComponent* ASC = BoundASC.Get();
-	if (!ASC || Profile.Channels.Num() > 9) return false;
+	if (!ASC || Profile.Channels.Num() > 9 || !FMath::IsFinite(BaseFactor) || BaseFactor < 0.f
+		|| !FMath::IsFinite(ScalingFactor) || ScalingFactor < 0.f) return false;
 	const TArray<FGameplayAttribute> Attributes = Primaries();
+	float PhysicalMultiplier = 1.f, MagicalMultiplier = 1.f;
+	if (Profile.bUseMultiplicativeScaling)
+	{
+		TArray<float> Points;
+		for (const auto& Attribute : Attributes) Points.Add(ASC->GetNumericAttribute(Attribute));
+		if (!IsValid(Profile.ScalingRules) || !Profile.ScalingRules->Evaluate(Points, Profile.CombatGrades,
+			PhysicalMultiplier, MagicalMultiplier, UpgradeLevel)) return false;
+	}
 	TSet<EUmbraWeaponDamageType> Types;
 	double AD = 0.0, AP = 0.0;
 	for (const FUmbraWeaponDamageChannel& Input : Profile.Channels)
@@ -79,6 +90,7 @@ bool UUmbraDerivedStatsComponent::Calculate(const FUmbraWeaponDamageProfile& Pro
 		if (uint8(Input.Type) > uint8(EUmbraWeaponDamageType::Shadow) || Types.Contains(Input.Type)
 			|| !Input.ResolveRange(Min, Max) || Input.Scaling.Num() > 4) return false;
 		Types.Add(Input.Type);
+		if (Profile.bUseMultiplicativeScaling && !Input.Scaling.IsEmpty()) return false;
 		TSet<EUmbraPrimaryAttribute> Used;
 		double Scaling = 0.0;
 		for (const FUmbraWeaponScaling& Term : Input.Scaling)
@@ -87,19 +99,23 @@ bool UUmbraDerivedStatsComponent::Calculate(const FUmbraWeaponDamageProfile& Pro
 				|| !FMath::IsFinite(Term.Coefficient) || Term.Coefficient < 0.f) return false;
 			Used.Add(Term.Attribute);
 			const float Points = ASC->GetNumericAttribute(Attributes[uint8(Term.Attribute)]);
-			const float Units = Term.PointCurve ? Term.PointCurve->GetFloatValue(Points) : Points;
+			const float Units = Term.PointBenefit.Curve.CurveTable ? Term.PointBenefit.GetValueAtLevel(Points)
+				: Term.PointCurve ? Term.PointCurve->GetFloatValue(Points) : Points;
 			if (!FMath::IsFinite(Units) || Units < 0.f) return false;
 			Scaling += double(Units) * Term.Coefficient;
 		}
 		Scaling *= ScalingFactor;
-		const double Base = (double(Min) + Max) * 0.5 * BaseFactor;
+		const double SideFactor = Profile.bUseMultiplicativeScaling
+			? (uint8(Input.Type) <= uint8(EUmbraWeaponDamageType::Piercing) ? PhysicalMultiplier : MagicalMultiplier) : 1.;
+		const double EffectiveBaseFactor = double(BaseFactor) * SideFactor;
+		const double Base = (double(Min) + Max) * 0.5 * EffectiveBaseFactor;
 		const double Total = Base + Scaling;
-		if (!FMath::IsFinite(Total) || Total > MAX_flt || double(Max) * BaseFactor + Scaling > MAX_flt) return false;
+		if (!FMath::IsFinite(Total) || Total > MAX_flt || double(Max) * EffectiveBaseFactor + Scaling > MAX_flt) return false;
 		FUmbraDerivedDamageChannel& Channel = Out.Channels.AddDefaulted_GetRef();
 		Channel.Type = Input.Type;
 		Channel.BaseDamage = float(Base);
-		Channel.MinBaseDamage = Min * BaseFactor;
-		Channel.MaxBaseDamage = Max * BaseFactor;
+		Channel.MinBaseDamage = float(Min * EffectiveBaseFactor);
+		Channel.MaxBaseDamage = float(Max * EffectiveBaseFactor);
 		Channel.ScalingDamage = float(Scaling);
 		Channel.Damage = float(Total);
 		if (uint8(Input.Type) <= uint8(EUmbraWeaponDamageType::Piercing)) AD += Channel.Damage;
@@ -115,6 +131,7 @@ bool UUmbraDerivedStatsComponent::Calculate(const FUmbraWeaponDamageProfile& Pro
 bool UUmbraDerivedStatsComponent::SetWeaponProfile(UUmbraWeaponProfile* Profile)
 {
 	if (!BoundASC.IsValid() || !BoundASC->IsOwnerActorAuthoritative() || IsPublishing() || EquipmentOwner.IsValid()) return false;
+	if (Profile && (!FMath::IsFinite(Profile->BaseAttackRate) || Profile->BaseAttackRate < .25f || Profile->BaseAttackRate > 3.f)) return false;
 	FUmbraDerivedStatsSnapshot Check;
 	if (!Calculate(Profile ? Profile->Damage : UnarmedProfile, Check)) return false;
 	Weapon = Profile;
@@ -135,7 +152,10 @@ void UUmbraDerivedStatsComponent::Refresh()
 	{
 		bDirty = false;
 		FUmbraDerivedStatsSnapshot Next;
-		if (!Calculate(Weapon ? Weapon->Damage : UnarmedProfile, Next, WeaponBaseMultiplier, WeaponScalingMultiplier))
+		const float Rate = Weapon ? Weapon->BaseAttackRate : 1.f;
+		const float DirectProfileFactor = EquipmentOwner.IsValid() ? 1.f : Rate;
+		if (!FMath::IsFinite(Rate) || Rate < .25f || Rate > 3.f
+			|| !Calculate(Weapon ? Weapon->Damage : UnarmedProfile, Next, WeaponBaseMultiplier * DirectProfileFactor, WeaponScalingMultiplier * DirectProfileFactor, WeaponUpgradeLevel))
 		{
 			Snapshot.bValid = false;
 			OnDerivedStatsChanged.Broadcast(Snapshot);
@@ -143,6 +163,32 @@ void UUmbraDerivedStatsComponent::Refresh()
 			return;
 		}
 		Next.bUnarmed = Weapon == nullptr;
+		Next.BaseAttackRate = Weapon ? Weapon->BaseAttackRate : 1.f;
+		Next.MainHandChannels = Next.Channels;
+		if (OffhandWeapon)
+		{
+			FUmbraDerivedStatsSnapshot Offhand;
+			if (!Calculate(OffhandWeapon->Damage, Offhand, OffhandFactor, OffhandFactor, OffhandUpgradeLevel))
+			{ Snapshot.bValid = false; OnDerivedStatsChanged.Broadcast(Snapshot); return; }
+			Next.OffhandChannels = Offhand.Channels;
+			for (const auto& Channel : Offhand.Channels)
+			{
+				auto* Existing = Next.Channels.FindByPredicate([&](const auto& Value) { return Value.Type == Channel.Type; });
+				if (!Existing) Next.Channels.Add(Channel);
+				else
+				{
+					Existing->BaseDamage += Channel.BaseDamage; Existing->MinBaseDamage += Channel.MinBaseDamage;
+					Existing->MaxBaseDamage += Channel.MaxBaseDamage; Existing->ScalingDamage += Channel.ScalingDamage;
+					Existing->Damage += Channel.Damage;
+				}
+			}
+			Next.AttackPower += Offhand.AttackPower; Next.AbilityPower += Offhand.AbilityPower;
+			if (!FMath::IsFinite(Next.AttackPower) || !FMath::IsFinite(Next.AbilityPower)
+				|| Next.Channels.ContainsByPredicate([](const auto& C) { return !FMath::IsFinite(C.MaxBaseDamage + C.ScalingDamage); }))
+			{ Snapshot.bValid = false; OnDerivedStatsChanged.Broadcast(Snapshot); return; }
+		}
+		Next.AttackPower *= 1.f + FMath::Max(0.f, ASC->GetNumericAttribute(UUmbraAttributeSet::GetAttackPowerBonusAttribute()));
+		Next.AbilityPower *= 1.f + FMath::Max(0.f, ASC->GetNumericAttribute(UUmbraAttributeSet::GetAbilityPowerBonusAttribute()));
 		Next.Revision = Snapshot.Revision == MAX_int32 ? 1 : Snapshot.Revision + 1;
 		{
 			TGuardValue<bool> Guard(bPublishing, true);
@@ -175,20 +221,21 @@ void UUmbraDerivedStatsComponent::Refresh()
 	}
 }
 
-bool UUmbraDerivedStatsComponent::SetEquipmentWeapon(UUmbraWeaponProfile* Profile, float BaseMultiplier, float ScalingMultiplier)
+bool UUmbraDerivedStatsComponent::SetEquipmentWeapon(UUmbraWeaponProfile* Profile, float BaseMultiplier, float ScalingMultiplier, int32 UpgradeLevel)
 {
 	if (!EquipmentOwner.IsValid() || !BoundASC.IsValid() || bRefreshing) return false;
 	const float PreviousBase = WeaponBaseMultiplier, PreviousScaling = WeaponScalingMultiplier;
 	WeaponBaseMultiplier = BaseMultiplier;
 	WeaponScalingMultiplier = ScalingMultiplier;
 	FUmbraDerivedStatsSnapshot Check;
-	if (!Calculate(Profile ? Profile->Damage : UnarmedProfile, Check, BaseMultiplier, ScalingMultiplier))
+	if (!Calculate(Profile ? Profile->Damage : UnarmedProfile, Check, BaseMultiplier, ScalingMultiplier, UpgradeLevel))
 	{
 		WeaponBaseMultiplier = PreviousBase;
 		WeaponScalingMultiplier = PreviousScaling;
 		return false;
 	}
 	Weapon = Profile;
+	WeaponUpgradeLevel = UpgradeLevel;
 	return true;
 }
 

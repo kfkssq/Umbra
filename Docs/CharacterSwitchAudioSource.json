@@ -1,0 +1,22 @@
+{
+  "author": "SFXMint",
+  "source_page": "https://sfxmint.com/sounds/transition-whoosh-87",
+  "license": "CC0 1.0 (publisher stated)",
+  "attribution_required": false,
+  "origin": "AI-generated (publisher stated)",
+  "download_date": "2026-11-30",
+  "original_file": "transition-whoosh-87.wav",
+  "original_sha256": "F672B66F977DDABD398A8542BAFA39850E3FCCBCF90A55D861858558742F62C2",
+  "source_copy": "SourceArt/Audio/SFXMint/transition-whoosh-87.wav",
+  "original_asset_path": "/Game/Asset/DownloadedAudio/SFXMint/SW_TransitionWhoosh87",
+  "import_source": "SourceArt/Audio/SFXMint/transition-whoosh-87.wav",
+  "asset_path": "/Game/Asset/DownloadedAudio/SFXMint/SW_TransitionWhoosh87",
+  "processing": {
+    "duration_seconds": 1.1793877551020409,
+    "pitch": 1.0,
+    "volume": 0.65,
+    "trimming": false,
+    "normalization": false
+  },
+  "previous_source": "Docs/CharacterSwitchAudioSource_Kenney.json"
+}

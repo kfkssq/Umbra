@@ -1,0 +1,8 @@
+组号 35 | /Game/Asset/UmbraCoin
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 2 个文件，0.000 GiB
+资产类型：Material=1, StaticMesh=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+35-0001 | 0.005 MiB | Material | Content/Asset/UmbraCoin/M_CoinGold.uasset | 引用者 1
+35-0002 | 0.098 MiB | StaticMesh | Content/Asset/UmbraCoin/SM_UmbraCoin.uasset | 引用者 0

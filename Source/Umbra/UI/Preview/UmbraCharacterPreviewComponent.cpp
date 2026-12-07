@@ -2,6 +2,9 @@
 
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSingleNodeInstance.h"
+#include "Animation/AnimationAsset.h"
+#include "Animation/Skeleton.h"
+#include "Engine/SkeletalMesh.h"
 #include "Components/LightComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -10,7 +13,6 @@
 #include "GameFramework/Character.h"
 #include "TimerManager.h"
 #include "Umbra.h"
-#include "UObject/UObjectIterator.h"
 
 UUmbraCharacterPreviewComponent::UUmbraCharacterPreviewComponent()
 {
@@ -56,23 +58,18 @@ bool UUmbraCharacterPreviewComponent::InitializePreview(ACharacter* SourceCharac
 
 	if (Settings.bUseBlueprintConfiguration)
 	{
-		RenderTarget = Capture->TextureTarget;
-		if (!RenderTarget)
+		UTextureRenderTarget2D* AuthoredTarget = Capture->TextureTarget;
+		if (!AuthoredTarget)
 		{
 			UE_LOG(LogUmbra, Warning, TEXT("Preview %s needs a dedicated full-body TextureTarget on its Blueprint Capture component."), *GetNameSafe(GetOwner()));
 			return false;
 		}
-		// An asset RT has one writer. Refuse to take over the HUD's target or another local preview.
-		for (TObjectIterator<USceneCaptureComponent2D> It; It; ++It)
-		{
-			if (*It != Capture && It->GetWorld() && It->GetWorld()->IsGameWorld() &&
-				It->IsRegistered() && It->TextureTarget == RenderTarget)
-			{
-				UE_LOG(LogUmbra, Warning, TEXT("Preview TextureTarget %s is already assigned to another capture. Use a dedicated full-body RT."), *GetNameSafe(RenderTarget));
-				RenderTarget = nullptr;
-				return false;
-			}
-		}
+		// Keep authored resolution/format, but give each widget its own runtime pixels.
+		// Character switching can overlap old/new widgets or a placed studio; sharing
+		// the asset target would either overwrite another view or force a static fallback.
+		RenderTarget = DuplicateObject<UTextureRenderTarget2D>(AuthoredTarget, this);
+		RenderTarget->SetFlags(RF_Transient);
+		RenderTarget->UpdateResourceImmediate(true);
 	}
 	else
 	{
@@ -120,6 +117,15 @@ void UUmbraCharacterPreviewComponent::RefreshAppearance()
 		: (Settings.IdleAnimation ? Settings.IdleAnimation.Get() : (AnimClass ? nullptr : InheritedIdle.Get()));
 	if (Idle)
 	{
+		// Fail visibly in the log instead of evaluating another hero's bone tracks.
+		if (!Idle->GetSkeleton() || !Idle->GetSkeleton()->IsCompatibleMesh(Mesh->GetSkeletalMeshAsset()))
+		{
+			UE_LOG(LogUmbra, Error, TEXT("Preview %s rejected incompatible idle %s for mesh %s. Configure a character-specific rig."),
+				*GetNameSafe(GetOwner()), *GetNameSafe(Idle), *GetNameSafe(Mesh->GetSkeletalMeshAsset()));
+			Mesh->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+			Mesh->SetAnimation(nullptr);
+			return;
+		}
 		Mesh->PlayAnimation(Idle, true);
 		// Extract root motion without applying it; no CharacterMovement is involved.
 		if (UAnimSingleNodeInstance* Instance = Mesh->GetSingleNodeInstance()) Instance->SetRootMotionMode(ERootMotionMode::IgnoreRootMotion);
@@ -165,7 +171,7 @@ void UUmbraCharacterPreviewComponent::RefreshEquipmentVisuals()
 void UUmbraCharacterPreviewComponent::SetPreviewActive(bool bActive)
 {
 	if (GetWorld()) GetWorld()->GetTimerManager().ClearTimer(CaptureTimer);
-	bPreviewActive = bActive && IsValid(Source.Get()) && Mesh && Capture && RenderTarget;
+	bPreviewActive = bActive && (IsValid(Source.Get()) || Settings.bAllowWithoutSource) && Mesh && Capture && RenderTarget;
 	if (Mesh) Mesh->SetComponentTickEnabled(bPreviewActive);
 	if (GetOwner())
 	{
@@ -192,7 +198,7 @@ void UUmbraCharacterPreviewComponent::SetPreviewActive(bool bActive)
 
 void UUmbraCharacterPreviewComponent::CaptureFrame()
 {
-	if (!Source.IsValid())
+	if (!Source.IsValid() && !Settings.bAllowWithoutSource)
 	{
 		SetPreviewActive(false);
 		return;

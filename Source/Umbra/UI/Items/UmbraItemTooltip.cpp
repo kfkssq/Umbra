@@ -1,4 +1,5 @@
 #include "UI/Items/UmbraItemTooltip.h"
+#include "UI/UmbraSchoolStyle.h"
 #include "Audio/UmbraAudioFunctionLibrary.h"
 #include "UI/Items/UmbraTooltipStatEntry.h"
 #include "UI/Items/UmbraTooltipKeyValueEntry.h"
@@ -102,9 +103,8 @@ void UUmbraItemTooltip::ApplyViewportPosition(const FVector2D& Anchor, const FVe
 	// Distances are viewport Slate units; SetPositionInViewport must not apply DPI conversion again.
 	const double Margin = FMath::Min(12.0, FMath::Min(ViewportSize.X, ViewportSize.Y) * 0.25);
 	const FVector2D Available = ViewportSize - FVector2D(2.0 * Margin);
-	// A shared budget keeps short and tall items at the same scale. Only content beyond
-	// the configured budget needs an emergency smaller fit to retain every row.
-	const FVector2D FitSize = NaturalSize.ComponentMax(ViewportFitReferenceSize);
+	// Keep authored scale whenever actual content fits; only overflow needs emergency fitting.
+	const FVector2D FitSize = NaturalSize;
 	const double Scale = FMath::Min(1.0, FMath::Min(Available.X / FitSize.X, Available.Y / FitSize.Y));
 	const FVector2D Size = NaturalSize * Scale;
 	TooltipViewport->SetFitScale(static_cast<float>(Scale));
@@ -176,7 +176,7 @@ void UUmbraItemTooltip::ClearRows()
 	}
 }
 
-void UUmbraItemTooltip::AddKeyValueEntry(UVerticalBox* Container, const FText& Label, const FText& Value)
+void UUmbraItemTooltip::AddKeyValueEntry(UVerticalBox* Container, const FText& Label, const FText& Value, FName AttributeId)
 {
 	if (!Container) return;
 	const TSubclassOf<UUmbraTooltipKeyValueEntry> EntryClass = Container == DamageRows && DamageKeyValueEntryClass
@@ -186,6 +186,7 @@ void UUmbraItemTooltip::AddKeyValueEntry(UVerticalBox* Container, const FText& L
 		if (auto* Entry = CreateWidget<UUmbraTooltipKeyValueEntry>(this, EntryClass))
 		{
 			Entry->SetEntry(Label, Value);
+			Entry->SetValueIcon(AttributeId);
 			Container->AddChildToVerticalBox(Entry);
 			return;
 		}
@@ -282,19 +283,28 @@ void UUmbraItemTooltip::RefreshDisplay(bool bNotify)
 	if (ItemName) ItemName->SetColorAndOpacity(FSlateColor(FLinearColor::White));
 	if (ItemIcon) { ItemIcon->SetBrushFromTexture(bValid ? Data.Icon.Get() : nullptr); Show(ItemIcon, bValid && Data.Icon != nullptr); }
 	Text(ItemTypeText, Data.ItemType, bValid);
-	Text(RarityText, Data.RarityText, bValid);
+	Text(ItemValueText, bValid ? FText::AsNumber(Data.GoldValue) : FText::GetEmpty(), bValid);
+	Show(ValueSection, bValid);
+	Text(RarityText, Data.RarityText, bValid && !Data.RarityText.IsEmpty());
 	if (RarityText) RarityText->SetColorAndOpacity(bValid ? FSlateColor(Data.RarityColor) : FSlateColor(FLinearColor::White));
 
 	// Quality backgrounds use authored textures, never a color tint; unconfigured restores the designer brush.
-	ApplyBackground(quality_bg, bValid ? Data.TooltipTitleBackgroundTexture.Get() : nullptr, QualityBackgroundBrush, bQualityBackgroundCaptured);
-	ApplyBackground(SlotBackground, bValid ? Data.TooltipIconBackgroundTexture.Get() : nullptr, SlotBackgroundBrush, bSlotBackgroundCaptured);
-	if (bValid && Data.bTintRarityBackgrounds)
+	const bool bShowQuality = bValid && Data.ItemCategory != EUmbraItemCategory::Currency;
+	Show(quality_bg, bShowQuality);
+	ApplyBackground(quality_bg, bShowQuality ? Data.TooltipTitleBackgroundTexture.Get() : nullptr, QualityBackgroundBrush, bQualityBackgroundCaptured);
+	ApplyBackground(SlotBackground, bShowQuality ? Data.TooltipIconBackgroundTexture.Get() : nullptr, SlotBackgroundBrush, bSlotBackgroundCaptured);
+	if (bShowQuality && Data.bTintRarityBackgrounds)
 	{
 		if (quality_bg) quality_bg->SetColorAndOpacity(Data.RarityColor);
 		if (SlotBackground) SlotBackground->SetColorAndOpacity(Data.RarityColor);
 	}
 
-	Text(ItemLevelText, Data.ItemLevelText, bValid);
+	Text(ItemLevelText, Data.ItemLevelText, bValid && Data.ItemCategory != EUmbraItemCategory::Currency);
+	Text(SchoolText, Data.School.bHasSchool
+		? FText::Format(LOCTEXT("ElementSchool", "学派：{0}"), UmbraTooltipFormatting::DamageName(Data.School.Element)) : FText::GetEmpty(),
+		bValid && Data.School.bHasSchool);
+	if (SchoolText) SchoolText->SetColorAndOpacity(FSlateColor(Data.School.bHasSchool
+		? GetDefault<UUmbraSchoolStyle>()->Color(Data.School.Element) : FLinearColor::White));
 	if (ItemLevelText) ItemLevelText->SetColorAndOpacity(bValid && Data.Requirements.bLevelKnown && !Data.Requirements.bLevelMet
 		? FSlateColor(FLinearColor(0.95f, 0.3f, 0.25f)) : DefaultItemLevelColor);
 	Show(HeaderSection, bValid);
@@ -303,7 +313,7 @@ void UUmbraItemTooltip::RefreshDisplay(bool bNotify)
 	const bool bDefense = bValid && !Data.DefenseEntries.IsEmpty();
 	Text(TotalDamageText, Data.TotalDamageText, bDamage);
 	if (bDamage) for (const auto& Entry : Data.DamageEntries) AddKeyValueEntry(DamageRows, Entry.LabelText, Entry.ValueText);
-	if (bDefense) for (const auto& Entry : Data.DefenseEntries) AddKeyValueEntry(DefenseRows, Entry.LabelText, Entry.ValueText);
+	if (bDefense) for (const auto& Entry : Data.DefenseEntries) AddKeyValueEntry(DefenseRows, Entry.LabelText, Entry.ValueText, Entry.AttributeId);
 	Show(DamageRows, bDamage);
 	Show(DamageSection, bDamage);
 	Show(DefenseRows, bDefense);
@@ -343,8 +353,8 @@ void UUmbraItemTooltip::RefreshDisplay(bool bNotify)
 	Show(RequirementsSection, bRequirements);
 
 	// Zero weight is valid and intentionally displayed for every valid item.
-	Text(WeightText, Data.WeightText, bValid);
-	Show(WeightSection, bValid);
+	Text(WeightText, Data.WeightText, bValid && Data.ItemCategory != EUmbraItemCategory::Currency);
+	Show(WeightSection, bValid && Data.ItemCategory != EUmbraItemCategory::Currency);
 
 	if (bValid) for (const auto& Effect : Data.SpecialEffects) AddFullTextEntry(SpecialEffectRows, Effect, EUmbraTooltipRowStyle::Neutral);
 	// Requirement failures are represented by their attribute rows and item-level marker.

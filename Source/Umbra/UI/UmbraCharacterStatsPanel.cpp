@@ -8,6 +8,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Player/UmbraPlayerState.h"
 #include "Umbra.h"
+#include "Player/UmbraProgressionComponent.h"
+#include "Components/TextBlock.h"
 
 namespace
 {
@@ -151,6 +153,8 @@ void UUmbraCharacterStatsPanel::BindPlayer()
 	{
 		UnbindASC();
 		BoundASC = ASC;
+		BoundProgression = PlayerState->GetProgressionComponent();
+		BoundProgression->OnProgressionChanged.AddUniqueDynamic(this, &ThisClass::RefreshAll);
 		BoundDerived = PlayerState->FindComponentByClass<UUmbraDerivedStatsComponent>();
 		if (BoundDerived.IsValid()) BoundDerived->OnDerivedStatsChanged.AddUniqueDynamic(this, &ThisClass::OnDerived);
 		for (const auto& Entry : Entries)
@@ -179,6 +183,8 @@ void UUmbraCharacterStatsPanel::OnDerived(const FUmbraDerivedStatsSnapshot&)
 
 void UUmbraCharacterStatsPanel::UnbindASC()
 {
+	if (BoundProgression.IsValid()) BoundProgression->OnProgressionChanged.RemoveDynamic(this, &ThisClass::RefreshAll);
+	BoundProgression.Reset();
 	if (BoundDerived.IsValid()) BoundDerived->OnDerivedStatsChanged.RemoveDynamic(this, &ThisClass::OnDerived);
 	BoundDerived.Reset();
 	if (UUmbraAbilitySystemComponent* ASC = BoundASC.Get())
@@ -230,6 +236,7 @@ void UUmbraCharacterStatsPanel::OnPawnChanged(APawn* OldPawn, APawn* NewPawn)
 
 void UUmbraCharacterStatsPanel::RefreshAll()
 {
+	if (PrimaryPointsText) PrimaryPointsText->SetText(BoundProgression.IsValid() ? FText::AsNumber(BoundProgression->PrimaryPoints) : FText::FromString(TEXT("—")));
 	for (const auto& Entry : Entries)
 	{
 		RefreshStat(Entry.Key);

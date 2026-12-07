@@ -11,6 +11,7 @@ def save(o):
   dst=backup/src.relative_to(root/'Content');dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
  assert u.EditorAssetLibrary.save_loaded_asset(o,False)
 p='/Game/Skills/Greystone';d=load(p+'/DA_BreachSlash')
+assert not d.projectile_visual_class and (not d.projectile_niagara or '/ProjectileHitVFX/' not in d.projectile_niagara.get_path_name()), 'Historical plane migration: use configure_barbar_wave.py instead'
 a=load('/Game/ParagonGreystone/Characters/Heroes/Greystone/Animations/Attack_C_Slow')
 assert not u.AnimationLibrary.get_animation_notify_events(a),'Inspect source notifies before using it as a skill'
 f=u.AnimMontageFactory();f.set_editor_properties(dict(source_animation=a,target_skeleton=a.get_editor_property('skeleton')))

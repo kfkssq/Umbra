@@ -24,6 +24,7 @@ void UUmbraAnimNotify_Audio::Notify(USkeletalMeshComponent* MeshComp, UAnimSeque
 	FVector Location = SocketName.IsNone() ? Owner->GetActorLocation() : MeshComp->GetSocketLocation(SocketName);
 	if (Event == EUmbraAudioEvent::Footstep)
 	{
+        if (Audio->bFootContactSteps) return; // Final-pose contact owns these steps; avoid double playback.
 		const ACharacter* Character = Cast<ACharacter>(Owner);
 		if (!Character || !Character->GetCharacterMovement()->IsMovingOnGround()
 			|| Character->GetVelocity().SizeSquared2D() < 1.f) return;

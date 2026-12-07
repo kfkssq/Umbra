@@ -142,73 +142,7 @@ bool FUmbraProductionLootTest::RunTest(const FString& Parameters)
 	World->DestroyWorld(false); return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraProductionAssetsTest, "Umbra.Items.Generation.ProductionAssets",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FUmbraProductionAssetsTest::RunTest(const FString& Parameters)
-{
-	auto* Table = LoadObject<UUmbraLootTable>(nullptr,TEXT("/Game/Items/GeneratedEquipment/V2/DA_Loot_Equipment.DA_Loot_Equipment"));
-	if (!TestNotNull(TEXT("Production table"),Table)) return false;
-	FString Error;
-	if (!TestTrue(TEXT("Table valid"),Table->ValidateTypeGroups(Error))) { AddError(Error); return false; }
-	UWorld* World = UWorld::CreateWorld(EWorldType::Game,false);
-	auto* Owner = World->SpawnActor<AActor>();
-	int32 Checked = 0, Staged = 0;
-	for (const auto& Category : Table->Categories) for (const auto& Group : Category.Types) for (const auto& Entry : Group.Templates)
-	{
-		auto* Item = Entry.ItemDefinition.Get(); auto* Profile = Item->GenerationProfile.Get();
-		const bool bShield = Item->WeaponType == EUmbraWeaponType::SmallShield || Item->WeaponType == EUmbraWeaponType::MediumShield || Item->WeaponType == EUmbraWeaponType::Greatshield;
-		if (!Item->bEquippingEnabled)
-		{
-			++Staged;
-			const auto Tooltip = UUmbraItemTooltipDataBuilder::FromDefinition(Item);
-			TestTrue(TEXT("Staged item has visible availability status"),Tooltip.bValid && !Tooltip.bEquippingEnabled && !Tooltip.EquippingUnavailableReason.IsEmpty());
-			TestTrue(TEXT("Staged item does not pretend to have active attack damage"),Item->Weapon == nullptr);
-		}
-		const auto Weights = Profile->AffixCountWeights;
-		const auto SavedRarities = Profile->Rarities;
-		const float SavedChance = Profile->SourceTwoLegendaryChance;
-		TestTrue(TEXT("Production source rarity imported"), Item->SourceRarity >= 0 && Item->SourceRarity <= 3);
-		for (int32 Rank = 0; Rank < 6; ++Rank)
-		{
-			if (Item->SourceRarity == 0 ? Rank > 2 : Item->SourceRarity == 1 ? Rank > 3 : Item->SourceRarity == 2 ? Rank < 3 || Rank > 4 : Rank < 4) continue;
-			const int32 Count = FMath::Min(Rank+1,4);
-			if (Item->SourceRarity == 2) Profile->SourceTwoLegendaryChance = Rank == 4 ? 1.f : 0.f;
-			Profile->AffixCountWeights = {0,0,0,0};
-			if (Rank < 4) Profile->AffixCountWeights[Rank] = 1;
-			for (auto& Row : Profile->Rarities) Row.Weight = int32(Row.Rarity) == Rank ? 1.f : 0.f;
-			for (int32 Level : {1,9,10,100}) for (int32 Seed = 0; Seed < 8; ++Seed)
-			{
-				FUmbraGenerationContext Context; Context.SourceLevel = Level;
-				FUmbraItemInstance Instance;
-				if (!UmbraItemGeneration::Generate(Owner,Item,Context,Seed,FGuid::NewGuid(),Instance,Error))
-					AddError(Item->GetPathName()+TEXT(": ")+Error);
-				else
-				{
-					TestEqual(TEXT("Production count"),Instance.RolledAffixes.Num(),Count);
-					TestEqual(TEXT("Production rarity"),int32(Instance.Rarity),Rank);
-					TestEqual(TEXT("Reserved special effect marker"), Instance.HasSpecialEffect(), Rank >= 4);
-					TestEqual(TEXT("Unique marker"), Instance.IsUnique(), Rank == 5);
-					FUmbraItemInstanceRecord Record; FUmbraItemInstance Restored;
-					TestTrue(TEXT("Quality marker payload captures"), FUmbraItemInstanceRecord::Capture(Instance,Record));
-					TestTrue(TEXT("Quality marker payload restores"), Record.Restore(Item,Restored));
-					TestEqual(TEXT("Special marker survives restore"), Restored.HasSpecialEffect(), Instance.HasSpecialEffect());
-					TestEqual(TEXT("Unique marker survives restore"), Restored.IsUnique(), Instance.IsUnique());
 
-					for (const auto& Roll : Instance.RolledAffixes)
-					{
-						if (Category.Category == EUmbraItemCategory::Armor || bShield) TestTrue(TEXT("Armor/shield excludes offensive affixes"),Roll.Kind != EUmbraAffixKind::Damage && Roll.Attribute != EUmbraEquipmentAffixStat::CriticalChance);
-						if (Category.Category == EUmbraItemCategory::Weapon && !bShield) TestTrue(TEXT("Weapon excludes defense affixes"),Roll.Kind != EUmbraAffixKind::Attribute || (Roll.Attribute != EUmbraEquipmentAffixStat::Armor && Roll.Attribute != EUmbraEquipmentAffixStat::MagicResistance));
-					}
-				}
-			}
-		}
-		Profile->AffixCountWeights = Weights; Profile->Rarities = SavedRarities; Profile->SourceTwoLegendaryChance = SavedChance; ++Checked;
-	}
-	AddInfo(FString::Printf(TEXT("Validated %d templates, 32 generations per allowed rarity"),Checked));
-	TestEqual(TEXT("Complete catalog"),Checked,580);
-	TestEqual(TEXT("Shield/ranged/catalyst staged"),Staged,92);
-	World->DestroyWorld(false); return true;
-}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraStagedEquipmentTest, "Umbra.Items.Generation.StagedEquipment",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

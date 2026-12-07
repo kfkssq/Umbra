@@ -5,6 +5,8 @@
 #include "UI/Items/UmbraItemSlotVisual.h"
 #include "UmbraInventorySlot.generated.h"
 
+class UUmbraTradeMenu;
+class UUmbraTradeDragOperation;
 class UUmbraInventoryMenu;
 class UUmbraItemDragDropOperation;
 class UImage;
@@ -21,6 +23,11 @@ class UMBRA_API UUmbraInventorySlot : public UUserWidget
 	GENERATED_BODY()
 	friend class UUmbraItemDragDropOperation;
 	friend class UUmbraInventoryMenu;
+	friend class UUmbraTradeMenu;
+	friend class UUmbraTradeDragOperation;
+	TWeakObjectPtr<UUmbraTradeMenu> TradeMenu;
+	bool bTradeMerchant = false;
+	bool bTradeOffer = false;
 	TWeakObjectPtr<UUmbraInventoryMenu> InteractionMenu;
 public:
 	bool IsFromInventorySnapshot() const { return bFromInventorySnapshot; }

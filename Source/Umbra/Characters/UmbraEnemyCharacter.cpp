@@ -1,6 +1,9 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Characters/UmbraEnemyCharacter.h"
+#include "Characters/UmbraEnemyDefenseComponent.h"
+#include "Characters/UmbraEnemyStatusComponent.h"
+#include "Characters/UmbraEnemyControlComponent.h"
 #include "Audio/UmbraAudioComponent.h"
 #include "Stats/UmbraDerivedStatsComponent.h"
 #include "Equipment/UmbraEquipmentComponent.h"
@@ -23,6 +26,9 @@
 
 AUmbraEnemyCharacter::AUmbraEnemyCharacter()
 {
+    Statuses=CreateDefaultSubobject<UUmbraEnemyStatusComponent>(TEXT("Statuses"));
+    Defenses=CreateDefaultSubobject<UUmbraEnemyDefenseComponent>(TEXT("Defenses"));
+    CrowdControl=CreateDefaultSubobject<UUmbraEnemyControlComponent>(TEXT("CrowdControl"));
 	AudioEvents = CreateDefaultSubobject<UUmbraAudioComponent>(TEXT("AudioEvents"));
 	AIControllerClass = AUmbraAIController::StaticClass();
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
@@ -46,6 +52,8 @@ void AUmbraEnemyCharacter::BeginPlay()
 	GetCharacterMovement()->MaxWalkSpeed = EnemyMoveSpeed;
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
 	AbilitySystemComponent->InitializeAttributes(InitialAttributesEffect, bUseDebugInitialAttributes ? &DebugInitialAttributes : nullptr);
+	Defenses->Initialize(AbilitySystemComponent);
+	Statuses->Initialize(AbilitySystemComponent);
 	DerivedStatsComponent->Initialize(AbilitySystemComponent);
 	EquipmentComponent->Initialize(AbilitySystemComponent);
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UUmbraAttributeSet::GetHealthAttribute())
@@ -66,6 +74,7 @@ void AUmbraEnemyCharacter::BeginPlay()
 		MeshComponent->SetRenderCustomDepth(false);
 	}
 	GetMesh()->SetCustomDepthStencilValue(AttackHighlightStencilValue);
+	GetMesh()->SetOverlayMaterial(nullptr);
 }
 
 UAbilitySystemComponent* AUmbraEnemyCharacter::GetAbilitySystemComponent() const
@@ -87,29 +96,27 @@ void AUmbraEnemyCharacter::SetAttackHighlighted_Implementation(bool bHighlighted
 		return;
 	}
 
-	EnemyMesh->SetCustomDepthStencilValue(AttackHighlightStencilValue);
-	EnemyMesh->SetRenderCustomDepth(bHighlighted);
+	EnemyMesh->SetRenderCustomDepth(false);
+	EnemyMesh->SetOverlayMaterial(bHighlighted ? AttackHighlightMaterial : nullptr);
 
 	UE_LOG(LogUmbra, Log,
-		TEXT("Attack highlight debug: %s highlighted=%s, mesh=%s, render custom depth=%s, stencil=%d."),
+		TEXT("Attack highlight debug: %s highlighted=%s, mesh=%s, overlay=%s."),
 		*GetNameSafe(this),
 		bHighlighted ? TEXT("true") : TEXT("false"),
 		*GetNameSafe(EnemyMesh),
-		EnemyMesh->bRenderCustomDepth ? TEXT("true") : TEXT("false"),
-		EnemyMesh->CustomDepthStencilValue);
+		*GetNameSafe(EnemyMesh->GetOverlayMaterial()));
 
 	const AUmbraPlayerController* UmbraController = GetWorld()
 		? Cast<AUmbraPlayerController>(GetWorld()->GetFirstPlayerController())
 		: nullptr;
 	if (GEngine && UmbraController && UmbraController->ShouldShowAttackHighlightDebug())
 	{
-		const bool bActualRenderCustomDepth = EnemyMesh->bRenderCustomDepth;
-		const FColor MessageColor = bActualRenderCustomDepth == bHighlighted ? FColor::Green : FColor::Red;
+		const bool bActualHighlight = EnemyMesh->GetOverlayMaterial() != nullptr;
+		const FColor MessageColor = bActualHighlight == bHighlighted ? FColor::Green : FColor::Red;
 		const FString DebugText = FString::Printf(
-			TEXT("Highlight function reached: True\nRequested Highlight: %s\nRender CustomDepth: %s\nStencil: %d"),
+			TEXT("Highlight function reached: True\nRequested Highlight: %s\nOverlay: %s"),
 			bHighlighted ? TEXT("True") : TEXT("False"),
-			bActualRenderCustomDepth ? TEXT("True") : TEXT("False"),
-			EnemyMesh->CustomDepthStencilValue);
+			*GetNameSafe(EnemyMesh->GetOverlayMaterial()));
 		GEngine->AddOnScreenDebugMessage(1010, 2.5f, MessageColor, DebugText);
 	}
 }
@@ -142,6 +149,7 @@ void AUmbraEnemyCharacter::Die()
 	}
 
 	bIsDead = true;
+	GrantDeathRewards();
 	AudioEvents->PlayAuthority(EUmbraAudioEvent::Death, AudioEvents->GetContext(), GetActorLocation());
 	SpawnDeathLoot();
 	ApplyDeathState();
@@ -155,6 +163,11 @@ void AUmbraEnemyCharacter::ApplyDeathState()
 		return;
 	}
 	bDeathStateApplied = true;
+    const bool bKeepRecoveryPose=CrowdControl && CrowdControl->ShouldPreserveDeathPose();
+    bRecoveryDeathFalling=CrowdControl && CrowdControl->RecoveryProfile && GetCharacterMovement()->IsFalling();
+    if (Statuses) Statuses->ClearStatuses();
+    if (Defenses) Defenses->Stop();
+    if (CrowdControl) CrowdControl->ClearForDeath();
 	CombatTarget.Reset();
 	SetAttackHighlighted_Implementation(false);
 
@@ -167,11 +180,16 @@ void AUmbraEnemyCharacter::ApplyDeathState()
 	{
 		AIController->StopMovement();
 	}
-	GetCharacterMovement()->DisableMovement();
-	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    if (!bRecoveryDeathFalling)
+    {
+        GetCharacterMovement()->DisableMovement();
+        GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    }
+    else GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn,ECR_Ignore);
 	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	if (bKeepRecoveryPose) GetMesh()->bPauseAnims=true;
 
-	if (DeathMontage)
+	if (DeathMontage && !bKeepRecoveryPose)
 	{
 		const float DeathDuration = PlayAnimMontage(DeathMontage);
 		if (DeathDuration > 0.0f)
@@ -191,6 +209,18 @@ void AUmbraEnemyCharacter::ApplyDeathState()
 	{
 		SetLifeSpan(CorpseLifetime);
 	}
+}
+
+void AUmbraEnemyCharacter::Landed(const FHitResult& Hit)
+{
+    Super::Landed(Hit);
+    if (bRecoveryDeathFalling && bIsDead)
+    {
+        bRecoveryDeathFalling=false;
+        GetCharacterMovement()->StopMovementImmediately();
+        GetCharacterMovement()->DisableMovement();
+        GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    }
 }
 
 void AUmbraEnemyCharacter::FreezeDeathPose()

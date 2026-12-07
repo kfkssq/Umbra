@@ -1,0 +1,173 @@
+{
+  "old_combined": [
+    {
+      "package": "/Game/Asset/BattleSoundLibrary/Combined_Clips__Battle/Sword/OnFlesh/SwordOnFlesh_0",
+      "duration": 1.071859410430839,
+      "peak": 0.99993896484375,
+      "onset_ms": 34.37641723356009,
+      "peak_ms": 88.2766439909297
+    },
+    {
+      "package": "/Game/Asset/BattleSoundLibrary/Combined_Clips__Battle/Sword/OnFlesh/SwordOnFlesh_31",
+      "duration": 0.7353968253968254,
+      "peak": 0.999908447265625,
+      "onset_ms": 42.72108843537415,
+      "peak_ms": 117.00680272108843
+    },
+    {
+      "package": "/Game/Asset/BattleSoundLibrary/Combined_Clips__Battle/Sword/OnFlesh/SwordOnFlesh_62",
+      "duration": 0.7421768707482993,
+      "peak": 0.9999542236328125,
+      "onset_ms": 55.306122448979586,
+      "peak_ms": 121.04308390022676
+    },
+    {
+      "package": "/Game/Asset/BattleSoundLibrary/Combined_Clips__Battle/Sword/OnFlesh/SwordOnFlesh_93",
+      "duration": 0.7994784580498866,
+      "peak": 0.99993896484375,
+      "onset_ms": 90.52154195011337,
+      "peak_ms": 183.69614512471654
+    },
+    {
+      "package": "/Game/Asset/BattleSoundLibrary/Combined_Clips__Battle/Sword/OnFlesh/SwordOnFlesh_124",
+      "duration": 0.7437414965986394,
+      "peak": 0.99993896484375,
+      "onset_ms": 72.78911564625851,
+      "peak_ms": 120.06802721088435
+    }
+  ],
+  "clips": [
+    {
+      "name": "SwordImpact1",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_SwordImpact1.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_1.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Battle\\Sword\\Sword_On_Flesh\\Impact\\Sword_On_Flesh_Impact_1.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_1"
+      },
+      "trim_seconds": 0.025328798185941043,
+      "before": {
+        "duration": 1.071859410430839,
+        "peak": 0.9999998807907104,
+        "onset_ms": 26.3265306122449,
+        "peak_ms": 101.49659863945578
+      },
+      "after": {
+        "duration": 0.48,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 76.16780045351473
+      }
+    },
+    {
+      "name": "SwordImpact2",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_SwordImpact2.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_2.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Battle\\Sword\\Sword_On_Flesh\\Impact\\Sword_On_Flesh_Impact_2.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_2"
+      },
+      "trim_seconds": 0.03800453514739229,
+      "before": {
+        "duration": 0.7353968253968254,
+        "peak": 0.9911985993385315,
+        "onset_ms": 39.002267573696145,
+        "peak_ms": 116.00907029478458
+      },
+      "after": {
+        "duration": 0.48,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 78.00453514739229
+      }
+    },
+    {
+      "name": "SwordImpact3",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_SwordImpact3.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_3.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Battle\\Sword\\Sword_On_Flesh\\Impact\\Sword_On_Flesh_Impact_3.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_3"
+      },
+      "trim_seconds": 0.05433106575963719,
+      "before": {
+        "duration": 0.7421768707482993,
+        "peak": 0.9446659088134766,
+        "onset_ms": 55.32879818594105,
+        "peak_ms": 121.47392290249432
+      },
+      "after": {
+        "duration": 0.48,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 67.14285714285714
+      }
+    },
+    {
+      "name": "SwordImpact4",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_SwordImpact4.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_4.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Battle\\Sword\\Sword_On_Flesh\\Impact\\Sword_On_Flesh_Impact_4.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_4"
+      },
+      "trim_seconds": 0.1326530612244898,
+      "before": {
+        "duration": 0.7994784580498866,
+        "peak": 0.9999998807907104,
+        "onset_ms": 133.65079365079364,
+        "peak_ms": 175.1020408163265
+      },
+      "after": {
+        "duration": 0.48,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 42.44897959183674
+      }
+    },
+    {
+      "name": "SwordImpact5",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_SwordImpact5.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_5.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Battle\\Sword\\Sword_On_Flesh\\Impact\\Sword_On_Flesh_Impact_5.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Impact/Sword_On_Flesh_Impact_5"
+      },
+      "trim_seconds": 0.06589569160997732,
+      "before": {
+        "duration": 0.7437414965986394,
+        "peak": 0.9727662801742554,
+        "onset_ms": 66.89342403628117,
+        "peak_ms": 120.06802721088435
+      },
+      "after": {
+        "duration": 0.48,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 54.172335600907026
+      }
+    },
+    {
+      "name": "CriticalAccent",
+      "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageAudio\\Wav\\SW_CriticalAccent.wav",
+      "source": {
+        "source": "Assets/InfinityPBR/Sound Library/Magic (Mono)/HolyLight/Hit/HolyLight_Hit_2_M.wav",
+        "file": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\BattleSoundImport\\Source\\Assets\\InfinityPBR\\Sound Library\\Magic (Mono)\\HolyLight\\Hit\\HolyLight_Hit_2_M.wav",
+        "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/HolyLight/Hit/HolyLight_Hit_2_M"
+      },
+      "trim_seconds": 0.011315192743764172,
+      "before": {
+        "duration": 1.0421768707482992,
+        "peak": 0.5347038507461548,
+        "onset_ms": 12.312925170068027,
+        "peak_ms": 15.170068027210885
+      },
+      "after": {
+        "duration": 0.32,
+        "peak": 0.8,
+        "onset_ms": 0.997732426303855,
+        "peak_ms": 3.854875283446712
+      }
+    }
+  ]
+}

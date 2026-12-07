@@ -1,0 +1,13 @@
+组号 32 | /Game/Asset/SchoolBanners
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 7 个文件，0.001 GiB
+资产类型：Texture2D=7
+编号沿用原清单；有保留引用的资源不会强删。
+
+32-0001 | 0.123 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Cold.uasset | 引用者 0
+32-0002 | 0.129 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Fire.uasset | 引用者 0
+32-0003 | 0.122 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Lightning.uasset | 引用者 0
+32-0004 | 0.104 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Poison.uasset | 引用者 0
+32-0005 | 0.102 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Radiant.uasset | 引用者 0
+32-0006 | 0.090 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Shadow.uasset | 引用者 0
+32-0007 | 0.120 MiB | Texture2D | Content/Asset/SchoolBanners/T_Banner_Turquoise.uasset | 引用者 0

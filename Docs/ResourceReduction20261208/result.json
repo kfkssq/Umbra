@@ -1,0 +1,754 @@
+{
+  "registry": {
+    "packages": 30166,
+    "missing": {},
+    "hallowed": [],
+    "gideon": 132,
+    "gideon_exact_keep": true,
+    "gideon_hash_errors": [],
+    "migrated_present": true,
+    "merchant_compile_status": "<BlueprintStatus.BS_UP_TO_DATE: 3>"
+  },
+  "scope": {
+    "deleted_files": 2489,
+    "added_files": 105,
+    "modified_existing_files": [
+      "Content/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny.uasset"
+    ],
+    "saved_bytes": 5141473557,
+    "saved_gib": 4.788370390422642,
+    "other_content_changes": 0,
+    "runtime_config_changes": 0
+  },
+  "animations": [
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_l_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_r_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_l_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_r_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_l_anim",
+      "frames": 3,
+      "tracks": 150,
+      "transforms": 450,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_r_anim",
+      "frames": 3,
+      "tracks": 150,
+      "transforms": 450,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_l_anim",
+      "frames": 4,
+      "tracks": 150,
+      "transforms": 600,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_r_anim",
+      "frames": 4,
+      "tracks": 150,
+      "transforms": 600,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+      "frames": 9,
+      "tracks": 150,
+      "transforms": 1350,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_r_anim",
+      "frames": 9,
+      "tracks": 150,
+      "transforms": 1350,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_l_anim",
+      "frames": 14,
+      "tracks": 150,
+      "transforms": 2100,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_r_anim",
+      "frames": 14,
+      "tracks": 150,
+      "transforms": 2100,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_l_anim",
+      "frames": 16,
+      "tracks": 150,
+      "transforms": 2400,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_r_anim",
+      "frames": 16,
+      "tracks": 150,
+      "transforms": 2400,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_l_anim",
+      "frames": 6,
+      "tracks": 150,
+      "transforms": 900,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_r_anim",
+      "frames": 6,
+      "tracks": 150,
+      "transforms": 900,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_l_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_r_anim",
+      "frames": 5,
+      "tracks": 150,
+      "transforms": 750,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_l_anim",
+      "frames": 3,
+      "tracks": 150,
+      "transforms": 450,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_r_anim",
+      "frames": 3,
+      "tracks": 150,
+      "transforms": 450,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_l_anim",
+      "frames": 4,
+      "tracks": 150,
+      "transforms": 600,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_r_anim",
+      "frames": 4,
+      "tracks": 150,
+      "transforms": 600,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_l_anim",
+      "frames": 10,
+      "tracks": 150,
+      "transforms": 1500,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_r_anim",
+      "frames": 10,
+      "tracks": 150,
+      "transforms": 1500,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_l_anim",
+      "frames": 14,
+      "tracks": 150,
+      "transforms": 2100,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_r_anim",
+      "frames": 14,
+      "tracks": 150,
+      "transforms": 2100,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_l_anim",
+      "frames": 12,
+      "tracks": 150,
+      "transforms": 1800,
+      "max_error": 0.0
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_r_anim",
+      "frames": 12,
+      "tracks": 150,
+      "transforms": 1800,
+      "max_error": 0.0
+    }
+  ],
+  "approved_groups": [
+    "01",
+    "02"
+  ],
+  "moved_packages": {
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Functions/CA_Mannequin": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Functions/CA_Mannequin",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Functions/ChromaticCurve": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Functions/ChromaticCurve",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Functions/MF_Diffraction": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Functions/MF_Diffraction",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Functions/MF_logo3layers": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Functions/MF_logo3layers",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Functions/ML_BaseColorFallOff": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Functions/ML_BaseColorFallOff",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Instances/Manny/MI_Manny_01": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Instances/Manny/MI_Manny_01",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Instances/Manny/MI_Manny_02": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Instances/Manny/MI_Manny_02",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Instances/Quinn/MI_Quinn_01": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Instances/Quinn/MI_Quinn_01",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/Instances/Quinn/MI_Quinn_02": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/Instances/Quinn/MI_Quinn_02",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Materials/M_Mannequin": "/Game/Asset/TeleportationFX/RecoveredManny/Materials/M_Mannequin",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SKM_Manny": "/Game/Asset/TeleportationFX/RecoveredManny/Meshes/SKM_Manny",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple": "/Game/Asset/TeleportationFX/RecoveredManny/Meshes/SKM_Manny_Simple",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SKM_Quinn": "/Game/Asset/TeleportationFX/RecoveredManny/Meshes/SKM_Quinn",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple": "/Game/Asset/TeleportationFX/RecoveredManny/Meshes/SKM_Quinn_Simple",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Meshes/SK_Mannequin": "/Game/Asset/TeleportationFX/RecoveredManny/Meshes/SK_Mannequin",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/ABP_Manny_PostProcess",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/ABP_Quinn_PostProcess": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/ABP_Quinn_PostProcess",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/CR_Mannequin_Body",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Procedural": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/CR_Mannequin_Procedural",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/PA_Mannequin": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/PA_Mannequin",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_calf_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_clavicle_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_foot_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_hand_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_lowerarm_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_thigh_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Manny/Manny_upperarm_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_calf_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_clavicle_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_foot_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_hand_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_lowerarm_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_thigh_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_l_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_l_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_l_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_l_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_r_anim": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_r_anim",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_r_pose": "/Game/Asset/TeleportationFX/RecoveredManny/Rigs/Poses/Quinn/Quinn_upperarm_r_pose",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_ASAOPMASK_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_ASAOPMASK_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_BN": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_BN",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_CCRCCPlastic_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_CCRCCPlastic_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_D": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_D",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_MSR_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_MSR_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_N": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_N",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_Tan": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_01_Tan",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_ASAOPMASK_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_ASAOPMASK_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_BN": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_BN",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_CCRCCPlastic_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_CCRCCPlastic_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_D": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_D",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_MSR_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_MSR_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_N": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_N",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_Tan": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Manny/T_Manny_02_Tan",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_BN": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01ID_BN",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_D": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01ID_D",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_MSR_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01ID_MSR_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_N": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01ID_N",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_Tan": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01ID_Tan",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01_ASAOMASK_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01_ASAOMASK_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01_CCRCCPlastic_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_01_CCRCCPlastic_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_BN": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02ID_BN",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_D": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02ID_D",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_MSR_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02ID_MSR_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_N": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02ID_N",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_Tan": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02ID_Tan",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02_ASAOMASK_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02_ASAOMASK_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02_CCRCCPlastic_MSK": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Quinn/T_Quinn_02_CCRCCPlastic_MSK",
+    "/Game/Asset/HallowedDepths/Demo/Characters/Mannequins/Textures/Shared/T_UE_Logo_M": "/Game/Asset/TeleportationFX/RecoveredManny/Textures/Shared/T_UE_Logo_M"
+  },
+  "gideon_keep": [
+    "/Game/ParagonGideon/Audio/Wavs/Gideon_DraftLock_010",
+    "/Game/ParagonGideon/Audio/Wavs/Gideon_Emote_010",
+    "/Game/ParagonGideon/Audio/Wavs/Gideon_Emote_050",
+    "/Game/ParagonGideon/Characters/Global/Eyelash/M_EyelashMaster",
+    "/Game/ParagonGideon/Characters/Global/Eyelash/T_Universal_Eyelashes_D",
+    "/Game/ParagonGideon/Characters/Global/Eyes/MaterialFunctions/ML_EyeRefraction",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Materials/M_EyeRefractive",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Materials/M_Eye_Occlusion",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Materials/M_TearDuct_2",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Materials/M_TearLine",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/SSP_EyeInner_Profile",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_EYE_NORMALS",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_EyeIrisBaseColor_Example_2",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_EyeIrisBaseColor_Example_6",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_EyeMidPlaneDisplacement_Example",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_EyeScleraBaseColor_Example_2",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_Eye_Wet_Normal",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/Example/T_Sphere_EYE_NORMALS",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/SSP_TearDuctSubsurfaceProfile",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_DecalMask_Radial03",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_EpicQuadPanorama_CC",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_EyeOcclusion2",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_Eye_Tearduct__normals2",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_Gideon_Corona_D",
+    "/Game/ParagonGideon/Characters/Global/Eyes/Textures/T_Swirly_Noise",
+    "/Game/ParagonGideon/Characters/Global/Hair/Materials/MF_BlendHairColorsWithParam",
+    "/Game/ParagonGideon/Characters/Global/Hair/Materials/M_HairSheet_Master2",
+    "/Game/ParagonGideon/Characters/Global/Hair/SharedHairContent/MaleBearded_Gideon/T_BEARD_Alpha_01",
+    "/Game/ParagonGideon/Characters/Global/Hair/SharedHairContent/MaleBearded_Gideon/T_BEARD_Grad_01",
+    "/Game/ParagonGideon/Characters/Global/Hair/SharedHairContent/MaleBearded_Gideon/T_BEARD_ID_01",
+    "/Game/ParagonGideon/Characters/Global/Hair/T_Caustics_2",
+    "/Game/ParagonGideon/Characters/Global/Hair/T_Fire_Tiled_D",
+    "/Game/ParagonGideon/Characters/Global/Hair/T_gradient_stasis",
+    "/Game/ParagonGideon/Characters/Global/Hair/TestContent/T_HairClump02_Alpha",
+    "/Game/ParagonGideon/Characters/Global/Hair/TestContent/T_HairClump02_Depth",
+    "/Game/ParagonGideon/Characters/Global/Hair/TestContent/T_HairClump02_DyeMask",
+    "/Game/ParagonGideon/Characters/Global/Hair/TestContent/T_HairClump02_ID",
+    "/Game/ParagonGideon/Characters/Global/Hair/TestContent/T_HairClump02_Roots",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_BrightnessAdjust",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_CharacterEffects",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_DeathFade",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_HitFlash",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_OrionCharacterAO",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_OrionRimlight",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_ParagonCharacterHairWind",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MF_SkinPores",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/ML_GideonULTEye",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MF_BaseColorTintAndContrast",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MF_RoughnessAdjustment",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MLC_ScratchAndGrime",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MLC_Standard",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/ParameterCollections/OrionGlobalGameplayCollection",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/Textures/Noise/T_AtmosphericCloudNoise01",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/Textures/Noise/T_AtmosphericCloudNoise01_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialFunctions/Textures/Noise/T_AtmosphericCloudNoise03",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Fabric/ML_ColorableCloth",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Fabric/T_FineFabric01",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Fabric/T_FineFabric01_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Leather/ML_ThinLeather01",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Leather/ML_Worn_Under_Leather",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Leather/T_ML_FineLeather01",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Leather/T_ML_FineLeather01_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Leather/T_T_Worn_Under_Leather",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/ML__Blank",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/ML_Gold_Metal02",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/ML_Steel",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/ML_blue_Metal",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_Blank_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_Blue_Metal02",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_ML_Gold_Metal01",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_RoughMetal01",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_RoughMetal01_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Metal/T_Rust01_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Painted/ML_Painted_Blue",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Painted/T_Cream_Paint_D",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Painted/T_Cream_Painted_Metal_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Painted/T_ML_PaintedConstructionMetal_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Rubber/T_Blank_N",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Skin/ML_Skin",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Skin/T_Pore_Normals2",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Skin/T_Pore_Specular",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Synthetics/ML_Gem",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/Synthetics/T_Gideon_Eye_D",
+    "/Game/ParagonGideon/Characters/Global/MaterialLayers/T_TestML_Mask",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Materials/MI_Human_Mouth",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Materials/M_Mouth_Master",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Materials/SSP_TeethSubsurfaceProfile",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Textures/T_Master_Mouth_1_COLOR",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Textures/T_Master_Mouth_1_N",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Textures/T_Master_Mouth_1_RGB",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Textures/T_TeethAndTongue_D",
+    "/Game/ParagonGideon/Characters/Global/Mouth/Textures/T_TeethAndTongue_N",
+    "/Game/ParagonGideon/Characters/Global/T_Black_Linear",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations/Idle_Relaxed",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations/Turn_Left_180",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations/Turn_Left_90",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations/Turn_Right_180",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Animations/Turn_Right_90",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/MF_Gideon_RingDissolve",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/ML_LightGold",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_Beard",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_EyeRefractive_Inst",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_Head",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_LowerBody",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_OuterRing_Masked",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_OuterRing_Particle",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_Ring_Glow",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_Upperbody",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/M_Gideon_Upperbody_Skin",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Materials/SSP_Gideon_Skin",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon_CylShadows",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon_PhysicsAsset",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon_Skeleton",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon_SkeletonRig",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/SM_Gideon_Ring_Outer",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Head_Color",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Head_M",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Legs_Mask",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Legs_Mask_2",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Legs_RGB_2",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Legs_normals",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_OuterRing_Mask",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_OuterRing_Normals",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_OuterRing_RGB",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Upperbody_Mask",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Upperbody_Mask_2",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Upperbody_Normal",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Gideon_Upperbody_RGB",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Inky_Smoke_Tile",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_LP_Rift_Head_N",
+    "/Game/ParagonGideon/Characters/Heroes/Gideon/Textures/T_Portal_SpaceMask_M"
+  ],
+  "gideon_pie": {
+    "stage": "blocker_capture",
+    "checks": [
+      "combat HUD exists before dialogue",
+      "two saved service actors in production map",
+      "Gideon service animation instance active",
+      "relaxed animation configured",
+      "merchant neutral and invulnerable",
+      "conversation icon initially hidden",
+      "anvil mesh enlarged 1.5x",
+      "anvil blocker enabled",
+      "anvil blocker rejects stepping",
+      "merchant initially requires approach",
+      "merchant hover selects interaction cursor",
+      "merchant hover rim enabled",
+      "walked into range before opening",
+      "authored dialogue opens",
+      "modal blocks gameplay",
+      "dialogue hides combat HUD and skill bar",
+      "original greeting voice is playing",
+      "voice repeat throttled",
+      "conversation icon visible during dialogue",
+      "NPC faces player with Paragon forward-axis correction",
+      "actual animated feet face toward player",
+      "dialogue clears hover glow",
+      "dialogue restores normal cursor",
+      "trade transition clears conversation icon",
+      "trade response opens existing shop",
+      "trade transition keeps HUD hidden per current shop contract",
+      "dialogue exit smoothly restores NPC orientation",
+      "escape closes service screen",
+      "reopening dialogue hides HUD again",
+      "close clears conversation icon",
+      "closing dialogue restores previous HUD visibility",
+      "anvil hover selects interaction cursor",
+      "anvil hover rim enabled",
+      "anvil opens authored forge UI",
+      "close restores gameplay input gate",
+      "anvil can reopen",
+      "leaving range closes service UI",
+      "leaving clears anvil glow",
+      "walking cannot cross anvil",
+      "walking actually advanced toward anvil",
+      "walking cannot step onto anvil"
+    ],
+    "hud_visibility_before": [
+      "<SlateVisibility.SELF_HIT_TEST_INVISIBLE: 4>"
+    ],
+    "merchant_original_yaw": 180.0,
+    "diagnostic": {
+      "player": "<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 0.000000, y: 0.000000, z: 89.650000}>",
+      "merchant": "<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 320.000000, y: -240.000000, z: -0.499986}>",
+      "anvil": "<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 320.000000, y: 20.000000, z: -0.499986}>",
+      "mesh": "<Object '/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon.Gideon' (0x0000027B06B3D200) Class 'SkeletalMesh'>",
+      "mesh_location": "<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 320.000000, y: -240.000000, z: -0.499986}>",
+      "mesh_bounds": "(<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 317.110899, y: -228.528141, z: 93.500014}>, <Struct 'Vector' (0x0000027AB0EF8BF0) {x: 51.373038, y: 49.161758, z: 126.000000}>)",
+      "prop": "<Object '/Game/Asset/QuixelBlacksmithAnvil/Blacksmith_Anvil_tmgtaedfa_Mid.Blacksmith_Anvil_tmgtaedfa_Mid' (0x0000027AF636B800) Class 'StaticMesh'>",
+      "prop_bounds": "(<Struct 'Vector' (0x0000027AB0EF9AF0) {x: 320.011468, y: 20.008140, z: 109.500014}>, <Struct 'Vector' (0x0000027AB0EF8BF0) {x: 31.642721, y: 31.243286, z: 110.000000}>)"
+    },
+    "hover_hit": "<Struct 'HitResult' (0x0000027E52CDBF40) {}>",
+    "projection": "<Struct 'Vector2D' (0x0000027AB0EB67A0) {x: 499.063660, y: 149.711868}>",
+    "model_forward_dot": 4889.007866863862,
+    "result": "passed",
+    "error": ""
+  },
+  "trade_pie": {
+    "stage": "finish",
+    "checks": [
+      "Grant player test gold",
+      "Native trade menu active",
+      "Merchant count <UmbraItemCategory.WEAPON: 1>",
+      "Merchant count <UmbraItemCategory.ARMOR: 2>",
+      "Merchant count <UmbraItemCategory.ACCESSORY: 3>",
+      "Merchant count <UmbraItemCategory.MATERIAL: 5>",
+      "Merchant initial gold 10000",
+      "All 19 stone kinds have 20 units",
+      "Cross-side drop rejected",
+      "Drag merchant weapon into offer",
+      "Offer contains dragged weapon",
+      "Preview does not remove stock",
+      "Drag offer back to merchant bag",
+      "Return removes quote line",
+      "Offer weapon again",
+      "Scales add exact player gold",
+      "One player gold line added",
+      "Balanced quote enables confirm",
+      "Buy succeeds",
+      "Buy preserves complete generated payload and GUID",
+      "Sold weapon removed from merchant",
+      "Purchase conserves gold",
+      "Drag player weapon for sale",
+      "Scales add merchant gold for sale",
+      "Sale succeeds",
+      "Sale conserves gold",
+      "Sell-back preserves generated payload",
+      "Set partial stone quote",
+      "Partial stack purchase succeeds",
+      "Merchant stone stack decremented by two",
+      "Player receives exactly two stones",
+      "Partial stack trade conserves gold",
+      "Close cancels quote without mutation",
+      "Reopen retains sold quantities without restock",
+      "Reopen never rerolls merchant stock",
+      "Concurrent merchant change rejects stale quote",
+      "Stale quote never debits player"
+    ],
+    "purchase_ids": [
+      [
+        "1443F3EF43AE437D92D039A4F5A9BB67",
+        1
+      ],
+      [
+        "1DC6EAC54C3D0087A5C247B0F33CD35C",
+        1
+      ],
+      [
+        "2049447447421053E13B1C8D1B1415E7",
+        1
+      ],
+      [
+        "2412360641630357A22A07A75B438D39",
+        1
+      ],
+      [
+        "265CAC2F43F8CE1C97C6B1A8E008F36D",
+        1
+      ],
+      [
+        "412CEFCC49F64FCBFAFB08927123A4BB",
+        1
+      ],
+      [
+        "44FE63BC45512FE910AB93AB61651EEF",
+        1
+      ],
+      [
+        "555339B54E0C84A8ABC041A547FD423E",
+        4965
+      ],
+      [
+        "5EAE97564D621022A64A63BB7AC1EC02",
+        1
+      ],
+      [
+        "621996754852DEDE292DF984E3286C61",
+        1
+      ],
+      [
+        "6CBE42584C2226311D3341A25093855E",
+        1
+      ],
+      [
+        "73B725BE4C35A25643EC6EB7717E4B08",
+        1
+      ],
+      [
+        "78AC931140038FB1D6822F91411264A7",
+        1
+      ],
+      [
+        "82EB96B146EA44949DD68A8A4BE1FB78",
+        1
+      ],
+      [
+        "888C131B43CAC914D012769D3FC918E1",
+        1
+      ],
+      [
+        "91A891A143B7C375FB8F7994FCDF2B36",
+        1
+      ],
+      [
+        "94A8ED7A44CAAD49084731939AF0A5E3",
+        1
+      ],
+      [
+        "990449B24B3A382E4584618F75294C89",
+        1
+      ],
+      [
+        "99D59C324BA93F128948F6B2340704B2",
+        1
+      ],
+      [
+        "9D5CF69645D8D4BB0EC8B4ADEE44661C",
+        1
+      ],
+      [
+        "A11479F8403ADA363493738CFE524620",
+        1
+      ],
+      [
+        "A282DBA940BAFA92126C7F99E7E55891",
+        1
+      ],
+      [
+        "A5E2649F4A052796DEAD40903594C418",
+        1
+      ],
+      [
+        "A8FC93F94FDCD46484532CBC30681297",
+        1
+      ],
+      [
+        "AD2F9709493CD3C51DC5D5A5B70CA53E",
+        1
+      ],
+      [
+        "B735667A4831053D327E00AE3F84CCFC",
+        1
+      ],
+      [
+        "B90FA58A471A7EC0F7B817976B4E2999",
+        1
+      ],
+      [
+        "BC61C2544F0855D30FE3B39D9EB7CF90",
+        1
+      ],
+      [
+        "C7C80259488D9291A1CC4581C65C772B",
+        1
+      ],
+      [
+        "CFE51BCD46CD954BB1A38D9EBD4C2E82",
+        1
+      ],
+      [
+        "D6C5A03D4AFF752C46F952B44DBBCC7C",
+        1
+      ],
+      [
+        "D790382B4CCC9AE7007C909D974C93B0",
+        1
+      ],
+      [
+        "DA89BDC44F8785B14EC94DB2984DF4C6",
+        1
+      ],
+      [
+        "DAD1D384489C5BD6E07708A3296813C6",
+        1
+      ],
+      [
+        "DCAA594B4A90EB436304C6B3495E32EE",
+        1
+      ],
+      [
+        "DD29758B498D0BAF452322B795801F9D",
+        1
+      ],
+      [
+        "DE8120DC4B6A204C7C0CF3A481874224",
+        1
+      ],
+      [
+        "E65BE5314F4C7D677B5F85B43034AC64",
+        1
+      ],
+      [
+        "E72B3DC34CBA8FE2EB9BEE8D7EEC5520",
+        1
+      ],
+      [
+        "EF0007154C96234A5C189F9EDAC079AB",
+        1
+      ],
+      [
+        "F1B15A47497AAF9D720D049CF91DB977",
+        1
+      ],
+      [
+        "F542684D4E8ED6416FB1F79124AB3133",
+        1
+      ],
+      [
+        "F819F8B843597E61F0E0AE8C8FD73156",
+        1
+      ],
+      [
+        "FDF376B84A78A82C12AFD19E04A2AA05",
+        1
+      ]
+    ],
+    "expected_weapon": "94A8ED7A44CAAD49084731939AF0A5E3",
+    "result": "passed",
+    "error": ""
+  }
+}

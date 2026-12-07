@@ -1,0 +1,57 @@
+{
+  "license": "User supplied; original author and redistribution license unverified",
+  "banners": [
+    {
+      "index": 0,
+      "name": "Fire",
+      "source": "SourceAssets\\SchoolBanners\\Fire.png",
+      "sha256": "c7f7ede76d90511242c324a3948227a4a057f77e3379b4967d3f20048260fe06",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Fire"
+    },
+    {
+      "index": 1,
+      "name": "Radiant",
+      "source": "SourceAssets\\SchoolBanners\\Radiant.png",
+      "sha256": "b1b4b7b04935245756e3972dfe28814288122b11c1491a1126b79da9cabcf60d",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Radiant"
+    },
+    {
+      "index": 2,
+      "name": "Turquoise",
+      "source": "SourceAssets\\SchoolBanners\\Turquoise.png",
+      "sha256": "09efb38a373cf85d8bb3501fb3611e7faa242680bb27e149e8661eec718ccb2d",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Turquoise"
+    },
+    {
+      "index": 3,
+      "name": "Poison",
+      "source": "SourceAssets\\SchoolBanners\\Poison.png",
+      "sha256": "5c98ca30ef39deaee27190e7841af46c7a54babc32c83af3e4d453135d9af1b7",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Poison"
+    },
+    {
+      "index": 4,
+      "name": "Lightning",
+      "source": "SourceAssets\\SchoolBanners\\Lightning.png",
+      "sha256": "2c145940af0c744db40731fb1e86954f42a43c08c0d02709091f9cae6a783571",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Lightning"
+    },
+    {
+      "index": 5,
+      "name": "Shadow",
+      "source": "SourceAssets\\SchoolBanners\\Shadow.png",
+      "sha256": "eb1854355b33ddd99c2865de666ba12dde74534a78a09f0bd4060092012e0a08",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Shadow"
+    },
+    {
+      "index": 6,
+      "name": "Cold",
+      "source": "SourceAssets\\SchoolBanners\\Cold.png",
+      "sha256": "b77493e3124c434c7365ac31250d30b3ef8cc3e8834f325db8f64fa5a8b4ce7c",
+      "asset": "/Game/Asset/SchoolBanners/T_Banner_Cold"
+    }
+  ],
+  "result": "saved",
+  "placeholder_only": true,
+  "mapping_status": "Provisional names only; white/red-edge banner is not approved as the final Radiant style. No gameplay school binding."
+}

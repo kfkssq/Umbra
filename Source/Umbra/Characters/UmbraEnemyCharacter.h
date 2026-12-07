@@ -21,6 +21,7 @@ class UUmbraAttributeSet;
 class UUmbraDerivedStatsComponent;
 class UUmbraEquipmentComponent;
 struct FOnAttributeChangeData;
+struct FGameplayEffectSpec;
 
 /** Reusable GAS-enabled base character for enemy Blueprints. */
 UCLASS()
@@ -34,6 +35,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI|Identity", meta=(ClampMin="1")) int32 EnemyDisplayLevel = 1;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI|Identity") TObjectPtr<class UTexture2D> EnemyPortrait;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Audio") TObjectPtr<class UUmbraAudioComponent> AudioEvents;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") TObjectPtr<class UUmbraEnemyControlComponent> CrowdControl;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") TObjectPtr<class UUmbraEnemyDefenseComponent> Defenses;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") TObjectPtr<class UUmbraEnemyStatusComponent> Statuses;
 	AUmbraEnemyCharacter();
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	/** Enemy-owned ASC. Use it to bind attribute change delegates or apply Gameplay Effects. */
@@ -45,14 +49,27 @@ public:
 	UAnimMontage* GetHitReactMontage() const { return HitReactMontage; }
 	UAnimMontage* GetDeathMontage() const { return DeathMontage; }
 	bool IsDead() const { return bIsDead; }
+	int32 GetCombatLevel() const { return FMath::Max(1, LootItemLevel); }
 	bool IsAIBehaviorEnabled() const { return bAIBehaviorEnabled; }
 	AActor* GetCombatTarget() const { return CombatTarget.Get(); }
+	void SetRewardSource(AActor* Source) { RewardSource = Source; }
 	void SetCombatTarget(AActor* NewTarget) { CombatTarget = NewTarget; }
 	bool TryActivateBasicAttack();
+    /** Post-mitigation health damage only; default enemies have no additional reaction rule. */
+    virtual void ReceiveSettledDamage(const FGameplayEffectSpec& Spec, float Damage) {}
 	virtual bool CanBeAttacked_Implementation() const override;
 	virtual void SetAttackHighlighted_Implementation(bool bHighlighted) override;
 
 protected:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards", meta=(ClampMin="0")) int32 ExperienceReward = 25;
+	/** Optional level table; Experience row overrides the legacy fixed reward. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards") TObjectPtr<class UCurveTable> EnemyGrowth;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards", meta=(ClampMin="0")) float ExperienceMultiplier = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards", meta=(ClampMin="0")) int32 GoldMin = 3;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards", meta=(ClampMin="0")) int32 GoldMax = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards") TSubclassOf<class AUmbraGoldPickup> GoldPickupClass;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards|Potion") TSubclassOf<class AUmbraPotionPickup> PotionPickupClass;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Rewards|Potion", meta=(ClampMin="0",ClampMax="1")) float PotionDropChance=.15f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Loot") bool bEnableLoot = true;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Loot") TObjectPtr<UUmbraLootTable> LootTable;
 	/** Source level for opt-in generated gear; independent of equip requirements. */
@@ -85,6 +102,8 @@ protected:
 	FUmbraDebugInitialAttributes DebugInitialAttributes;
 
 	virtual void BeginPlay() override;
+    virtual void Landed(const FHitResult& Hit) override;
+    bool bRecoveryDeathFalling = false;
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Combat|Death")
@@ -120,7 +139,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Death", meta = (ClampMin = "0.0"))
 	float DeathPoseFreezeLeadTime = 0.25f;
 
-	/** Custom-depth stencil used by the project's enemy-highlight post-process material. */
+	/** BP selects the additive red Fresnel overlay; null disables enemy highlight. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Presentation|Highlight")
+	TObjectPtr<class UMaterialInterface> AttackHighlightMaterial;
+	/** Retained for legacy debug assets; normal highlighting no longer writes CustomDepth. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Presentation|Highlight", meta = (ClampMin = "0", ClampMax = "255", UIMin = "0", UIMax = "255"))
 	int32 AttackHighlightStencilValue = 1;
 
@@ -128,6 +150,8 @@ private:
 	void HandleHealthChanged(const FOnAttributeChangeData& ChangeData);
 	void Die();
 	void SpawnDeathLoot();
+	void GrantDeathRewards();
+	TWeakObjectPtr<AActor> RewardSource;
 	void ApplyDeathState();
 	void FreezeDeathPose();
 

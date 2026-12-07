@@ -6,12 +6,25 @@
 #include "AbilitySystemComponent.h"
 #include "GameplayTagContainer.h"
 #include "TimerManager.h"
+#include "Skills/UmbraSkillDamage.h"
 #include "UmbraAbilitySystemComponent.generated.h"
 
 class UGameplayEffect;
 struct FUmbraDebugInitialAttributes;
 class UUmbraAbilitySystemComponent;
 DECLARE_MULTICAST_DELEGATE_TwoParams(FUmbraAbilitySystemLifecycle, UUmbraAbilitySystemComponent*, bool);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUmbraLuckyHit, AActor*, Target, float, SettledLoss);
+
+/** Presentation snapshot of the authoritative shield timer, not a second gameplay timer. */
+USTRUCT()
+struct FUmbraGuardPresentationTime
+{
+    GENERATED_BODY()
+    UPROPERTY() TObjectPtr<const class UUmbraSweepDefinition> Definition;
+    UPROPERTY() float Duration = 0.f;
+    UPROPERTY() float InitialShield = 0.f;
+    UPROPERTY() double EndsAt = 0.;
+};
 
 /** Ability system component shared by Umbra player ability owners. */
 UCLASS()
@@ -20,7 +33,63 @@ class UMBRA_API UUmbraAbilitySystemComponent : public UAbilitySystemComponent
 	GENERATED_BODY()
 
 public:
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+    bool ReadSkillEffectTime(const class UUmbraSweepDefinition* Definition, float& Remaining, float& Duration) const;
+    float GetGuardInitialShield() const { return GuardPresentationTime.InitialShield; }
+    float GetGuardRemainingTime() const;
+    /** Authority only; one event per settled direct hit, independent of critical strikes. */
+    UPROPERTY(BlueprintAssignable, Category="Combat") FUmbraLuckyHit OnLuckyHit;
+    void NotifyLuckyHit(AActor* Target, float SettledLoss);
+    float GetHastedCooldown(float BaseSeconds) const;
+    float ScaleActiveHealing(float BaseAmount) const;
+private:
+    void StartSecondaryRecovery();
+    void StopSecondaryRecovery();
+    void PulseSecondaryRecovery();
+    FTimerHandle SecondaryRecoveryTimer;
+    double LastSecondaryRecoveryTime = 0.;
+public:
+    void TrackFocusVisual(FActiveGameplayEffectHandle Handle, const class UUmbraSweepDefinition* Definition, const FUmbraSkillDamageSnapshot& School = {});
+    bool ReadFocusEnchantment(EUmbraWeaponDamageType& Element, float& Coefficient, float* Base = nullptr) const;
+    bool ReadFocusStatusPayload(FUmbraSkillDamageSnapshot& Out, const class UUmbraSweepDefinition*& Definition) const;
+    void ClearFocusVisual();
+    const class UUmbraSweepDefinition* GetActiveFocusDefinition() const;
+    class AUmbraFocusVisual* GetActiveFocusVisual() const;
+private:
+    void HandleFocusRemoved(const FGameplayEffectRemovalInfo& Info);
+    FActiveGameplayEffectHandle FocusVisualEffect;
+    FUmbraSkillDamageSnapshot FocusSchool;
+    float FocusAPCoefficient=0.f;
+    float FocusBase=0.f;
+    FActiveGameplayEffectHandle GuardStatsEffect;
+    bool bGuardFire=false;
+    TWeakObjectPtr<class UNiagaraComponent> GuardOrbitVisual;
+    TWeakObjectPtr<class UNiagaraComponent> GuardShellVisual;
+    FDelegateHandle FocusRemovedDelegate;
+    UPROPERTY(Transient) TObjectPtr<class AUmbraFocusVisual> FocusVisual;
+public:
+    void GrantGuardShield(const class UUmbraSweepDefinition* Definition, float Level = 1.f, const FUmbraSkillDamageSnapshot& School = {});
+    void ClearGuardShield();
+    void NotifyGuardAbsorbed(bool bBroken);
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastSkillAccent(const class UUmbraSweepDefinition* Definition, class USoundBase* Sound, float VolumeScale = 1.f);
+private:
+    void ExpireGuardShield();
+    double LastShieldSoundTime = -100.;
+    UPROPERTY(Transient) TObjectPtr<const class UUmbraSweepDefinition> FocusAudioDefinition;
+    TMap<FName, TWeakObjectPtr<class UAudioComponent>> SkillCastSounds;
+    void PlaySkillCastSound(const class UUmbraSweepDefinition* Definition, class USoundBase* Sound);
+public:
+private:
+    UPROPERTY(Transient) TObjectPtr<const class UUmbraSweepDefinition> GuardShieldDefinition;
+    FTimerHandle GuardShieldTimer;
+    UPROPERTY(Replicated) FUmbraGuardPresentationTime GuardPresentationTime;
+public:
 	UUmbraAbilitySystemComponent();
+    bool IsLeapSkillActive() const;
+    /** 3: teleport material timeline, 1: hidden/ascent, 2: visible/apex roar, 0: restore. */
+    UFUNCTION(NetMulticast, Reliable) void MulticastRecoveryPhase(const class UUmbraSweepDefinition* Definition, uint8 Phase, FVector Ground, bool bFireSchool = false);
+
 
 	/** Native lifecycle notification for observers; never initializes attributes. */
 	static FUmbraAbilitySystemLifecycle OnLifecycleChanged;
@@ -36,16 +105,22 @@ public:
 	void AbilityInputTagReleased(const FGameplayTag& InputTag);
 	void ProcessAbilityInput(float DeltaTime);
 	void ClearAbilityInput();
-	bool ActivateTargetedLeap(FGameplayAbilitySpecHandle Handle, const FVector& Ground, FText& Reason);
+    /** Recall bypasses cooldown/attack occupancy; new summons still use normal GAS activation checks. */
+    UFUNCTION(Server, Reliable) void ServerToggleOrbitSword(FGameplayAbilitySpecHandle Handle);
+	bool ActivateTargetedLeap(FGameplayAbilitySpecHandle Handle, const FVector& Ground, FText& Reason, AActor* AimActor = nullptr);
 	bool ConsumeTargetedLeap(FGameplayAbilitySpecHandle Handle, FVector& Ground);
+    AActor* GetPendingSkillAimActor(FGameplayAbilitySpecHandle Handle) const;
 	/** Cosmetic multicast only; authoritative hit detection never depends on particle completion. */
 	UFUNCTION(NetMulticast, Unreliable)
-	void MulticastSkillPresentation(const class UUmbraSweepDefinition* Definition, FVector Location, FRotator Rotation);
+	void MulticastSkillPresentation(const class UUmbraSweepDefinition* Definition, FVector Location, FRotator Rotation, bool bFireSchool = false);
     UFUNCTION(NetMulticast, Unreliable)
-    void MulticastStormHit(const class UUmbraSweepDefinition* Definition, FVector Location, FRotator Rotation);
+    void MulticastStormHit(const class UUmbraSweepDefinition* Definition, FVector Location, FRotator Rotation, bool bFireSchool = false);
+    /** Asset comes from the same cast snapshot that generated the elemental component. */
+    UFUNCTION(NetMulticast, Unreliable)
+    void MulticastEnchantmentImpact(class UNiagaraSystem* Effect, FVector Location);
 	/** Reliable start/stop pair: looping particles must not survive an interrupted ability. */
 	UFUNCTION(NetMulticast, Reliable)
-	void MulticastSkillActiveEffect(const class UUmbraSweepDefinition* Definition, bool bStart, bool bCancelled = false);
+	void MulticastSkillActiveEffect(const class UUmbraSweepDefinition* Definition, bool bStart, bool bCancelled = false, bool bFireSchool = false, int32 GuardSchool = -1);
 
 	/** Bounded planar aiming, delivered before GAS activation on this ASC's reliable channel. */
 	UFUNCTION(Server, Reliable) void ServerReceiveSkillAim(FVector_NetQuantizeNormal Direction);
@@ -79,7 +154,30 @@ public:
 	bool IsPrimaryAttackDamageMeasurementActive() const { return bPrimaryAttackDamageMeasurementActive; }
 
 private:
+    void UpdateRecoveryTeleport();
+    bool bRecoveryFire=false;
+    UPROPERTY(Transient) TObjectPtr<const class UUmbraSweepDefinition> RecoveryTeleportDefinition;
+    UPROPERTY(Transient) TArray<TObjectPtr<class UMaterialInterface>> RecoveryOriginalMaterials;
+    FTimerHandle RecoveryTeleportTimer;
+    FTimerHandle RecoveryLaunchAudioTimer;
+    TWeakObjectPtr<class UAudioComponent> RecoveryLaunchAudio;
+    TWeakObjectPtr<class AUmbraPullGroundVisual> RecoveryPullGroundVisual;
+    TWeakObjectPtr<class UAudioComponent> RecoveryDescentAudio;
+    double RecoveryTeleportStart = 0;
+    FVector RecoveryTeleportGround;
+    UPROPERTY(Transient) TObjectPtr<class UDecalComponent> RecoveryLandingIndicator;
+    bool bRecoveryMaterialsApplied = false;
+    float RecoveryOriginalBoundsScale = 1.f;
+    bool bRecoveryOriginalCastShadow = true;
+    bool bRecoveryAscentSpawned = false;
+    UPROPERTY(Transient) TObjectPtr<class UNiagaraComponent> RecoveryPillar;
+    TWeakObjectPtr<class USceneComponent> RecoveryCameraParent;
+    FTransform RecoveryCameraRelative;
+    FVector RecoveryCameraGround = FVector::ZeroVector;
+    bool bRecoveryPresentationActive = false;
+    bool bRecoveryMeshWasHidden = false;
 	TMap<FGameplayAbilitySpecHandle, FVector> PendingLeapTargets;
+    TMap<FGameplayAbilitySpecHandle, TWeakObjectPtr<AActor>> PendingSkillAimActors;
 	TMap<FName, TWeakObjectPtr<class UParticleSystemComponent>> SkillActiveEffects;
 	TMap<FName, TWeakObjectPtr<class UNiagaraComponent>> SkillActiveNiagara;
 	TMap<FName, TWeakObjectPtr<class UAudioComponent>> SkillActiveSounds;
@@ -96,6 +194,7 @@ private:
 	void StartPrimaryAttackDamageMeasurement(float DurationSeconds);
 	void FinishPrimaryAttackDamageMeasurement(bool bAborted = false);
 	FDelegateHandle MoveSpeedHandle;
+	FDelegateHandle MoveSpeedBonusHandle;
 
 	bool bActorInfoReady = false;
 	bool bAttributesInitialized = false;

@@ -1,3 +1,7 @@
+## 2026-11-24 价值与显示分类
+
+Tooltip 最下方靠右新增 ValueSection（金币图标＋ItemValueText），数据来自统一实例估值 GoldValue；无效／清空时隐藏。分类显示统一为装备、武器、饰品、材料、其他，武器保留具体子类型。详见 [CharacterInventoryRevision](CharacterInventoryRevision.md)。
+
 ## 2026-11-03 传说与独特共用红框
 
 传奇（传说）与独特的RarityFrameTexture统一使用现有同系列 `/Game/Asset/classic-rpg-ui/Assets/ClassicRPGUI/ClassicUI/SpecialFrames/Frame_red`。五套V2生成Profile均配置两档红框，Scripts/rarity_palette.py 的 frame(4)/frame(5)同步返回red；Scripts/configure_high_rarity_frames.py通过编辑器保存并同步配方记录。字体配色、icon背景贴图、掉落概率保持现有配置。
@@ -296,3 +300,13 @@ WBP_TooltipStatEntry（父类UmbraTooltipStatEntry）
 修改：Items/UmbraItemDefinition.h、Items/UmbraItemTooltipData.h/.cpp；Docs/ItemTooltipData.md、Architecture.md、EditorSetup.md、Progress.md。没有更改模块/target，无需因此重生成Rider工程。
 
 新增自动化：`Umbra.Items.Tooltip.Classification`、`Umbra.UI.Items.TooltipLifecycle`、`Umbra.UI.Items.TooltipReadOnly`；第一阶段三个Tooltip测试继续回归。实际构建、最终报告、失败修复过程与未测范围见[Progress](Progress.md)。
+
+## 防具主属性符号（2026-11-28）
+
+护甲和魔法抗性的数值前分别显示现有角色属性面板的 `breastplate` 与 `magic-shield` 图标。所有来源的装备 Tooltip 共用此实现，覆盖防具各部位及轻/中/重模板；不改变数值计算。
+
+`FUmbraTooltipEntry.AttributeId` 从固有属性传入，行控件按稳定标识显示相应图片，不匹配本地化标签。攻速和伤害行不显示这两个图标；清空/复用行时重置图标状态。图片、36×36 尺寸、间距由 `WBP_TooltipKeyValueEntry` Designer 保存，C++ 只选择可见性。缺少可选图标的旧控件仍显示原文本。
+
+配置入口：`Scripts/configure_armor_tooltip_icons.py`（UE Editor Python），只保存共用 KeyValue 行资产，复用 `/Game/Asset/Icons/8statsicons/` 的现有纹理。构建、资源重载与六件装备 PIE 检查通过；验证范围见 `Docs/Progress.md`。
+
+颜色同步补充：运行 `Scripts/configure_armor_tooltip_icons.py` 时，从 `/Game/UI/HUD/StatsPanel/WBP_Armor` 与 `WBP_MagicResistance` 的图标读取 Brush Tint、ColorAndOpacity 和 RenderOpacity，复制到对应 Tooltip 图标。颜色以用户当前 Designer 配置为准，不硬编码色值；调整属性面板颜色后重新运行此脚本同步。

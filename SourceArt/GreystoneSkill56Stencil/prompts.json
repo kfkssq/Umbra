@@ -1,0 +1,19 @@
+{
+  "generator": "built-in imagegen",
+  "status": "Design previews only. Not imported; existing skills 1–6 remain unchanged.",
+  "references": [
+    "warrior_12",
+    "warrior_08",
+    "warrior_13"
+  ],
+  "prompts": [
+    {
+      "id": "05_PhoenixDive",
+      "prompt": "Create ONE replacement skill icon matching the THREE supplied existing game icons as closely as possible in exact graphic style. These images are STYLE REFERENCES, not subjects to copy. Square 1:1. Match their medium-dark gray background with subtly lighter corners, near-white/light-gray filled silhouettes, slightly irregular hand-cut edges, very subtle soft edge glow, sparse dark negative-space cuts. The reference icons are simple flat stencil pictograms, NOT polished vector logos, NOT realism, NOT hand-painted metal or fantasy concept art. Large close-cropped shapes occupy nearly the entire square. Match the first reference's broad chunky forms and the second reference's ground cracks. Keep grayscale, no colors. No decorative UI border, text, numerals. SUBJECT: Phoenix Dive skill is a HUMAN warrior rapidly plunging down and impacting ground, not a bird or resurrection. A very simple compact faceless human silhouette diving diagonally from upper left to lower right, head and leading sword aimed downward, feet trailing above. Only minimal shoulder/limb geometry, no armor detail. Two broad tapered speed streaks behind the descending figure. At lower right where the sword points, a small bold ground-impact burst with three thick shards radiating outward, connected to a short dark crack through a pale ground patch. Clear downward motion dominant, impact secondary. One large unified composition, only a handful of shapes, perfectly readable at 48px. No phoenix bird, no feathers, no literal wings, no fire, no magical runes, no floating spirit, no plus signs. Deliver icon only."
+    },
+    {
+      "id": "06_BattleFocus",
+      "prompt": "Create ONE replacement skill icon matching the THREE supplied existing game icons as closely as possible in exact graphic style. These images are STYLE REFERENCES, not subjects to copy. Square 1:1. Match their medium-dark gray background with subtly lighter corners, near-white/light-gray filled silhouettes, slightly irregular hand-cut edges, very subtle soft edge glow, sparse dark negative-space cuts. The reference icons are simple flat stencil pictograms, NOT polished vector logos, NOT realism, NOT hand-painted metal or fantasy concept art. Large close-cropped shapes occupy nearly the entire square. Keep grayscale, no colors. No decorative UI frame, no text, no numerals. SUBJECT: Battle Focus, a temporary increase in melee attack speed and critical hit chance. ONE dominant broad medieval sword rising diagonally from lower left to upper right, gripped at lower left by a very simply blocked-in gauntleted fist. A single short dark cut along blade suggests its sharp edge, like reference 1. TWO shorter tapered parallel pale motion streaks trailing behind the blade to the left clearly imply increased attack speed, they are not extra swords. ONE bold four-point sharp star glint touching upper-right blade edge implies enhanced critical precision. Static empowered weapon, not a sword hitting ground or an enemy. Minimal graphic shapes, strong single sword silhouette, readable at 48 pixels. Do not show person torso, buff arrows, lightning, flames, circles, wings or ornate armor. Same crude-but-confident broad stencil drawing language as supplied originals. Deliver only this one icon."
+    }
+  ]
+}

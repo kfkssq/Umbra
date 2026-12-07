@@ -23,7 +23,7 @@ void UUmbraTooltipStatEntry::RefreshDisplay()
 	if (!EntryText) return;
 	if (!bCapturedColor) { NeutralColor = EntryText->GetColorAndOpacity(); bCapturedColor = true; }
 	EntryText->SetText(DisplayText);
-	EntryText->SetAutoWrapText(true);
+	EntryText->SetAutoWrapText(false);
 	EntryText->SetColorAndOpacity(DisplayStyle == EUmbraTooltipRowStyle::Met ? FSlateColor(MetColor)
 		: DisplayStyle == EUmbraTooltipRowStyle::Unmet ? FSlateColor(UnmetColor)
 		: DisplayStyle == EUmbraTooltipRowStyle::Unknown ? FSlateColor(UnknownColor) : NeutralColor);

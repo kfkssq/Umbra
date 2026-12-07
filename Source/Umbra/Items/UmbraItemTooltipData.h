@@ -39,6 +39,8 @@ USTRUCT(BlueprintType)
 struct FUmbraTooltipEntry
 {
 	GENERATED_BODY()
+	/** Stable identity for presentation icons; never infer identity from localized labels. */
+	UPROPERTY(BlueprintReadOnly) FName AttributeId;
 	UPROPERTY(BlueprintReadOnly) FText LabelText;
 	UPROPERTY(BlueprintReadOnly) FText ValueText;
 	UPROPERTY(BlueprintReadOnly) FText FullText;
@@ -51,6 +53,7 @@ USTRUCT(BlueprintType)
 struct FUmbraTooltipStatLine
 {
 	GENERATED_BODY()
+	UPROPERTY(BlueprintReadOnly) FName AffixTierId;
 	UPROPERTY(BlueprintReadOnly) FName AffixId;
 	UPROPERTY(BlueprintReadOnly) bool bRolled = false;
 	UPROPERTY(BlueprintReadOnly) bool bConfigurationPreview = false;
@@ -134,7 +137,9 @@ USTRUCT(BlueprintType)
 struct FUmbraItemTooltipData
 {
 	GENERATED_BODY()
+	UPROPERTY(BlueprintReadOnly) FUmbraSchoolResult School;
 	UPROPERTY(BlueprintReadOnly) bool bValid = false;
+	UPROPERTY(BlueprintReadOnly) int64 GoldValue = 0;
 	UPROPERTY(BlueprintReadOnly) EUmbraTooltipResult Result = EUmbraTooltipResult::InvalidDefinition;
 	UPROPERTY(BlueprintReadOnly) TObjectPtr<UUmbraItemDefinition> ItemDefinition;
 	UPROPERTY(BlueprintReadOnly) FGuid InstanceId;

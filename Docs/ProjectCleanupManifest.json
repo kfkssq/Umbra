@@ -1,0 +1,438 @@
+{
+  "date": "2026-12-02",
+  "scope": [
+    "Umbra project excluding .git contents",
+    "C:/Users/kfkssq/Downloads",
+    "C:/baidunetdiskdownload"
+  ],
+  "removed": [
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AttackMeasureBuildValidation\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AttackMeasureBuildValidation\\Umbra.uproject",
+      "bytes": 5077839264
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AttackMeasureBuildValidation\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AttackMeasureBuildValidation\\Umbra.uproject",
+      "bytes": 820056418
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\CharacterMenuStatsValidation-20260929\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\CharacterMenuStatsValidation-20260929\\Umbra.uproject",
+      "bytes": 2923272620
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\CharacterMenuStatsValidation-20260929\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\CharacterMenuStatsValidation-20260929\\Umbra.uproject",
+      "bytes": 79995828
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageBucketsValidation\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageBucketsValidation\\Umbra.uproject",
+      "bytes": 3034444815
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageBucketsValidation\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DamageBucketsValidation\\Umbra.uproject",
+      "bytes": 86392244
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DerivedStatsValidation\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DerivedStatsValidation\\Umbra.uproject",
+      "bytes": 2955585844
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DerivedStatsValidation\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DerivedStatsValidation\\Umbra.uproject",
+      "bytes": 81817012
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EquipmentBuildValidation-20260928\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EquipmentBuildValidation-20260928\\Umbra.uproject",
+      "bytes": 2917252561
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EquipmentBuildValidation-20260928\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EquipmentBuildValidation-20260928\\Umbra.uproject",
+      "bytes": 79454644
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\InventoryCompositionValidation\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\InventoryCompositionValidation\\Umbra.uproject",
+      "bytes": 2929582023
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\InventoryCompositionValidation\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\InventoryCompositionValidation\\Umbra.uproject",
+      "bytes": 80561588
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PreviewRegression-20260929\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PreviewRegression-20260929\\Umbra.uproject",
+      "bytes": 2800719433
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PreviewRegression-20260929\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PreviewRegression-20260929\\Umbra.uproject",
+      "bytes": 80164788
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PrimaryAttributesBuildValidation-20260921\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PrimaryAttributesBuildValidation-20260921\\Umbra.uproject",
+      "bytes": 2902967642
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PrimaryAttributesBuildValidation-20260921\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PrimaryAttributesBuildValidation-20260921\\Umbra.uproject",
+      "bytes": 77113268
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\StatEntryBuildValidation-20260920\\Intermediate",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\StatEntryBuildValidation-20260920\\Umbra.uproject",
+      "bytes": 2777512762
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\StatEntryBuildValidation-20260920\\Binaries",
+      "kind": "generated-build",
+      "evidence": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\StatEntryBuildValidation-20260920\\Umbra.uproject",
+      "bytes": 77001140
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\HallowedDepthsImport\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/HallowedDepthsImport.md",
+      "bytes": 3563975278
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AoeBarbarianImport\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/AoeBarbarianImport.md",
+      "bytes": 750269034
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\AoeBarbarianImport\\StageReady",
+      "kind": "import-stage",
+      "evidence": "Docs/AoeBarbarianImport.md",
+      "bytes": 531965728
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ImportDarkKnightMF\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/DarkKnightMaleFemaleImport.md",
+      "bytes": 622223324
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ImportUndeadHit\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/UndeadKnightHitReactionImport.md",
+      "bytes": 1287634685
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\ImportDarkKnightBlink\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/DarkKnightBlinkImport.md",
+      "bytes": 508269528
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\SlashElementalImport\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/SlashElementalImport.md",
+      "bytes": 760234955
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\NeutralPacks\\Stage",
+      "kind": "import-stage",
+      "evidence": "Docs/NeutralVFXImport.md",
+      "bytes": 262598165
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\HallowedDepths.rar",
+      "kind": "download-archive",
+      "sha256": "6b2e704ec93b3af8d21309134c1cd63a5ed00c2b1c4df58ef457c21b0627b534",
+      "evidence": "Docs/HallowedDepthsImport.md",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\HallowedDepths",
+      "bytes": 2923454633
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\Dark Knight - Male and Female\\Dark_Knight.rar",
+      "kind": "download-archive",
+      "sha256": "b69883f9cdddd9d75b6fda04d1ae992b7d344408226644cfa8e17b260e48c967",
+      "evidence": "Docs/DarkKnightMaleFemaleImport.md",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\DarkKnightMaleFemale",
+      "bytes": 418993186
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\Undead Knight\\undead-knight-4.18+.rar",
+      "kind": "download-archive",
+      "sha256": "8d493710778c4ddd9e42cc9b5486a72a66820b352dc4ddbf7c999ebaeef7592e",
+      "evidence": "Docs/UndeadKnightHitReactionImport.md",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\Undead_Knight",
+      "bytes": 441786728
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\Ultimate Hit Reaction System v1.4命中反应系统蓝图\\Ultimate Hit Reaction System v1.4 (5.6).zip",
+      "kind": "download-archive",
+      "sha256": "0dc01e530360b3f7012c472604cb48d338e1188067892ad801de1aed432a9449",
+      "evidence": "Docs/UndeadKnightHitReactionImport.md",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\UltimateHitReactionSystem",
+      "bytes": 233618614
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\ARPG VFX - BarbarianWarrior\\Barbar.rar",
+      "kind": "download-archive",
+      "sha256": "fcd0b0ce0cdfb9b7a74be48f3c5fa104095cdfad3012706611ca5311ffa397a0",
+      "evidence": "Docs/AoeBarbarianSources.json",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\Barbar",
+      "bytes": 121383558
+    },
+    {
+      "path": "C:\\baidunetdiskdownload\\Perfect Fire VFX.rar",
+      "kind": "download-archive",
+      "sha256": "eeb9070016c9310c0a7e335ae9949c5d84adddbbc80f9dec0ad277f4db878157",
+      "evidence": "Docs/PerfectFireImport.md",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Content\\Asset\\Vefects\\Free_Fire",
+      "bytes": 8564933
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\249418__midimagician__fire-burning-loop.wav",
+      "kind": "exact-download-duplicate",
+      "sha256": "6fbb4592b1878aa76647d0ccf7a4248952d6b6671b88a1e0ba2195d84a71bc14",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\OrbitAudio\\Source\\249418__midimagician__fire-burning-loop.wav",
+      "evidence": "SHA256 identical",
+      "bytes": 195644
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\591155__ultraaxvii__sword-contact-with-swipe.wav",
+      "kind": "exact-download-duplicate",
+      "sha256": "be10647732093ad0937091d3534612187961a34c5f8cc65267c0070ca463882f",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\SwordContact\\Source\\591155__ultraaxvii__sword-contact-with-swipe.wav",
+      "evidence": "SHA256 identical",
+      "bytes": 907346
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\737748__squirrel_404__large-sword-swing.wav",
+      "kind": "exact-download-duplicate",
+      "sha256": "19332147ae7dfa8d0b6fadc4f5b3aba7d6194a50aa5038b9c6eaabd93a2abf03",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\OrbitAudio\\Source\\737748__squirrel_404__large-sword-swing.wav",
+      "evidence": "SHA256 identical",
+      "bytes": 119422
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\877977__qvantor__whoosh-deep-heavy.wav",
+      "kind": "exact-download-duplicate",
+      "sha256": "424aad8fe5980535ed48baecb2e969ab86011b56428fb9ee146eac44e58cbcab",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\DeepHeavyWhoosh\\Source\\877977__qvantor__whoosh-deep-heavy.wav",
+      "evidence": "SHA256 identical",
+      "bytes": 864288
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\biww-big-fire-blast-whoosh-sound-effect-561961.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "835b4eac70ddb7b114292f7a6ace5f8d3f0c0218e04b83e8dac6357db63474ce",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\Source\\biww-big-fire-blast-whoosh-sound-effect-561961.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 76904
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\dragon-studio-epic-spell-impact-478364.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "1496b8e5722d9f4b9faa3716c8e5f2c5aad97f7be096105e732d3f780f5d0c50",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EpicSpellImpact\\Source\\dragon-studio-epic-spell-impact-478364.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 67584
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\dragon-studio-fire-spell-impact-393921.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "8370ae9cf09b3332836c9a359602e2a5d8e72bc5074b4b0aeb2f91718ee0ee4c",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\OrbitAudio\\Source\\dragon-studio-fire-spell-impact-393921.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 92787
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\dragon-studio-hard-heavy-impact-515256.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "5b19974d1914c70cf7fcc838674813ae27ebd7696d4063a3a0e61ee1c1530275",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\RockSmashAudio\\Source\\dragon-studio-hard-heavy-impact-515256.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 92928
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\freesound_community-medium-explosion-40472.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "62394a4fb8554b89e4fa830caf9b84bc2b6a0e0a42f9acc3180531b1a46ce32e",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonFireAudioPreview\\Source\\freesound_community-medium-explosion-40472.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 43200
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\freesound_community-underwater-loop-amb-6182.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "bf676218a43ae58bcae43ef490e63b3b758cb56858b7764635a7548d40424b94",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\EnchantmentAudio\\Source\\Underwater.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 4793760
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\lordsonny-punch-a-rock-161647.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "aac6b693a7179906412ce19d5c0287dcac735d18562ac538579c338101d0ee9f",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\RockSmashAudio\\Source\\lordsonny-punch-a-rock-161647.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 187245
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\sfxmint-transition-whoosh-87.wav",
+      "kind": "exact-download-duplicate",
+      "sha256": "f672b66f977ddabd398a8542bafa39850e3fccbcf90a55d861858558742f62c2",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\SourceArt\\Audio\\SFXMint\\transition-whoosh-87.wav",
+      "evidence": "SHA256 identical",
+      "bytes": 208122
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\themediaguy-earthquake-rumble-amp-cracking-379298.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "8de4dba7da0eda26ebf145038ebc4f4648460335d7af69745ddb01ef8e2c4696",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\RockSmashAudio\\Source\\themediaguy-earthquake-rumble-amp-cracking-379298.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 227369
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\zapsplat_horror_acid_burn_001_14869.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "ed929a0498aa66e644b93fbd7e3139c85434e6efdf36c7eac75bed26535b82cc",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonEnchantmentAudio\\Source\\zapsplat_horror_acid_burn_001_14869.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 79536
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\zapsplat_horror_acid_burn_012_14880.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "a0ab9af7f98c0eb04b619d1ba69eccc43321a4fdd2b3e3c01f07ad51297633a5",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonEnchantmentAudio\\Source\\zapsplat_horror_acid_burn_012_14880.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 52704
+    },
+    {
+      "path": "C:\\Users\\kfkssq\\Downloads\\zapsplat_horror_acid_burn_014_14882.mp3",
+      "kind": "exact-download-duplicate",
+      "sha256": "821b0984bc3161d4da9bf5ed2f9f06196b7563cedf681c0c4280c995824d3e91",
+      "target": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\PoisonEnchantmentAudio\\Source\\zapsplat_horror_acid_burn_014_14882.mp3",
+      "evidence": "SHA256 identical",
+      "bytes": 37344
+    }
+  ],
+  "summary": {
+    "generated-build": {
+      "count": 18,
+      "bytes": 29781733894
+    },
+    "import-stage": {
+      "count": 8,
+      "bytes": 8287170697
+    },
+    "download-archive": {
+      "count": 6,
+      "bytes": 4147801652
+    },
+    "exact-download-duplicate": {
+      "count": 16,
+      "bytes": 8046183
+    }
+  },
+  "dungeon_recovery": [
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Maps\\L_AshenMonastery_Greybox.umap",
+      "bytes": 239048,
+      "sha256": "2ec54e22933a2062d7707d02956d5c25f3b3d8857abcfc8058b44bd75c8cfed9"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Maps\\L_AshenVigil_Demo.umap",
+      "bytes": 1523920,
+      "sha256": "e422a1424252eeacd87efb31b21bb78fa9f4aa83bce2f9be7d36922882f30cba"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Maps\\L_AshenVigil_Rogue.umap",
+      "bytes": 1525457,
+      "sha256": "0b4173d55908822ff814dee081a4ede19adcc1f8a95eb1e86c2baaba773296af"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Materials\\M_Greybox_Boss.uasset",
+      "bytes": 5208,
+      "sha256": "24f7467cefecc56a2adb20153fd6a469fb27f17765da7aa51d298e27978d9f74"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Materials\\M_Greybox_Floor.uasset",
+      "bytes": 5214,
+      "sha256": "243254a8cacd01d9b4ab648ea603e0ab6116f0f82faee7235b58fb0a72469777"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Materials\\M_Greybox_Path.uasset",
+      "bytes": 5208,
+      "sha256": "a0b324a163a1b4dc635e06bc294dca7608e2933b806dac0360e7c4d07fb1d7be"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Materials\\M_Greybox_Side.uasset",
+      "bytes": 5208,
+      "sha256": "89efb04d93fa17f52d05e54d32d9be9038bb7c4ee1501fc073c4649abe359b35"
+    },
+    {
+      "path": "Content\\Dungeons\\AshenMonastery\\Materials\\M_Greybox_Wall.uasset",
+      "bytes": 5208,
+      "sha256": "f686924be42517443548549d890a646d1fc104fc8ae6193907f9a2c1945f01e6"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Maps\\L_HallowedDepths_CombatLab.umap",
+      "bytes": 4079062,
+      "sha256": "2ceec64f68e0c8d41570b37ea71e8d098ca0f6e01b88dae770c8dc4aa081441f"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Maps\\L_HallowedDepths_CombatShowcase.umap",
+      "bytes": 5677001,
+      "sha256": "9110d9fe607e1cd17bce2b279894b871e9b111fc0f2e49c9eea56861fb0816ae"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Maps\\L_HallowedDepths_DungeonSkeleton.umap",
+      "bytes": 1536250,
+      "sha256": "14b9d5039f04f5b050fed8d77e99e0a8e73254b2d027a2cd2921ebfc765aef6e"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Maps\\L_HallowedDepths_LinearDemo.umap",
+      "bytes": 5492768,
+      "sha256": "220b2fa2781bed983595898db55fff8ee54ec9612044c726fbf9b2755f624f15"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Maps\\L_HallowedDepths_ModularSamples.umap",
+      "bytes": 6227192,
+      "sha256": "3e66b470f359f074bf1375dbac02c6729c32634fdebdc541392e721cc1432233"
+    },
+    {
+      "path": "Content\\Dungeons\\HallowedDepths\\Review\\M_Samples_Backdrop.uasset",
+      "bytes": 5017,
+      "sha256": "45787348baea5779796341f73a4a0fabb99e99352aba88a0a7c463241bae3cc9"
+    }
+  ],
+  "limitations": [
+    "Unreferenced vendor assets are candidates, not proven obsolete.",
+    "No other drives or Epic VaultCache inspected.",
+    "Imported assets are not byte-identical to their original archives; archive SHA256 matches provenance; migration reports establish import.",
+    "16 audio downloads have exact SHA256-matching raw copies retained in project."
+  ]
+}

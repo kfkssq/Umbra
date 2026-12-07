@@ -1,0 +1,656 @@
+{
+  "roots": [
+    "/Game/Asset/StylizedSlashesVol1"
+  ],
+  "expected_packages": 155,
+  "packages": 155,
+  "classes": {
+    "Blueprint": 11,
+    "WidgetBlueprint": 1,
+    "World": 5,
+    "MaterialInstanceConstant": 51,
+    "Material": 5,
+    "StaticMesh": 16,
+    "NiagaraSystem": 34,
+    "Texture2D": 32
+  },
+  "failed_load": [],
+  "missing_hard": [],
+  "missing_soft": [
+    [
+      "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner",
+      "/Game/MagicAbilitiesVol2/Blueprints/BP_Niagara_Respawner"
+    ]
+  ],
+  "old_dependencies": [],
+  "maps": [
+    "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_CrossSlashes",
+    "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_EzrealSlashes",
+    "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_GroundSlashes",
+    "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_GroundSlashes_ShowcaseAll",
+    "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_KassadinSlashes"
+  ],
+  "inventory": [
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GAP_SpawnVFX",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash01",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash02",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash03",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash04",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash05",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlash06",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_GroundSlashParent",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/BP_Niagara_Respawner",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/FollowGround",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/ReduceSpeed",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Blueprints/SS_GroundSlashesHUD",
+      "class": "WidgetBlueprint"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_CrossSlashes",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_EzrealSlashes",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_GroundSlashes",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_GroundSlashes_ShowcaseAll",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Maps/Map_StylizedSlashesV1_KassadinSlashes",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Beam01Decal_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Beam01Decal_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Circle01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_DefaultSpriteMaterial_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_DefaultSpriteMaterial_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion01_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion02_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion02_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion03_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion03_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion04_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion05_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion06_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion07_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion07_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion08_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion09_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion10_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion11_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion12_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion13_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Erosion14_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Flare01_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Flare01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Flare02_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Gradient01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_GroundMat_Lighter01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_GroundMat_Lighter02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Impact01_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Impact02_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion02_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion03_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion03_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion04_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_ManualScrollErosion04_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Mat01TwoSided_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Mat01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_SMoke01_6x6_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_SMoke01_6x6_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_SMoke02_4x4_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_SMoke03_3x3_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail01_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail01_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail02_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail03_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail03_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail04_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail05_AB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Mi_Trail06_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Originals/M_DecalMat",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Originals/M_Erosion01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Originals/M_Erosion02",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Originals/M_GroundMat",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Materials/Originals/M_Mat",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_ArrowHead01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_CircularSlashMesh01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Debris01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Debris02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_GroundSlash",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_KassSlash01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_KassSlash02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Mountains01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Mountains02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Mountains03",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_Pile01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_SlashMesh01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_SlashMesh02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_SlashMesh03",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_SlashMesh04",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Models/SM_TrailMesh01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash02",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash03",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash04",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash05",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash06",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash07",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_CrossSlash08",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash02",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash03",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash04",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash05",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash06",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash07",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_EzrealSlash08",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash02",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash03",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash04",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash05",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_GroundSlash06",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash02",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash03",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash04",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash05",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash06",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash07",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash08",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash09",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash10",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash11",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Particles/NiagaraSystems/NS_KassadinSlash12",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Beam01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_BrightSlash01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Circle01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_DarkSlash02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_DarkSlash03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Flare01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Flare02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Flare03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Flare04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Gradient01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Gradient03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Gradient04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Gradient05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Gradient06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_GradientCenter01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise07",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Noise08",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Smoke01_6x6",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Smoke02_4x4",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_Smoke03_3x3",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/StylizedSlashesVol1/Textures/T_StylizedTrail06",
+      "class": "Texture2D"
+    }
+  ],
+  "passed": true
+}

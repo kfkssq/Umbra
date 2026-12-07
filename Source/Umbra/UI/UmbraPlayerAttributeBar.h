@@ -57,6 +57,8 @@ public:
 protected:
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
+    virtual int32 NativePaint(const FPaintArgs& Args, const FGeometry& Geometry, const FSlateRect& CullingRect,
+        FSlateWindowElementList& Elements, int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override;
 
 	/** Select per WBP class or per embedded widget instance before construction. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Player Attribute Bar", meta = (ExposeOnSpawn = "true"))
@@ -82,4 +84,8 @@ private:
 	FDelegateHandle CurrentValueHandle;
 	FDelegateHandle MaxValueHandle;
 	FDelegateHandle LifecycleHandle;
+    FTimerHandle PresentationTimer;
+    float RecoveryOpacity = 0.f;
+    FUmbraPlayerAttributeBarViewState LastAppliedState;
+    bool bHasAppliedState = false;
 };

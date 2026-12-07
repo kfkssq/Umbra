@@ -1,4 +1,4 @@
-"""No-CD replay, actual montage/root pose and real-GE clockwise HUD check in rendered PIE."""
+"""No-CD replay, actual montage/root pose and real-GE static cooldown HUD check in rendered PIE."""
 import unreal as u,time,json,os
 lib=u.UmbraSkillEditorLibrary
 level=u.get_editor_subsystem(u.LevelEditorSubsystem);editor=u.get_editor_subsystem(u.UnrealEditorSubsystem)
@@ -73,16 +73,16 @@ def tick(delta):
             image=lib.find_presentation_widget(w,'Img_Cooldown');assert image
             if .15<elapsed<5.8:
                 assert view.cooldown_remaining>0
-                assert image.get_visibility()==u.SlateVisibility.HIT_TEST_INVISIBLE
-                fraction=image.get_dynamic_material().get_scalar_parameter_value('Remaining')
-                assert abs(fraction-view.cooldown_fraction)<.03,'Material not driven by GAS fraction'
-                assert lib.find_presentation_widget(w,'Pb_Cooldown').get_visibility()==u.SlateVisibility.HIDDEN
+                assert image.get_visibility()==u.SlateVisibility.COLLAPSED
+                fraction=lib.find_presentation_widget(w,'Pb_Cooldown').get_editor_property('percent')
+                assert abs(fraction-view.cooldown_fraction)<.03,'Static fill not driven by GAS fraction'
+                assert lib.find_presentation_widget(w,'Pb_Cooldown').get_visibility()==u.SlateVisibility.HIT_TEST_INVISIBLE
                 state['clock'].append(dict(t=elapsed,fraction=fraction,cd=view.cooldown_remaining))
             for point in [1.5,3.,4.5]:
                 if elapsed>=point and point not in capture:
                     command('Shot SHOWUI');capture.add(point);u.log('CLOCK_CAPTURE elapsed='+str(point));break
             if elapsed>6.3:
-                assert view.cooldown_remaining==0 and image.get_visibility()==u.SlateVisibility.HIDDEN
+                assert view.cooldown_remaining==0 and image.get_visibility()==u.SlateVisibility.COLLAPSED
                 command('umbra.Skills.IgnoreCooldowns 1');level.editor_request_end_play();state['stage']='finish'
         if state['stage']=='finish' and not level.is_in_play_in_editor():finish()
     except Exception as error:

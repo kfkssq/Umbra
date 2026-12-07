@@ -84,7 +84,7 @@ bool UUmbraLootTable::ValidateTypeGroups(FString& Error) const
 					&& (!Item->GenerationProfile || !Item->GenerationProfile->bMaterialRarityOnly))
 					return Fail(TEXT("Materials require rarity-only generation"));
 				if (!UmbraItemGeneration::Validate(Item, Error)) return false;
-				if (!Item->GenerationProfile->bMaterialRarityOnly && !Item->GenerationProfile->bRarityFromAffixCount)
+				if (!Item->GenerationProfile->bMaterialRarityOnly && !Item->GenerationProfile->bRarityFromAffixCount && !Item->GenerationProfile->Balance)
 					return Fail(TEXT("Equipment type groups require count-driven generation"));
 				Definitions.Add(Item->DefinitionId); TemplateTotal += Template.Weight;
 			}
@@ -120,8 +120,29 @@ void UUmbraLootTable::Select(const AActor* Authority, FRandomStream& Random, TAr
 	{
 		FString Error;
 		if (!ValidateTypeGroups(Error)) { UE_LOG(LogUmbra, Error, TEXT("Loot table %s rejected: %s"), *GetPathName(), *Error); return; }
+		// Optional independent material stream. Equipment probabilities remain conditional
+		// on their own gate; retaining materials must not dilute the 35/55/10 equipment mix.
+		double MaterialTotal = 0.;
+		for (const auto& Entry : Entries)
+			if (Entry.ItemDefinition && Entry.ItemDefinition->ItemCategory == EUmbraItemCategory::Material && Entry.Weight > 0.f) MaterialTotal += Entry.Weight;
+		if (MaterialTotal > 0.)
+		{
+			double PickMaterial = Random.FRand() * MaterialTotal;
+			for (const auto& Entry : Entries)
+			{
+				if (!Entry.ItemDefinition || Entry.ItemDefinition->ItemCategory != EUmbraItemCategory::Material || Entry.Weight <= 0.f) continue;
+				if (PickMaterial < Entry.Weight)
+				{
+					if (Random.FRand() < FMath::Clamp(Entry.DropChance, 0.f, 1.f))
+						for (int32 I = 0, Count = Random.RandRange(FMath::Clamp(Entry.MinCount, 0, MaximumItems), FMath::Clamp(Entry.MaxCount, Entry.MinCount, MaximumItems)); I < Count; ++I) OutDefinitions.Add(Entry.ItemDefinition);
+					break;
+				}
+				PickMaterial -= Entry.Weight;
+			}
+		}
 		if (Random.FRand() >= EquipmentDropChance) return;
-		const int32 Count = Random.RandRange(MinEquipmentCount, MaxEquipmentCount);
+		const int32 Count = Random.RandRange(MinEquipmentCount, MaxEquipmentCount)
+			+ (ExtraEquipmentChance > 0.f && Random.FRand() < ExtraEquipmentChance ? 1 : 0);
 		for (int32 I = 0; I < Count; ++I)
 		{
 			const auto* Category = Pick(Categories, Random, [](const auto& A, const auto& B) { return A.Category < B.Category; });

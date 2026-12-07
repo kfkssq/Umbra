@@ -3,6 +3,7 @@
 #include "Audio/UmbraAudioFunctionLibrary.h"
 
 #include "Components/TextBlock.h"
+#include "Components/Button.h"
 #include "Components/UniformGridPanel.h"
 #include "Components/UniformGridSlot.h"
 #include "UI/Inventory/UmbraInventorySlot.h"
@@ -26,6 +27,10 @@ void UUmbraInventoryMenu::NativePreConstruct()
 void UUmbraInventoryMenu::NativeConstruct()
 {
 	Super::NativeConstruct();
+	const FName Names[] = {TEXT("FilterAll"),TEXT("FilterArmor"),TEXT("FilterWeapons"),TEXT("FilterAccessories"),TEXT("FilterMaterials"),TEXT("FilterOther"),TEXT("SortByValueButton"),TEXT("SortByTypeButton")};
+	const FName Functions[] = {GET_FUNCTION_NAME_CHECKED(ThisClass, FilterAll),GET_FUNCTION_NAME_CHECKED(ThisClass, FilterArmor),GET_FUNCTION_NAME_CHECKED(ThisClass, FilterWeapons),GET_FUNCTION_NAME_CHECKED(ThisClass, FilterAccessories),GET_FUNCTION_NAME_CHECKED(ThisClass, FilterMaterials),GET_FUNCTION_NAME_CHECKED(ThisClass, FilterOther),GET_FUNCTION_NAME_CHECKED(ThisClass, SortByValue),GET_FUNCTION_NAME_CHECKED(ThisClass, SortByType)};
+	for (int32 I=0;I<8;++I) if (auto* B=Cast<UButton>(GetWidgetFromName(Names[I])))
+	{ FScriptDelegate D; D.BindUFunction(this,Functions[I]); B->OnClicked.AddUnique(D); }
 	OnVisibilityChanged.AddUniqueDynamic(this, &ThisClass::HandleTooltipVisibility);
 	if (!TooltipASCLifecycleHandle.IsValid()) TooltipASCLifecycleHandle = UUmbraAbilitySystemComponent::OnLifecycleChanged.AddUObject(this, &ThisClass::OnTooltipASCLifecycle);
 	bObserving = true;
@@ -36,6 +41,8 @@ void UUmbraInventoryMenu::NativeConstruct()
 
 void UUmbraInventoryMenu::NativeDestruct()
 {
+	for (const TCHAR* N : {TEXT("FilterAll"),TEXT("FilterArmor"),TEXT("FilterWeapons"),TEXT("FilterAccessories"),TEXT("FilterMaterials"),TEXT("FilterOther"),TEXT("SortByValueButton"),TEXT("SortByTypeButton")})
+		if (auto* B=Cast<UButton>(GetWidgetFromName(N))) B->OnClicked.RemoveAll(this);
 	bObserving = false;
 	if (APlayerController* PC = GetOwningPlayer()) PC->OnPossessedPawnChanged.RemoveDynamic(this, &ThisClass::HandlePawnChanged);
 	UUmbraInventoryComponent::OnLifecycleChanged.Remove(LifecycleHandle);
@@ -56,6 +63,14 @@ void UUmbraInventoryMenu::NativeDestruct()
 
 void UUmbraInventoryMenu::RefreshCapacityText()
 {
+	if (GoldText)
+	{
+		int64 Gold = 0;
+		if (bInventoryDataReady) for (const auto& Entry : ViewSnapshot.Items)
+			if (Entry.Definition && Entry.Definition->DefinitionId == TEXT("Currency.Gold")) Gold += Entry.GetInstance().Quantity;
+		GoldText->SetText(bInventoryDataReady ? FText::AsNumber(Gold)
+			: !bBindInventoryData ? FText::AsNumber(PreviewGold) : FText::FromString(TEXT("—")));
+	}
 	if (!CapacityText) return;
 	if (!IsDesignTime() && bBindInventoryData && !bInventoryDataReady)
 	{
@@ -68,6 +83,7 @@ void UUmbraInventoryMenu::RefreshCapacityText()
 
 int32 UUmbraInventoryMenu::GetInventoryCapacity() const
 {
+	if (bExternalSnapshot) return bInventoryDataReady ? ViewSnapshot.Capacity : 0;
 	return !IsDesignTime() && bBindInventoryData ? (bInventoryDataReady ? ViewSnapshot.Capacity : 0) : FMath::Max(0, InventoryCapacity);
 }
 
@@ -127,7 +143,7 @@ EUmbraInventoryViewState UUmbraInventoryMenu::ValidateSnapshot(const FUmbraInven
 
 void UUmbraInventoryMenu::RefreshInventory()
 {
-	if (bRefreshing) return;
+	if (bRefreshing || bApplyingCategoryFilter || bExternalSnapshot) return;
 	TGuardValue<bool> Guard(bRefreshing, true);
 	ViewSnapshot = bObserving && BoundInventory.IsValid() ? BoundInventory->GetSnapshot() : FUmbraInventorySnapshot();
 	InventoryViewState = ValidateSnapshot(ViewSnapshot);
@@ -147,8 +163,85 @@ void UUmbraInventoryMenu::RefreshInventory()
 		if (bSelect) SelectedSlot = Cell;
 	}
 	BindTooltipContext();
+	ApplyCategoryFilter();
 	RefreshHoveredTooltip();
 	BP_InventoryDataChanged(bInventoryDataReady);
+}
+
+void UUmbraInventoryMenu::SortByValue() { SortMode = 1; ApplyCategoryFilter(); }
+void UUmbraInventoryMenu::SortByType() { SortMode = 2; ApplyCategoryFilter(); }
+
+void UUmbraInventoryMenu::FilterAll() { SetCategoryFilter(EUmbraItemCategory::Unknown); }
+void UUmbraInventoryMenu::FilterArmor() { SetCategoryFilter(EUmbraItemCategory::Armor); }
+void UUmbraInventoryMenu::FilterWeapons() { SetCategoryFilter(EUmbraItemCategory::Weapon); }
+void UUmbraInventoryMenu::FilterAccessories() { SetCategoryFilter(EUmbraItemCategory::Accessory); }
+void UUmbraInventoryMenu::FilterMaterials() { SetCategoryFilter(EUmbraItemCategory::Material); }
+void UUmbraInventoryMenu::FilterOther() { SetCategoryFilter(EUmbraItemCategory::Misc); }
+void UUmbraInventoryMenu::SetCategoryFilter(EUmbraItemCategory Category)
+{
+	CategoryFilter = Category;
+	ClearHoveredTooltip();
+	ApplyCategoryFilter();
+}
+void UUmbraInventoryMenu::ApplyCategoryFilter()
+{
+	// Refreshing cell visuals can synchronously invoke UMG/Blueprint callbacks.
+	if (bApplyingCategoryFilter) return;
+	TGuardValue<bool> FilterGuard(bApplyingCategoryFilter, true);
+	ClearHoveredTooltip();
+	TArray<UUmbraInventorySlot*> Ordered;
+	for (UUmbraInventorySlot* Cell : Slots)
+	{
+		if (bBindInventoryData || bExternalSnapshot)
+		{
+			const auto* Entry = ViewSnapshot.Items.FindByPredicate([Cell](const auto& I) { return I.SlotIndex == Cell->GetSlotIndex(); });
+			if (Entry && bInventoryDataReady) Cell->SetItemInstance(Entry->GetInstance()); else Cell->ClearItem();
+			Cell->bFromInventorySnapshot = Entry && bInventoryDataReady;
+		}
+		else if (auto* Saved = FilteredPreviewItems.Find(Cell->GetSlotIndex()))
+		{
+			Cell->CurrentItem = *Saved; Cell->RefreshVisual();
+		}
+		const bool bMatch = !Cell->HasItem() || CategoryFilter == EUmbraItemCategory::Unknown || Cell->CurrentItem.Category == CategoryFilter;
+		if (!bMatch)
+		{
+			if (!bBindInventoryData) FilteredPreviewItems.Add(Cell->GetSlotIndex(), Cell->CurrentItem);
+			Cell->ClearItem();
+			if (Cell == SelectedSlot) { Cell->SetSelected(false); SelectedSlot = nullptr; SelectedInstanceId.Invalidate(); }
+		}
+		else FilteredPreviewItems.Remove(Cell->GetSlotIndex());
+		// Filtered occupied cells are placeholders, never free transfer destinations.
+		Cell->SetIsEnabled(bMatch);
+		Cell->SetVisibility(ESlateVisibility::Visible);
+		Ordered.Add(Cell);
+	}
+	const auto TypeOrder = [](EUmbraItemCategory Type)
+	{
+		switch (Type) {
+		case EUmbraItemCategory::Armor: return 0;
+		case EUmbraItemCategory::Weapon: return 1;
+		case EUmbraItemCategory::Accessory: return 2;
+		case EUmbraItemCategory::Material: return 3;
+		default: return 4;
+		}
+	};
+	if (SortMode || CategoryFilter != EUmbraItemCategory::Unknown)
+		Ordered.StableSort([this, &TypeOrder](const UUmbraInventorySlot& A, const UUmbraInventorySlot& B)
+		{
+			if (A.HasItem() != B.HasItem()) return A.HasItem();
+			if (!A.HasItem()) return A.GetIsEnabled() && !B.GetIsEnabled();
+			const auto& X = A.CurrentItem; const auto& Y = B.CurrentItem;
+			if (X.bIsCurrency != Y.bIsCurrency) return X.bIsCurrency;
+			if (SortMode == 2 && CategoryFilter == EUmbraItemCategory::Unknown && X.Category != Y.Category)
+				return TypeOrder(X.Category) < TypeOrder(Y.Category);
+			return X.GoldValue > Y.GoldValue;
+		});
+	for (int32 I = 0; I < Ordered.Num(); ++I)
+		if (auto* Grid = Cast<UUniformGridSlot>(Ordered[I]->Slot))
+		{ Grid->SetRow(I / FMath::Max(1, Columns)); Grid->SetColumn(I % FMath::Max(1, Columns)); }
+	const TCHAR* Names[] = {TEXT("FilterAll"),TEXT("FilterArmor"),TEXT("FilterWeapons"),TEXT("FilterAccessories"),TEXT("FilterMaterials"),TEXT("FilterOther")};
+	const EUmbraItemCategory Types[] = {EUmbraItemCategory::Unknown,EUmbraItemCategory::Armor,EUmbraItemCategory::Weapon,EUmbraItemCategory::Accessory,EUmbraItemCategory::Material,EUmbraItemCategory::Misc};
+	for(int32 I=0;I<6;++I) if(auto* B=Cast<UButton>(GetWidgetFromName(Names[I]))) B->SetColorAndOpacity(Types[I]==CategoryFilter ? FLinearColor(1.f,.78f,.36f) : FLinearColor::White);
 }
 
 void UUmbraInventoryMenu::UnbindSlots()
@@ -292,6 +385,7 @@ EUmbraTransferResult UUmbraInventoryMenu::RequestEquipInSlot(FGuid InstanceId, E
 
 EUmbraTransferResult UUmbraInventoryMenu::TryEquip(FGuid InstanceId, const EUmbraEquipmentSlot* ExplicitSlot)
 {
+	if (!bAllowItemTransfers) return EUmbraTransferResult::NotReady;
 	auto* PS = GetOwningPlayerState<AUmbraPlayerState>();
 	if (!bObserving || !bBindInventoryData || !bInventoryDataReady || !PS || !BoundInventory.IsValid()
 		|| BoundInventory->GetOwner() != PS) return EUmbraTransferResult::NotReady;
@@ -338,4 +432,13 @@ EUmbraTransferResult UUmbraInventoryMenu::TryEquip(FGuid InstanceId, const EUmbr
 	if (Allowed.IsEmpty()) return EUmbraTransferResult::SlotOccupied;
 	if (Allowed.Num() > 1) return EUmbraTransferResult::SlotSelectionRequired;
 	return SendEquip(Allowed[0]);
+}
+
+void UUmbraInventoryMenu::SetExternalSnapshot(const FUmbraInventorySnapshot& Snapshot)
+{
+    if (bApplyingCategoryFilter) return;
+    bExternalSnapshot = true; bBindInventoryData = false; bAllowItemTransfers = false;
+    UnbindInventory(); ViewSnapshot = Snapshot; FilteredPreviewItems.Reset();
+    InventoryViewState = ValidateSnapshot(ViewSnapshot); bInventoryDataReady = InventoryViewState == EUmbraInventoryViewState::Ready;
+    InitializeSlots(); ApplyCategoryFilter(); RefreshCapacityText();
 }

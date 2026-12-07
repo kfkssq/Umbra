@@ -1,4 +1,5 @@
 #include "AbilitySystem/Damage/UmbraPhysicalDamageExecution.h"
+#include "Audio/UmbraDamageAudioPayload.h"
 #include "AbilitySystem/Damage/UmbraPhysicalDamage.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
 #include "AbilitySystemComponent.h"
@@ -90,7 +91,8 @@ void UUmbraPhysicalDamageExecution::Execute_Implementation(
     }
 	const bool bCritical = Chance >= 1.f || (Chance > 0.f && FMath::FRand() < Chance);
 	const double Raw = FMath::Max(0.0, double(AttackPower) * Coefficient + double(AbilityPower) * APCoefficient);
-	const double Final = Raw * (bCritical ? CriticalMultiplier : 1.f) * 100.0 / (100.0 + Resistance);
+	const double Final = Raw * (bCritical ? CriticalMultiplier : 1.f) * 100.0 / (100.0 + Resistance)
+		* FMath::Clamp(Spec.GetSetByCallerMagnitude(FName(TEXT("Umbra.Damage.BlockRetention")), false, 1.f), 0.f, 1.f);
 	const float Damage = float(FMath::Min(Final, double(MAX_flt)));
 	if (UmbraPhysicalDamage::IsLoggingEnabled())
 	{
@@ -101,7 +103,12 @@ void UUmbraPhysicalDamageExecution::Execute_Implementation(
 	// Include zero damage so the settlement log also reports a zero-health delta.
 	// Store this hit's result on its own spec, never on the shared execution object.
 	if (FGameplayEffectSpec* MutableSpec = Parameters.GetOwningSpecForPreExecuteMod())
+	{
+		MutableSpec->SetSetByCallerMagnitude(TEXT("Umbra.Defense.Result"), Damage > 0.f ? (bMagical ? 2.f : 1.f) : 0.f);
+		MutableSpec->SetSetByCallerMagnitude(UmbraDamageAudioPayload::PrimaryResult, Damage);
+		MutableSpec->SetSetByCallerMagnitude(UmbraDamageAudioPayload::FireResult, 0.f); // Legacy has no separately settled fire component.
 		MutableSpec->SetSetByCallerMagnitude(UmbraGameplayTags::Damage_ResultCritical, bCritical ? 1.f : 0.f);
+	}
 	Output.AddOutputModifier(FGameplayModifierEvaluatedData(UUmbraAttributeSet::GetIncomingDamageAttribute(),
 		EGameplayModOp::Additive, Damage));
 }

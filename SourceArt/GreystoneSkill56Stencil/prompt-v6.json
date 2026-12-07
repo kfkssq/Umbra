@@ -1,0 +1,6 @@
+{
+  "generator": "built-in imagegen",
+  "status": "Preview only; not imported",
+  "reference": "Saved/PhoenixReference/dos2-phoenix.png",
+  "prompt": "将输入图1《神界：原罪2》“凤凰俯冲”原版图标重绘为灰白剪影。图1是唯一的人物姿势与构图依据，图2和图3仅提供画风，不得借用图2、3的姿势。严格保留图1人物的姿势、朝向、躯干倾斜、头部位置、双臂位置，以及双腿一侧膝盖内收、另一侧膝盖外张的关系；逐一对照原图的肩、肘、手、髋、膝、脚位置，不自行改成对称蹲姿、跑步或单膝跪地。不要添加原图没有的居中撑地手。忠实保留原图的人物轮廓、肢体遮挡与负空间，保留人物与两侧火焰的相对位置、占比和空隙。直接照原版构图做画风转换，不重新设计动作，不参考此前生成的任何版本。只改变画风：采用现有技能图标图2和图3的深灰底、灰白色块、简洁轮廓和轻微软边，去除彩色、细节纹理和立体明暗。原版决定姿势与构图，现有图标只提供画风参考。输出一张正方形图标，不要文字、标注、拼图。IMPORTANT: This is a faithful pose-preserving STYLE TRANSFER of input image 1, NOT an original composition. Enlarge the exact tiny reference silhouette and retain its limb geometry and orientation. Do not invent a generic superhero landing pose. Only reduce to the grayscale flat pictogram style of images 2 and 3."
+}

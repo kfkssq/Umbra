@@ -1,4 +1,5 @@
 #include "Characters/UmbraEnemyCharacter.h"
+#include "Loot/UmbraPotionPickup.h"
 #include "Loot/UmbraLootTable.h"
 #include "Items/UmbraItemGeneration.h"
 #include "Loot/UmbraWorldItem.h"
@@ -8,6 +9,12 @@
 
 void AUmbraEnemyCharacter::SpawnDeathLoot()
 {
+    if(HasAuthority() && bEnableLoot && PotionPickupClass && FMath::FRand()<FMath::Clamp(PotionDropChance,0.f,1.f))
+    {
+        FHitResult Ground;FCollisionQueryParams Query(SCENE_QUERY_STAT(PotionDrop),false,this);
+        if(GetWorld()->LineTraceSingleByObjectType(Ground,GetActorLocation()+FVector(0,0,50),GetActorLocation()-FVector(0,0,500),FCollisionObjectQueryParams(ECC_WorldStatic),Query))
+            GetWorld()->SpawnActor<AUmbraPotionPickup>(PotionPickupClass,Ground.ImpactPoint+FVector(0,0,28),FRotator::ZeroRotator);
+    }
 	if (!HasAuthority() || !bEnableLoot || !IsValid(LootTable)) return;
 	TArray<UUmbraItemDefinition*> Definitions;
 	LootTable->Select(this, Definitions);
@@ -49,6 +56,7 @@ void AUmbraEnemyCharacter::SpawnDeathLoot()
 		FUmbraItemInstance Instance;
 		FUmbraGenerationContext Context; Context.SourceLevel = LootItemLevel;
 		Context.SourceTags = LootSourceTags;
+		Context.SourceTags.AppendTags(LootTable->GenerationSourceTags);
 		FString Error;
 		const bool bCreated = Definition && Definition->GenerationProfile
 			? UmbraItemGeneration::Generate(this, Definition, Context, FMath::Rand(), FGuid::NewGuid(), Instance, Error)

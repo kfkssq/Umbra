@@ -1,7 +1,9 @@
 #include "Equipment/UmbraEquipmentComponent.h"
+#include "Items/UmbraUpgradeRules.h"
 #include "Equipment/UmbraEquipmentEffect.h"
 #include "AbilitySystem/UmbraAbilitySystemComponent.h"
 #include "Stats/UmbraDerivedStatsComponent.h"
+#include "Stats/UmbraWeaponScalingRules.h"
 #include "Net/UnrealNetwork.h"
 #include "Umbra.h"
 
@@ -16,6 +18,23 @@ UUmbraEquipmentComponent::UUmbraEquipmentComponent()
 {
 	PrimaryComponentTick.bCanEverTick = false;
 	SetIsReplicatedByDefault(true);
+}
+
+FUmbraSchoolResult UUmbraEquipmentComponent::ReadFirstAccessorySchool() const
+{
+    if(!SchoolRules || !Snapshot.bValid)return {};
+    for(const auto& Entry:Snapshot.Items)
+        if(IsUmbraRelicSlot(Entry.Slot) && Entry.Definition && Entry.Definition->ItemCategory==EUmbraItemCategory::Accessory)
+            return SchoolRules->Resolve(Entry.GetInstance());
+    return {};
+}
+
+FUmbraSchoolResult UUmbraEquipmentComponent::ReadSchool(EUmbraEquipmentSlot Slot) const
+{
+	if (!SchoolRules || !Snapshot.bValid || IsUmbraRelicSlot(Slot) || !IsUmbraEquipmentSlotActive(Slot)) return {};
+	for (const auto& Entry : Snapshot.Items)
+		if (Entry.Slot == Slot) return SchoolRules->Resolve(Entry.GetInstance());
+	return {};
 }
 
 void UUmbraEquipmentComponent::Initialize(UUmbraAbilitySystemComponent* ASC)
@@ -73,12 +92,15 @@ bool UUmbraEquipmentComponent::ValidateItem(const UUmbraItemDefinition* Item) co
 	if (!IsValid(Item) || Item->ItemLevel < 1 || Item->GetAllowedEquipmentSlots().IsEmpty()
 		|| !IsEquipmentNonnegative(Item->Armor) || !IsEquipmentNonnegative(Item->MagicResistance) || !IsEquipmentNonnegative(Item->Weight)) return false;
 	for (const auto Slot : Item->GetAllowedEquipmentSlots())
-		if (!ValidSlot(Slot) || (Item->Weapon && Slot != EUmbraEquipmentSlot::MainHand)) return false;
+		if (!ValidSlot(Slot) || (Item->Weapon && Slot != EUmbraEquipmentSlot::MainHand
+			&& !(Slot == EUmbraEquipmentSlot::OffHand && Item->Weapon->Damage.bUseMultiplicativeScaling
+				&& IsEquipmentNonnegative(OffhandWeaponContribution)))) return false;
 	for (const float Value : Item->Requirements.ToArray()) if (!IsEquipmentNonnegative(Value)) return false;
 	for (const float Value : Item->PrimaryBonuses.ToArray()) if (!IsEquipmentNonnegative(Value)) return false;
 	if (!UUmbraEquipmentEffect::ValidateBonuses(Item)) return false;
 	if (Item->Weapon)
 	{
+		if (!FMath::IsFinite(Item->Weapon->BaseAttackRate) || Item->Weapon->BaseAttackRate < .25f || Item->Weapon->BaseAttackRate > 3.f) return false;
 		FUmbraDerivedStatsSnapshot Check;
 		if (!Derived->Calculate(Item->Weapon->Damage, Check)) return false;
 	}
@@ -127,11 +149,11 @@ EUmbraEquipResult UUmbraEquipmentComponent::EquipInstance(EUmbraEquipmentSlot Sl
 	const auto Tags = UUmbraEquipmentEffect::MagnitudeTags();
 	const auto Bonuses = Item->PrimaryBonuses.ToArray();
 	for (const auto Tag : Tags) Spec.Data->SetSetByCallerMagnitude(Tag, 0.f);
-	for (int32 Index = 0; Index < 4; ++Index) Spec.Data->SetSetByCallerMagnitude(Tags[Index], Bonuses[Index]);
+	for (int32 Index = 0; Index < 4; ++Index) Spec.Data->SetSetByCallerMagnitude(Tags[Index], Bonuses[Index] * Instance.GetUpgradeMultiplier());
 	// Intrinsic defense is filled only after excluding the new handle for requirements.
 	for (const auto& Affix : Item->AttributeBonuses)
-		Spec.Data->SetSetByCallerMagnitude(Tags[UUmbraEquipmentEffect::AffixIndex(Affix.Stat)], Affix.Magnitude);
-	if (!UUmbraEquipmentEffect::ApplyRolledAffixes(*Spec.Data.Get(), Instance.RolledAffixes))
+		Spec.Data->SetSetByCallerMagnitude(Tags[UUmbraEquipmentEffect::AffixIndex(Affix.Stat)], Affix.Magnitude * (UUmbraUpgradeRules::Scales(Affix.Stat) ? Instance.GetUpgradeMultiplier() : 1.f));
+	if (!UUmbraEquipmentEffect::ApplyRolledAffixes(*Spec.Data.Get(), Instance.GetEffectiveAffixes(), Instance.GetUpgradeMultiplier()))
 	{
 		Derived->bEquipmentUpdating = false;
 		bUpdating = false;
@@ -204,6 +226,10 @@ void UUmbraEquipmentComponent::Refresh()
 		double Weight = 0.;
 		UUmbraWeaponProfile* Weapon = nullptr;
 		float BaseMultiplier = 1.f, ScalingMultiplier = 1.f;
+		int32 UpgradeLevel = 0;
+		Derived->OffhandWeapon = nullptr;
+		Derived->OffhandFactor = 0.f;
+		Derived->OffhandUpgradeLevel = 0;
 		for (auto& Entry : Snapshot.Items)
 		{
 			const auto Handle = Handles.FindRef(Entry.Slot);
@@ -214,16 +240,16 @@ void UUmbraEquipmentComponent::Refresh()
 			Entry.bRequirementsMet = ReadRequirements(Item, Handle, Requirements, Entry.GetInstance().GetItemLevel()) && Requirements.bPrimariesMet;
 			const float DefenseMultiplier = Entry.bRequirementsMet ? 1.f : UnmetDefenseMultiplier;
 			TMap<FGameplayTag, float> Defense;
-			Defense.Add(Tags[4], Item->Armor * DefenseMultiplier);
-			Defense.Add(Tags[5], Item->MagicResistance * DefenseMultiplier);
+			Defense.Add(Tags[4], Entry.GetInstance().GetIntrinsicArmor() * DefenseMultiplier);
+			Defense.Add(Tags[5], Entry.GetInstance().GetIntrinsicMagicResistance() * DefenseMultiplier);
 			// Requirement penalties affect intrinsic defenses, never fixed affixes.
 			for (const auto& Affix : Item->AttributeBonuses)
 			{
-				if (Affix.Stat == EUmbraEquipmentAffixStat::Armor) Defense[Tags[4]] += Affix.Magnitude;
-				if (Affix.Stat == EUmbraEquipmentAffixStat::MagicResistance) Defense[Tags[5]] += Affix.Magnitude;
+				if (Affix.Stat == EUmbraEquipmentAffixStat::Armor) Defense[Tags[4]] += Affix.Magnitude * Entry.GetInstance().GetUpgradeMultiplier();
+				if (Affix.Stat == EUmbraEquipmentAffixStat::MagicResistance) Defense[Tags[5]] += Affix.Magnitude * Entry.GetInstance().GetUpgradeMultiplier();
 			}
 			// Avoid dirtying GAS for an unchanged requirement result.
-			for (const auto& Roll : Entry.RolledAffixes)
+			for (const auto& Roll : Entry.GetInstance().GetEffectiveAffixes())
 			{
 				if (Roll.Kind != EUmbraAffixKind::Attribute) continue;
 				if (Roll.Attribute == EUmbraEquipmentAffixStat::Armor) Defense[Tags[4]] += Roll.Value;
@@ -236,8 +262,27 @@ void UUmbraEquipmentComponent::Refresh()
 			if (Entry.Slot == EUmbraEquipmentSlot::MainHand && Item->Weapon)
 			{
 				Weapon = Item->Weapon;
+				UpgradeLevel = Entry.GetInstance().UpgradeLevel;
 				BaseMultiplier = Entry.bRequirementsMet ? 1.f : UnmetWeaponBaseMultiplier;
 				ScalingMultiplier = Entry.bRequirementsMet ? 1.f : UnmetWeaponScalingMultiplier;
+				if (Weapon->Damage.bUseMultiplicativeScaling)
+				{
+					Snapshot.bValid &= UUmbraWeaponScalingRules::EvaluateRequirementEfficiency(
+						Requirements.CurrentPrimaries, Item->Requirements.ToArray(), BaseMultiplier);
+					ScalingMultiplier = BaseMultiplier;
+				}
+				// GAS power is normalized before merging hands; slow offhands cannot exploit a fast main hand.
+				BaseMultiplier *= Entry.GetInstance().GetWeaponLevelFactor() * Weapon->BaseAttackRate;
+				ScalingMultiplier *= Entry.GetInstance().GetWeaponLevelFactor() * Weapon->BaseAttackRate;
+			}
+			if (Entry.Slot == EUmbraEquipmentSlot::OffHand && Item->Weapon)
+			{
+				float Efficiency = 0.f;
+				Snapshot.bValid &= UUmbraWeaponScalingRules::EvaluateRequirementEfficiency(
+					Requirements.CurrentPrimaries, Item->Requirements.ToArray(), Efficiency);
+				Derived->OffhandWeapon = Item->Weapon;
+				Derived->OffhandUpgradeLevel = Entry.GetInstance().UpgradeLevel;
+				Derived->OffhandFactor = Efficiency * OffhandWeaponContribution * Entry.GetInstance().GetWeaponLevelFactor() * Item->Weapon->BaseAttackRate;
 			}
 		}
 		const double Capacity = double(BaseCapacity) + double(CapacityPerStrength) * BoundASC->GetNumericAttribute(Attributes[0]);
@@ -249,7 +294,7 @@ void UUmbraEquipmentComponent::Refresh()
 			Snapshot.LoadState = Weight > Capacity ? EUmbraLoadState::Overweight
 				: Weight <= Capacity * LightThreshold ? EUmbraLoadState::Light
 				: Weight <= Capacity * MediumThreshold ? EUmbraLoadState::Medium : EUmbraLoadState::Heavy;
-			Snapshot.bValid = Derived->SetEquipmentWeapon(Weapon, BaseMultiplier, ScalingMultiplier);
+			Snapshot.bValid = Derived->SetEquipmentWeapon(Weapon, BaseMultiplier, ScalingMultiplier, UpgradeLevel);
 		}
 		Derived->bEquipmentUpdating = false;
 		if (Snapshot.bValid) Derived->Refresh();
@@ -297,6 +342,11 @@ bool UUmbraEquipmentComponent::ReadRequirements(const UUmbraItemDefinition* Item
 	Out.bKnown = true;
 	Out.WeaponBaseMultiplier = Out.bPrimariesMet ? 1.f : UnmetWeaponBaseMultiplier;
 	Out.WeaponScalingMultiplier = Out.bPrimariesMet ? 1.f : UnmetWeaponScalingMultiplier;
+	if (Item->Weapon && Item->Weapon->Damage.bUseMultiplicativeScaling)
+	{
+		if (!UUmbraWeaponScalingRules::EvaluateRequirementEfficiency(Out.CurrentPrimaries, Required, Out.WeaponBaseMultiplier)) return false;
+		Out.WeaponScalingMultiplier = Out.WeaponBaseMultiplier;
+	}
 	Out.DefenseMultiplier = Out.bPrimariesMet ? 1.f : UnmetDefenseMultiplier;
 	return true;
 }
@@ -322,6 +372,7 @@ void UUmbraEquipmentComponent::Shutdown()
 	}
 	Handles.Reset();
 	Snapshot = FUmbraEquipmentSnapshot();
+	if (Derived.IsValid()) { Derived->OffhandWeapon = nullptr; Derived->OffhandFactor = 0.f; }
 	if (Derived.IsValid() && Derived->EquipmentOwner.Get() == this)
 	{
 		Derived->SetEquipmentWeapon(nullptr, 1.f, 1.f);
@@ -348,4 +399,25 @@ void UUmbraEquipmentComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(UUmbraEquipmentComponent, Snapshot, COND_OwnerOnly);
 	DOREPLIFETIME_CONDITION(UUmbraEquipmentComponent, CharacterLevel, COND_OwnerOnly);
+}
+
+EUmbraEquipResult UUmbraEquipmentComponent::MoveRelic(FGuid InstanceId, EUmbraEquipmentSlot Target)
+{
+	if (!CanMutate()) return EUmbraEquipResult::NotReady;
+	auto* Source = Snapshot.Items.FindByPredicate([InstanceId](const auto& Entry) { return Entry.InstanceId == InstanceId; });
+	if (!InstanceId.IsValid() || !Source) return EUmbraEquipResult::InvalidItem;
+	if (!IsUmbraRelicSlot(Source->Slot) || !IsUmbraRelicSlot(Target)) return EUmbraEquipResult::WrongSlot;
+	const auto Origin = Source->Slot;
+	if (Origin == Target) return EUmbraEquipResult::Success;
+	auto* Destination = Snapshot.Items.FindByPredicate([Target](const auto& Entry) { return Entry.Slot == Target; });
+	if (!Source->Definition->CanEquipInSlot(Target) || (Destination && !Destination->Definition->CanEquipInSlot(Origin))) return EUmbraEquipResult::WrongSlot;
+	const auto SourceHandle = Handles.FindRef(Origin);
+	const auto TargetHandle = Handles.FindRef(Target);
+	Source->Slot = Target;
+	if (Destination) Destination->Slot = Origin;
+	Handles.Remove(Origin);
+	Handles.Add(Target, SourceHandle);
+	if (Destination) Handles.Add(Origin, TargetHandle);
+	Refresh();
+	return Snapshot.bValid ? EUmbraEquipResult::Success : EUmbraEquipResult::AppliedInvalid;
 }

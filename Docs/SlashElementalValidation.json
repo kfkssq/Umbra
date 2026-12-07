@@ -1,0 +1,1379 @@
+{
+  "roots": [
+    "/Game/Asset/SlashTrailElemental"
+  ],
+  "expected_packages": 334,
+  "packages": 334,
+  "classes": {
+    "Material": 50,
+    "Blueprint": 1,
+    "UserDefinedEnum": 1,
+    "UserDefinedStruct": 1,
+    "SkeletalMesh": 2,
+    "Skeleton": 2,
+    "MaterialInstanceConstant": 30,
+    "StaticMesh": 23,
+    "Texture2D": 132,
+    "MaterialFunction": 36,
+    "TextureCube": 1,
+    "SubsurfaceProfile": 4,
+    "MaterialParameterCollection": 1,
+    "AnimSequence": 18,
+    "World": 1,
+    "MapBuildDataRegistry": 1,
+    "NiagaraSystem": 27,
+    "CurveLinearColorAtlas": 1,
+    "CurveLinearColor": 2
+  },
+  "failed_load": [],
+  "missing_hard": [],
+  "missing_soft": [
+    [
+      "/Game/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor",
+      "/Game/SlashTrail/Resource/mesh/ice_twist"
+    ]
+  ],
+  "old_dependencies": [],
+  "maps": [
+    "/Game/Asset/SlashTrailElemental/Map/Overview"
+  ],
+  "inventory": [
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/M_Text",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/BluePrint/BP_DemoRoom",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/BluePrint/BP_DemoRoom_Enum",
+      "class": "UserDefinedEnum"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/BluePrint/DemoRoomStruct",
+      "class": "UserDefinedStruct"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/InfinityBladeWeapons/SK_Dual_Blade_Talon",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/InfinityBladeWeapons/SK_Dual_Blade_Talon_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/DefaultTextMaterialTranslucentUnlit",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoRoomTiles",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoRoomTiles_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWallPattern",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWallPattern_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWallPattern_Inst_Mirrored",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWallPattern_NoText",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_Inst2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_Inst_3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_Inst_BaseFloor_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_Inst_NamePlate",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_DemoWall_MattPlastic",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_Glass",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_Glass_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_LightTube",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Materials/M_LightTube_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoDivider_1",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoDivider_2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomBackWall",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomBackWall2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomClamp",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomClamp2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomL",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomLTrim",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomTrim",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomTrim2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomTrimAdd",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomU",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomU2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_DemoRoomU_Hole",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_URoom_Wall",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Meshes/SM_URoom_Wall2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/T_Black",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/T_Black_Linear",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyelash/M_EyelashMaster",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyelash/T_Universal_Eyelashes_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/MaterialFunctions/ML_EyeRefraction",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Materials/M_EyeRefractive",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Materials/M_Eye_Occlusion",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Materials/M_TearLine",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/EpicQuadPanorama_CC",
+      "class": "TextureCube"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/EyeInner_Profile",
+      "class": "SubsurfaceProfile"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_DecalMask_Radial03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeIrisBaseColor_Example_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeIrisBaseColor_Example_3",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeMidPlaneDisplacement_Example",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeOcclusion2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeScleraBaseColor_Example_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EyeScleraBaseColor_Example_4",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_EYE_NORMALS",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_Eye_Wet_Normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_Sphere_EYE_NORMALS",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Eyes/Textures/T_Swirly_Noise",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Flares/T_Kwang_Corona_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Gradients/Masks/T_gradient_stasis",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Tile/Noise/T_Voronoi_Cells_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Tile/Noise/T_Voronoi_Cells_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Tile/Organic/T_Tiling_Dust",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/FX/Textures/Water/T_Caustics_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/T_Fire_Tiled_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/Materials/MF_BlendHairColorsWithParam",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/Materials/M_HairSheet_Master2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/SharedHairContent/FemaleHairSet02/T_FemaleHairSet02_Depth",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/SharedHairContent/FemaleHairSet02/T_FemaleHairSet02_Opacity_noStrands",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/SharedHairContent/FemaleHairSet02/T_FemaleHairSet02_Roots",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/SharedHairContent/FemaleHair_Straight_Venus/T_Diffuse",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/SharedHairContent/FemaleHair_Straight_Venus/T_ID",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/TestContent/T_HairClump02_Alpha",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/TestContent/T_HairClump02_Depth",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/TestContent/T_HairClump02_DyeMask",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/TestContent/T_HairClump02_ID",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/TestContent/T_HairClump02_Roots",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Hair/Textures/T_KwangHair_Flow",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_BrightnessAdjust",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_CharacterEffects",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_DeathFade",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_HitFlash",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_OrionCharacterAO",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_OrionRimlight",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_ParagonCharacterHairWind",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MF_SkinPores",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MF_BaseColorTintAndContrast",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MF_RoughnessAdjustment",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MLC_ScratchAndGrime",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MLC_SolidValues",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/MaterialLayerConstructors/MLC_Standard",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/Textures/T_AtmosphericCloudNoise01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/Textures/T_AtmosphericCloudNoise01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialFunctions/Textures/T_AtmosphericCloudNoise03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/ML_FlatBlack",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/ML_TacticiaULTEye",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/ML__Blank",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/T_TestML_Mask",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/ML_ColorableCloth",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/ML_RoyalSilk",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/T_FineFabric01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/T_FineFabric01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/T_GoldFabric01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Fabric/T_silkroughness",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Leather/ML_Light_Leather01_Stained",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Leather/ML_Light_Leather_Brown2",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Leather/T_Dark_Leather_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Leather/T_Light_Leather2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Leather/T_UnpleasentGrime_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/ML_BladeMetal",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/ML_blue_Metal",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/ML_Dark_Metal_03",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/ML_SoftMetal01",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/ML_SoftMetal03",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/T_Blue_Metal02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/T_Dark_Metal_D_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/T_ML_Aluminum01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Metal/T_ML_Aluminum01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Painted/T_PaintScratches",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Patterns/T_FineFabric02_Pattern",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rock/ML_Gem_Translucent",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rock/T_Gem_Translucent_01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rock/T_Gem_Translucent_01_RGBA",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rubber/ML_Dark_rubber",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rubber/T_Blank_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rubber/T_Rubber_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Rubber/T_Rubber_2_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Skin/ML_Skin",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Skin/T_Pore_Normals2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/MaterialLayers/Skin/T_Pore_Specular",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Mouth/Materials/M_Mouth_Master",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Mouth/Materials/TeethSubsurfaceProfile",
+      "class": "SubsurfaceProfile"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Mouth/Textures/T_Master_Mouth_1_COLOR",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Mouth/Textures/T_Master_Mouth_1_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/Mouth/Textures/T_Master_Mouth_1_RGB",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Global/ParameterCollections/OrionGlobalGameplayCollection",
+      "class": "MaterialParameterCollection"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Basic",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Dark",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Electric",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Flower",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Mystic",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Rock",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_water",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_Q_Catch_Wind",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_R",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_R_Basic",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_R_Dark",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/Ability_R_Mystic",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/PrimaryAttack_B_Slow",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/PrimaryAttack_C_Slow",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/PrimaryAttack_C_Slow_Wind",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/PrimaryAttack_D_Slow",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Animations/PrimaryAttack_D_Slow_Rock",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/Kwang_IVORY",
+      "class": "SubsurfaceProfile"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/Kwang_Skin",
+      "class": "SubsurfaceProfile"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/MF_KwangSilk",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/MI_Kwang_EyeRefractive",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/ML_Kwang_Eyelash",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/ML_Kwang_Gem",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Arm_FX",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Fur",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Hair",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Head",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_LowerBody",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_LowerBody_Silk",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Torso_",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Torso_Silk",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_WaistArms",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_WaistArmsFlesh",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_WaistArms_Silk",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Weapon",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Weapon_FX",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Materials/M_Kwang_Weapon_FX_TeamColor",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Meshes/Kwang_GDC",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Meshes/Kwang_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Skins/Tier1/Kwang_SilverGhost/Textures/T_Kwang_Weapon_normals_DEMO",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Fur_alpha",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Fur_Depth",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Fur_Roots",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Hair_Wang_Hair_",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_ID",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Face_Color",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Face_Opacity",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Face_Rough",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Face_Spec",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_LowerBody_MASK01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_LowerBody_MASK02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_LowerBody_normals",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_LowerBody_RGB",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_ShieldGrad_Arm",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_ShieldGrad_Torso",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Torso_Mask_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Torso_normals",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Torso_RGB",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Torso_Subsurface",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_MASK01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_MASK02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_normals",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_normals01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_RGB",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_SkinColor",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_WaistArms_Spec",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Weapon_MASK01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Weapon_MASK02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_Kwang_Weapon_RGB",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/ParagonKwang/Characters/Heroes/Kwang/Textures/T_SwordLightMap",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Textures/T_Pattern_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Textures/T_RoomTiles_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Textures/T_RoomTiles_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Textures/T_UnrealEngineDecal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Demo/Textures/T_UnrealEngjmDecal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Map/Overview",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Map/Overview_BuiltData",
+      "class": "MapBuildDataRegistry"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MF_Gradation_Cheap",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Distortion_M",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_ElecOrb_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_OilFire_8x8_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_SlashTrail_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_SlashTrail_Mystic",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_SlashTrail_Rock",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_SlashTrail_Wind",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_smoke_01_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_SW_Mesh_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Water_1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Water_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Weapon_RockSand",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Weapon_Water",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/MI_Weapon_Wind",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Character",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Distortion_M",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_ElecOrb",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Electric",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Glow_Dark",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Helix_Slash",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_IceMesh_Meteor",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_OilFire_8x8",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Rock2x2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_Dark",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_Distort",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_Distort_2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_Distort_Wind",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_Fire",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SlashTrail_ICE",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_smoke_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Spark",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SW_Aura",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_SW_Mesh_CCurve",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Water",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Water_GrondAttack",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Basic",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Cosmo",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Dark_",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Electric",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Fire",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Material/M_Weapon_Ice",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Basic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Dark",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Electric",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Fire",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Ice",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Mystic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Rock",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Water",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Aura/NS_AuraFX_Wind",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Basic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Dark",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Electric",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Fire",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Ice",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Mystic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Rock",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_TwoColor",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Water",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/SlashTrail/NS_SlashTrail_Wind",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Dark",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Electric",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Fire",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Ice",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Mystic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Rock",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Water",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Niagara/Sword/NS_Sword_Wind",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/ColorCurve/CA_C_SlashTrail",
+      "class": "CurveLinearColorAtlas"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/ColorCurve/CC_DarkSlash",
+      "class": "CurveLinearColor"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/ColorCurve/CC_Laser_2",
+      "class": "CurveLinearColor"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_GroundAttackRock_02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_GroundAttack_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_HalfSphere_02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_HelixCenter_M",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_Helix_M_00",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_NocapCylinder_M_00",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/mesh/SM_Stone_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_blured_noise_00",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_CloudBlur_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Clouds",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Cloud_Blur_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Cloud_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Cloud_photoshop",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Electric_4x4_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Fire_M_BW",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_fn_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_FractalNoise_01_512pix",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_FractalNoise_02_512pix",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_FractalNoise_M_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Galaxy_00",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Ice_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Ice_01_NRM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_ice_4",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_microNoiseTiled_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Noise_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Noise_Fractal_04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_oilFire_01_4k",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_raindrop",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_raindrop_normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_raindrop_splash",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_raindrop_splash_NRM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Rock2x2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Sand_M_00",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_slash_Ribbon",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_slash_Ribbon_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_SmokeCircle_00_512pix",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Spark_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_SW_google_3_rect",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_SW_Rect_512_M_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_tiled_subsD",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_Voronoi_Blur_00",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_water",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_water_google",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/SlashTrailElemental/Resource/Texture/T_water_NRM",
+      "class": "Texture2D"
+    }
+  ],
+  "passed": true
+}

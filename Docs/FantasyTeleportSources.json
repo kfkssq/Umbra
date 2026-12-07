@@ -1,0 +1,32 @@
+[
+  {
+    "archive": "C:\\baidunetdiskdownload\\FANTASY VFX COLLECTION '2'\\FANTASY VFX COLLECTION 2.zip",
+    "sha256": "da7fcd93ef479f1a7cfee16ae1d833677fdf9c4a278f4440f0a02e77bf03e4ec",
+    "project": null,
+    "source_package_count": 185,
+    "imported_count": 185,
+    "destination": "/Game/Asset/FANVFXCollection2"
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\Teleportation FX\\5.3+Teleportation FX.rar",
+    "sha256": "b64c098385ca52b154caa1687f5d996284c57b34c81524384e453dca8814a27d",
+    "project": {
+      "FileVersion": 3,
+      "EngineAssociation": "5.3",
+      "Category": "",
+      "Description": "",
+      "Plugins": [
+        {
+          "Name": "ModelingToolsEditorMode",
+          "Enabled": true,
+          "TargetAllowList": [
+            "Editor"
+          ]
+        }
+      ]
+    },
+    "source_package_count": 309,
+    "imported_count": 308,
+    "destination": "/Game/Asset/TeleportationFX"
+  }
+]

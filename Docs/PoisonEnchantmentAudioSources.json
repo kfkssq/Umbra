@@ -1,0 +1,47 @@
+{
+  "author": "ZapSplat",
+  "attribution": "Sound effects obtained from https://www.zapsplat.com",
+  "license_url": "https://www.zapsplat.com/license-type/standard-license/",
+  "status": "Downloaded and rendered; not imported into Unreal or gameplay-tested",
+  "order": [
+    14,
+    12,
+    1
+  ],
+  "sample_rate": 48000,
+  "period_seconds": 5.048145833333334,
+  "peak_dbfs": -3.0,
+  "seam_step": 0.008117092051492074,
+  "sources": [
+    {
+      "number": 14,
+      "filename": "zapsplat_horror_acid_burn_014_14882.mp3",
+      "sha256": "821b0984bc3161d4da9bf5ed2f9f06196b7563cedf681c0c4280c995824d3e91",
+      "original_seconds": 2.027875,
+      "trim_start_seconds": 0.028979166666666667,
+      "trim_end_seconds": 1.6018958333333333,
+      "overlap_seconds": 0.5242916666666667,
+      "source_url": "https://www.zapsplat.com/music/acid-burn-sizzle-14/"
+    },
+    {
+      "number": 12,
+      "filename": "zapsplat_horror_acid_burn_012_14880.mp3",
+      "sha256": "a0ab9af7f98c0eb04b619d1ba69eccc43321a4fdd2b3e3c01f07ad51297633a5",
+      "original_seconds": 2.3711041666666666,
+      "trim_start_seconds": 0.0,
+      "trim_end_seconds": 2.0144583333333332,
+      "overlap_seconds": 0.65,
+      "source_url": "https://www.zapsplat.com/music/acid-burn-sizzle-12/"
+    },
+    {
+      "number": 1,
+      "filename": "zapsplat_horror_acid_burn_001_14869.mp3",
+      "sha256": "ed929a0498aa66e644b93fbd7e3139c85434e6efdf36c7eac75bed26535b82cc",
+      "original_seconds": 3.7871875,
+      "trim_start_seconds": 0.05339583333333333,
+      "trim_end_seconds": 3.3384583333333335,
+      "overlap_seconds": 0.65,
+      "source_url": "https://www.zapsplat.com/music/acid-burn-sizzle-1-2/"
+    }
+  ]
+}

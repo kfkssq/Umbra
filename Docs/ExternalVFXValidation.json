@@ -1,0 +1,4291 @@
+{
+  "expected_packages": 1032,
+  "packages": 1032,
+  "classes": {
+    "World": 11,
+    "MapBuildDataRegistry": 4,
+    "StaticMesh": 66,
+    "Material": 101,
+    "SkeletalMesh": 3,
+    "PhysicsAsset": 4,
+    "Skeleton": 3,
+    "MaterialFunction": 14,
+    "Texture2D": 271,
+    "Blueprint": 32,
+    "WidgetBlueprint": 1,
+    "UserDefinedEnum": 2,
+    "NiagaraSystem": 68,
+    "MaterialInstanceConstant": 211,
+    "NiagaraEmitter": 11,
+    "NiagaraScript": 1,
+    "SoundAttenuation": 1,
+    "SoundWave": 20,
+    "SoundCue": 25,
+    "MaterialParameterCollection": 1,
+    "LevelSequence": 6,
+    "ParticleSystem": 89,
+    "UserDefinedStruct": 1,
+    "AnimBlueprint": 4,
+    "BlendSpace1D": 2,
+    "AnimSequence": 40,
+    "CurveLinearColorAtlas": 2,
+    "CurveLinearColor": 3,
+    "ControlRigBlueprint": 3,
+    "PoseAsset": 28,
+    "InputMappingContext": 1,
+    "InputAction": 3
+  },
+  "inventory": [
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/OverView_DemoScene_ProjectileShowCase",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/OverView_DemoScene_ProjectileShowCase_BuiltData",
+      "class": "MapBuildDataRegistry"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/OverView_DemoScene_Projectile_interaction",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/OverView_DemoScene_Projectile_interaction_BuiltData",
+      "class": "MapBuildDataRegistry"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Geometry/Meshes/1M_Cube",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Geometry/Meshes/1M_Cube_Chamfer",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Geometry/Meshes/CubeMaterial",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Geometry/Meshes/CubeMaterial1",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Geometry/Meshes/TemplateFloor",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/SK_Mannequin",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/SK_Mannequin_PhysicsAsset",
+      "class": "PhysicsAsset"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/UE4_Mannequin_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/ML_GlossyBlack_Latex_UE4",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/ML_Plastic_Shiny_Beige",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/ML_Plastic_Shiny_Beige_LOGO",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/ML_SoftMetal_UE4",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/M_UE4Man_Body",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Materials/M_UE4Man_Logo",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/T_ML_Aluminum01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/T_ML_Aluminum01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/T_ML_Rubber_Blue_01_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/T_ML_Rubber_Blue_01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/UE4_LOGO_CARD",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/UE4_Mannequin_MAT_MASKA",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mannequin/Character/Texture/UE4_Mannequin__normals",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Material/DefaultTextMaterialOpaque1",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mode/BP_TazoVfx_PlayerController",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mode/ShowCaseUI",
+      "class": "WidgetBlueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mode/ThirdPersonGameMode",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/Mode/VFXClass",
+      "class": "UserDefinedEnum"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/Bump_StaticMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/LeftArm_StaticMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/Linear_Stair_StaticMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/RampMaterial",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/Ramp_StaticMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/Demo/ThirdPerson/Meshes/RightArm_StaticMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_AerolithCurved",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Arrow",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Comet",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_FireBall",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Arrow",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Blade",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Bless",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_ColdBlood",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Eletric_01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_HIt_Explosion",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Fire_01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_HolyWind",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Ice_01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Magic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Poison",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Thunder",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Hit_Water_01",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_HolyEnergy",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_IceCrystal",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_Iceicle3D",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_MagicLanceShuriken",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_MeteoriteStraight",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_PoisonSkullFish",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_RockSling",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_SonicBlade",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_ThunderBolt",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/NS/NS_VenomDart",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_AerolithCurved",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_Arrow",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_Comet",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_FireBall",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_HolyEnergy",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_IceCrystal",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_Iceicle3D",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_MagicLanceShuriken",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_MeteoriteStraight",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_PoisonSkullFish",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_RockSling",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_SonicBlade",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_ThunderBolt",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/BP/BP_Projectile_VenomDart",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_2Plane",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Cha_EyeBat",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_cross",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Dagger",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_FistSmooth",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_HemiSphereHD",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Ice_Spike",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Rings01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Skull",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_SphereProject",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Sphere_464D58D6",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_Sphere_83E4BDC6",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_SpiralProjectile",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_SpiralProjectile1",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/SM_SpiralStreak",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/MI_Chacrater_Sword_CannonBall",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/MI_Chacrater_Sword_Dart",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/MI_Chacrater_Sword_Flail",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/MI_Chacrater_Sword_Outline_Dart",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_Chacrater_Sword",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_Chacrater_Sword_Outline",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_Cha_Staff_EyeBat",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_default",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_Vfx_BurnCannoBall",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Material/M_Vfx_Staff_Skull",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Texture/T_Cha_eyebat",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/FBX/Texture/T_SM_Skull_TGA",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI_Vfx_UVFade_Pan_BlackBody_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI_Vfx_UVFade_Pan_BlackBody_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI_Vfx_UvFade_Pan_Ice",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI_Vfx_UvFade_Pan_Ice_Vertical",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Basic",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_BasicAdd",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Basic_Pan",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_DistortionNormalPan",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FightAura",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FightAuraOnceUvPan",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FireBall",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FireBallRock",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FlipBook",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_FlipBook_Crystal",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_GhostHair",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Gradient",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_HdrEdge",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_HemiSphere_SpeedLIne",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_IceCube",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Launch",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_MathCircleDot",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_MathSimpleMaskRibbon",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_MathStar",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Math_Moon",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_ParticleSubUV",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_ParticleSubUVAA",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_ParticleSubUV_withSphereMask",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_ParticleSubUV_withSphereMask_PBR",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Plasma",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_SinCosStrip",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Stuff_Shuriken_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_Trail_Hammer",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_UvFade_Pan",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/M_Vfx_UVFade_Pan_BlackBody",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MF/MF_GetEdgeFromGrayWithSinAnimation",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MF/MF_MathBorderMask",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MF/MF_TazoPow",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_center04",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Center_Circle",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_center_Flash01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Center_flash02_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_center_shock_out",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_CircleCenter",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_CircleDotFadeTransparent",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_CircleDotFade_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_CircleDot_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Circle_Block",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Circle_Fist",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Circle_Stick",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_Jet_09",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_Meteor",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_PhoenixTail",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_PhoenixTail1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_trail_04",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_waterlight",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Energy_Water_Splash",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Mark_Cross",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Pan_Deform",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Pan_Lightning",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_rect_ADD",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Stuff_arrow_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_blood_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Stuff_bubble02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_smoke_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_splash_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_splash_Sand",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_Splash_Water_Bright",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_Stuff_Stuff_sword_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_stuff_watersplash",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Basic_trail_07",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_DistortionNormalPan_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAuraOnceUvPan_Flip_head1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAuraOnceUvPan_Flip_Mask1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Energy",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Energy_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_head",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Mask",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Spiral",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Thunder",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FightAura_Flip_Thunder1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FireBall_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FireBall_AA",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FireBall_Add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBookp_Stamp_FireFury_88",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_fireFlipFast",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_rock_86",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_SpeedUp",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_crystal64_Swizzle",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_engrywindBigBG_44_Swizzle",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_FireBurn_84",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_FireFlame_88",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_flash_14",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_IceFlower_61",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_lighting14",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_lighting14_Swap",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_lighting22",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_rock_64",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Stamp_Stamp_Electrical_reverseSpeed",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_FlipBook_Swap",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_GhostHair_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_GhostHair_Mask",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_GhostHair_POW",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Gradient_UVS_gale4",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_HdrEdge_add1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_HdrEdge_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Launch_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_MathCircleDot_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_MathStar_X",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_fade",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_fog03_88_add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_fog03_88_fade",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_fog03_88_Fade_Add",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_light01_84_bright",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_Ember_44",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_stamp_fireball_55",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_stamp_fireboon_55",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_HitFistMagicStaff_42",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_HitStick_42",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_HitSword_22",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_HitWhip_55",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_IceFlower_61",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_stamp_lightbeam_81",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_rock_86",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_Smoke02_88",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_stamp_smokefire_77",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_Stamp_Electric_33",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_Stamp_flash_22",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_Thunder_44",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_Stamp_WaterDrop_44",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_withSphereMask_Stamp_WaterSplash_77",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_ParticleSubUV_withSphereMask_Stamp_WaterSplash_77_emissive",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Plasma_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_SimpleMaskRibbon_bright",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_SinCosStrip_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_Trail_Hammer_FresnelToOpacity1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_UvFade_Pan_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_UvFade_Pan_Inst1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_UvFade_Pan_Thunder",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_UvFade_Pan_Vertical",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Material/MI/MI_Vfx_UvFade_Pan_Vertical1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_FightAura",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_FireBall",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_FlipBookPointLocation",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_Grid3D_Gas",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_HdrEdge",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_noise_burst",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_omni_brust_simple",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_omni_brust_velocity_align",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_omni_burst_subUV",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_RadialSpawn",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NE_Skull",
+      "class": "NiagaraEmitter"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/NE/NMS_infiniteDeactivate",
+      "class": "NiagaraScript"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/GenericSoundAttenuation",
+      "class": "SoundAttenuation"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_BloodClaw",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_BloodClaw_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/SFx_Hit_CrystalGlass_Break",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/SFx_Hit_CrystalGlass_Break_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Dagger_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_eletric_short",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_eletric_short_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Explosion_classic_s",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Explosion_classic_s_Cue1",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Explosion_classic_s_Cue2",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Ice_ball",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Ice_ball_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_MagicFire_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_MagicStaff",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_MagicStaff_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Poison",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Poison_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_SwordDagger",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Sword_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Thunder_short",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Hit_Thunder_short_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/sfx_JetPack",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/sfx_JetPack_Cue1",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/sfx_LoveMagic_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/sfx_MpUp",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/sfx_MpUp_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_shoot_arrow_01",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_shoot_arrow_01_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_BigFire",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_BigFire_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_CrystalArrow",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_CrystalArrow_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_laser",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_laser_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_Rock",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_Rock_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_shoot_SandBreathe",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_shoot_SandBreathe_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_SonicArrow",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_SonicArrow_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_SonicArrow_Cue1",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_ThunderIce",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_ThunderIce_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_WindIce",
+      "class": "SoundWave"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/SFX/Sfx_Shoot_WindIce_Cue",
+      "class": "SoundCue"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_BasicDot",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_center04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_CenterCircle_bg",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Center_Flare_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Center_Flash01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Center_flash02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Center_shock_out",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_CircleCenter_bg",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_CircleDot",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Circle_Block",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Circle_Fist",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Circle_Stick",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_Jet_09",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_Meteor",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_PhoenixTail",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_trail_04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_waterlight",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Energy_Water_Splash",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Mark_Cross",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_07",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_3Distort",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_averge",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_caustic_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_caustic_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_Cell03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_cell_",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_fire03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_Smoke",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_Water",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_WaterNrm",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise_wave",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Noise__Flow_103_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Normal_Concrete",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Normal_Rock",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_crystal_64",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_Electrical_33",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_Electric_33",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_Ember_44",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_engrywindBigBG_44",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_stamp_fireball_55",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_stamp_fireboon_55",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_FireBurn_84",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_FireFlame_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_FireFury_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_firestand_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_flash_14",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_flash_22",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_stamp_fog3_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_stamp_fog4_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_HitFistMagicStaff_42",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_HitStick_42",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_HitSword_22",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_HitWhip_55",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_IceFlower_61",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_stamp_light01_84",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_Lightbeam_81",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_lighting14",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_lighting22",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_lightingBlue_14",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_OnmiLightning_44",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_rock_64",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_rock_86",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_Smoke02_88",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_smokefire_77",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_ThunderBig_44",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_WaterDrop_44",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_WaterSplash_77",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stamp_WaterSplash_77_normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_arrow_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_blood_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_bubble_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_Shuriken_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_smoke_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_splash_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_splash_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_Splash_Water",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_sword_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_Stuff_watersplash",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_trail_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_band",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_Eletric_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVs_flow03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_VFx_UVs_Flow_Water",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_VFx_UVs_Flow_Water1",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_gale",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_Ice",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_Lightning014_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_UVS_SoundWave",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/ProjectileHitVFX/_GenericSource/Texture/T_Vfx_White",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/BackGround/MAP_SubLevel_Ground",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/BackGround/Material/Tile/M_Tile",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/BackGround/Texture/tile/T_plane_divided_DefaultMaterial_BC",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/BackGround/Texture/tile/T_plane_divided_DefaultMaterial_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/BackGround/Texture/tile/T_plane_divided_DefaultMaterial_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Blueprint/BP_BigMagic2_CameraShake",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/MaterialFunction/MF_AddMultply",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/MaterialFunction/MF_UVControl",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/MI_Gareki1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/MI_Gareki2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/MI_Gareki3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/MI_Niagara_Material",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/MPC_Explosion",
+      "class": "MaterialParameterCollection"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_aura",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_aura2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Dust_Sprite",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Gareki",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Niagara_Material",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Plasma",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Plasma2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Reap",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_somoke",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/M_Trail02",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/MI_BigMagic_Sander",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_Cyc",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_Frenel",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_Sander",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic2/MI_BigMagic2_under",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic2/M_BigMagic2_Center",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/MI_Explosion_Fresnel",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/MI_Explosion_kira",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/MI_Explosion_main",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/MI_Explosion_main_red",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/M_Explosion_Fresnel",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Explosion/M_Explosion_main",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/M_FlamePillar_Croud",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/M_FlamePillar_main",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_main_Tatumaki",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_Sander",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_Sander1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_Sander2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_Sander3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_under",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_under1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/MI_Tornado_under2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/M_Tornado_main_Tatumaki",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/M_Tornado_Sander",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/Tornado/M_Tornado_under",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/SM_CycMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/SM_SanderMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/FlamePillar/SM_FlamePillar_Cyc_BackMesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/FlamePillar/SM_FlamePillar_Cyc_Mesh",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Rubble/SM_Rubble1",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Rubble/SM_Rubble2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Rubble/SM_Rubble3",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Tornado/SM_Tornado",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Tornado/SM_Tornado_en",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Tornado/SM_Tornado_en2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Meshes/Tornado/SM_Tornado_Tatumaki",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/BigMagic/NS_BigMagic",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/BigMagic/NS_BigMagic_2",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/BigMagic/NS_BigMagic_Ora",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/BigMagic2/NS_BigMagic2",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/BigMagic2/NS_BigMagic2_Stone",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_kira",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_mesh1",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Stone",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Stone2",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Stone_1",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Wind",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Wind1",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Explosion/NS_Explosion_Wind_1",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/FlamePillar/NS_FlamePillar",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/FlamePillar/NS_FlamePillar_Stone",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Tornado/NS_Tornado_Mesh_red",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Niagara/Tornado/NS_Tornado_under",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Flash",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Gradation",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Noise2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Noise3",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Noise_001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Noise_003",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Noise_004",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_RingFadeInside",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_ShockWave",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/T_Tarill",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_BlurNoise001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_BlurNoise006",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_BlurNoise009",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_BlurNoise010",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_Burst008",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_CVoronoise002",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplaceNoise002",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplacePatternBlur001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplacePatternBlur003",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplacePatternBlur015",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplacePatternBlur016",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplacePatternBlur017",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_DisplaceVoronoiseBlur001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_GradientNoise003",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_GradientNoise009",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_Radialflare017",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_RainBow008",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SineGradient002",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearNoise004",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearNoise005",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearNoise007",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearNoiseCA005",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearNoiseCA006",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearVoronoise001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_SmearVoronoise008",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/ExampleTextures/T_StarFlare001",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi1_cube_NewUVs2_BC",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi1_cube_NewUVs2_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi1_cube_NewUVs2_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi2_cube_NewUVs2_2_BC",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi2_cube_NewUVs2_2_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi2_cube_NewUVs2_2_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi3_isi2_BC",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi3_isi2_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/Rubble/T_Gareki_isi3_isi2_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/smoke/T_Cloud",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/smoke/T_RoilingDustSprite",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Effects/Texture/smoke/T_RoilingDustSpriteNormals",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/LevelSequence/LS_BigMagic",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/LevelSequence/LS_BigMagic2",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/LevelSequence/LS_Explosion",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/LevelSequence/LS_FlamePillar",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/LevelSequence/LS_Tornado",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_ALL",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_BigMagic",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_BigMagic2",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_Explosion",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_FlamePillar",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/NiagaeaBigVFXPack/Map/MAP_Tornado",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/1_Scene/Preview",
+      "class": "LevelSequence"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/1_Scene/Preview_Scene",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/1_Scene/Preview_Scene_BuiltData",
+      "class": "MapBuildDataRegistry"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Arrow_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Circle_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Circle_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Circle_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_circle_07",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Flare_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Flare_07",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Glow_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Gradation_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Gradation_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Haxagon_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Hit_04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Hit_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_07",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_08",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Line_09",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_MagicCircle_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_MagicCircle_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Normal_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_04",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Pattern_06",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Ribbon_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Rock_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Slash_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Smoke_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Smoke_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Smoke_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Smoke_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Snow_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Thunder_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_Thunder_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/2_Texture/T_White_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_ClickUI_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_Default_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_Default_02",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_Default_02_TextureClamp",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_DepthFade_Glow_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MasterMaterial/M_Glow_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialFunc/MTF_Texcoord",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/MI_DepthFade_Glow_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/MI_Glow_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_01/MI_Barrier_01_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_01/MI_Barrier_01_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_01/MI_Barrier_01_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_01/MI_Barrier_01_04",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_02/MI_Barrier_02_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_02/MI_Barrier_02_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_02/MI_Barrier_02_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Barrier/Barrier_03/MI_Barrier_03_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_01/MI_Beam_01_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_01/MI_Beam_01_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_01/MI_Beam_01_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_01/MI_Beam_01_04",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_02/MI_Beam_02_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_02/MI_Beam_02_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_03/MI_Beam_03_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_03/MI_Beam_03_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Beam/Beam_03/MI_Beam_03_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_01/MI_Buff_01_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_01/MI_Buff_01_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_01/MI_Buff_01_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_02/MI_Buff_02_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_03/MI_Buff_03_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_03/MI_Buff_03_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_03/MI_Buff_03_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_04/MI_Buff_04_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_04/MI_Buff_04_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Buff/Buff_04/MI_Buff_04_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/RibbonBuff/RibbonBuff_02/MI_Barrier_01_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/RibbonBuff/RibbonBuff_03/MI_RibbonBuff_03_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/RibbonBuff/RibbonBuff_03/MI_RibbonBuff_03_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Shield/MI_Shield_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Shield/MI_Shield_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Shield/MI_Shield_03",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/UI/MI_ClickUI_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/UI/MI_ClickUI_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Weather/MI_Rain_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Weather/MI_Smoke_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Weather/MI_Snow_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/3_Material/MaterialInstance/Weather/MI_Thunder_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Circle_02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Cone_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Cylinder_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Half_Sphere_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Line_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/4_StaticMesh/SM_Sphere_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_01/P_Barrier_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_01/P_Barrier_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_01/P_Barrier_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_01/P_Barrier_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_01/P_Barrier_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_02/P_Barrier_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_02/P_Barrier_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_02/P_Barrier_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_02/P_Barrier_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_02/P_Barrier_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_03/P_Barrier_03_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_03/P_Barrier_03_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_03/P_Barrier_03_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_03/P_Barrier_03_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Barrier/Barrier_03/P_Barrier_03_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_01/P_Beam_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_01/P_Beam_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_01/P_Beam_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_01/P_Beam_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_01/P_Beam_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_02/P_Beam_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_02/P_Beam_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_02/P_Beam_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_02/P_Beam_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_02/P_Beam_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_03/P_Beam_03_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_03/P_Beam_03_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_03/P_Beam_03_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_03/P_Beam_03_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Beam/Beam_03/P_Beam_03_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_01/P_Buff_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_01/P_Buff_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_01/P_Buff_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_01/P_Buff_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_01/P_Buff_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_02/P_Buff_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_02/P_Buff_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_02/P_Buff_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_02/P_Buff_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_02/P_Buff_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_03/P_Buff_03_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_03/P_Buff_03_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_03/P_Buff_03_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_03/P_Buff_03_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_03/P_Buff_03_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_04/P_Buff_04_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_04/P_Buff_04_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_04/P_Buff_04_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_04/P_Buff_04_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Buff/Buff_04/P_Buff_04_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_01/P_RibbonBuff_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_01/P_RibbonBuff_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_01/P_RibbonBuff_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_01/P_RibbonBuff_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_01/P_RibbonBuff_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_02/P_RibbonBuff_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_02/P_RibbonBuff_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_02/P_RibbonBuff_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_02/P_RibbonBuff_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_02/P_RibbonBuff_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_03/P_RibbonBuff_03_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_03/P_RibbonBuff_03_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_03/P_RibbonBuff_03_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_03/P_RibbonBuff_03_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/RibbonBuff/RibbonBuff_03/P_RibbonBuff_03_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_01/P_Shield_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_01/P_Shield_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_01/P_Shield_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_01/P_Shield_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_01/P_Shield_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_02/P_Shield_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_02/P_Shield_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_02/P_Shield_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_02/P_Shield_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Shield/Shield_02/P_Shield_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_01/P_ClickUI_01_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_01/P_ClickUI_01_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_01/P_ClickUI_01_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_01/P_ClickUI_01_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_01/P_ClickUI_01_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_02/P_ClickUI_02_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_02/P_ClickUI_02_02",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_02/P_ClickUI_02_03",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_02/P_ClickUI_02_04",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/UI/Click_02/P_ClickUI_02_05",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Weather/P_FireDust_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Weather/P_Rain_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Weather/P_Snow_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/FANVFXCollection2/5_ParticleSystem/Weather/P_Thunder_01",
+      "class": "ParticleSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_10",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_11",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_12",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_2",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_3",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_4",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_5",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_6",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_7",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_8",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Blueprint/BP_Teleport_9",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/BluePrint/BP_DemoRoom",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/BluePrint/BP_DemoRoom_Enum",
+      "class": "UserDefinedEnum"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/BluePrint/DemoRoomStruct",
+      "class": "UserDefinedStruct"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny",
+      "class": "AnimBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn",
+      "class": "AnimBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/BS_MM_WalkRun",
+      "class": "BlendSpace1D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Fall_Loop",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Idle",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Jump",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Land",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Run_Fwd",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Walk_Fwd",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Manny/MM_Walk_InPlace",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Quinn/BS_MF_Unarmed_WalkRun",
+      "class": "BlendSpace1D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Quinn/MF_Idle",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Quinn/MF_Run_Fwd",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/Quinn/MF_Walk_Fwd",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/M_Mannequin",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Functions/CA_Mannequin",
+      "class": "CurveLinearColorAtlas"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Functions/ChromaticCurve",
+      "class": "CurveLinearColor"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Functions/MF_Diffraction",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Functions/MF_logo3layers",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Functions/ML_BaseColorFallOff",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Instances/Manny/MI_Manny_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Instances/Manny/MI_Manny_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Instances/Quinn/MI_Quinn_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Materials/Instances/Quinn/MI_Quinn_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin",
+      "class": "Skeleton"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess",
+      "class": "AnimBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Quinn_PostProcess",
+      "class": "AnimBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK",
+      "class": "ControlRigBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "class": "ControlRigBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Procedural",
+      "class": "ControlRigBlueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin",
+      "class": "PhysicsAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_foot_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_hand_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_lowerarm_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_thigh_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_l_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_l_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_r_anim",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_upperarm_r_pose",
+      "class": "PoseAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_ASAOPMASK_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_BN",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_CCRCCPlastic_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_MSR_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_01_Tan",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_ASAOPMASK_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_BN",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_CCRCCPlastic_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_MSR_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Manny/T_Manny_02_Tan",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_BN",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_MSR_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01ID_Tan",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01_ASAOMASK_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_01_CCRCCPlastic_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_BN",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_D",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_MSR_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02ID_Tan",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02_ASAOMASK_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Quinn/T_Quinn_02_CCRCCPlastic_MSK",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Textures/Shared/T_UE_Logo_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/DefaultTextMaterialTranslucentUnlit",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MF_Gradation_Cheap",
+      "class": "MaterialFunction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_IceFlore",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_rose_leaf",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_Smoke_8x8",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_SW_Mesh_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_SW_Mesh_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_SW_Mesh_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/MI_SW_Mesh_4",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoRoomTiles",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoRoomTiles_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWallPattern",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWallPattern_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWallPattern_Inst_Mirrored",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWallPattern_NoText",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_Inst2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_Inst_3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_Inst_BaseFloor_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_Inst_NamePlate",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_DemoWall_MattPlastic",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Electric",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Elec_Cylinder",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Glass",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Glass_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Glow_Masked",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Helix_00",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Hit_01",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_IceFlore",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_IceMesh_Meteor",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_LightTube",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_LightTube_Inst",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_rose_leaf",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Smoke_8x8",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_Spark",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Materials/M_SW_Mesh",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_Base2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoDivider_1",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoDivider_2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomBackWall",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomBackWall2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomClamp",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomClamp2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomL",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomLTrim",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomTrim",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomTrim2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomTrimAdd",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomU",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomU2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_DemoRoomU_Hole",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_URoom_Wall",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Meshes/SM_URoom_Wall2",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Animations/Ability_R",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Animations/Ability_Ultimate",
+      "class": "AnimSequence"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Meshes/Greystone",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Meshes/Greystone_PhysicsAsset",
+      "class": "PhysicsAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Meshes/Greystone_PhysicsAsset_shadow",
+      "class": "PhysicsAsset"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ParagonGreystone/Characters/Heroes/Greystone/Meshes/Greystone_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Textures/T_Pattern_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Textures/T_RoomTiles_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Textures/T_RoomTiles_N",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/Textures/T_UnrealEngineDecal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Blueprints/BP_ThirdPersonCharacter",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Blueprints/BP_ThirdPersonGameMode",
+      "class": "Blueprint"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Input/IMC_Default",
+      "class": "InputMappingContext"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Input/Actions/IA_Jump",
+      "class": "InputAction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Input/Actions/IA_Look",
+      "class": "InputAction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Demo/ThirdPerson/Input/Actions/IA_Move",
+      "class": "InputAction"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Map/Overview",
+      "class": "World"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Map/Overview_BuiltData",
+      "class": "MapBuildDataRegistry"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_IceFloor_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Quinn_Teleport_01",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Quinn_Teleport_02",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Quinn_Teleport_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Quinn_Teleport_3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_SW_Mesh_04",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_SW_Mesh_22",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_SW_Mesh_5",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Water_1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/MI_Water_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_decal_flore2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Decal_teleport",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_IceFloor",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_LineVertical",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Mannequin_Teleport",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Metal",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Rock2x2",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_SW_Mesh_CCurve",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_TeleportMesh",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Water",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_WaterBall",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Material/M_Water_GrondAttack",
+      "class": "Material"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_10",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_11",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_12",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_2",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_3",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_4",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_5",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_6",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_7",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_8",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_End_9",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_10",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_11",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_12",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_2",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_3",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_4",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_5",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_6",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_7",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_8",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Niagara/NS_Teleport_Start_9",
+      "class": "NiagaraSystem"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/ColorCurve/CA_LaserAtlas",
+      "class": "CurveLinearColorAtlas"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/ColorCurve/CC_Laser_01",
+      "class": "CurveLinearColor"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/ColorCurve/CC_Laser_2",
+      "class": "CurveLinearColor"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_Brain_M",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_GroundAttackRock_02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_HalfSphere",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_halfSphereRotate",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_HalfSphere_02",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_HelixCenter_M",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_ice_twist",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_NoCapCylinder",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/mesh/SM_Stone_01",
+      "class": "StaticMesh"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_CloudBlur_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Clouds",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_CloudTiled_01_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_CloudTiled_03_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Cloud_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Cloud_Blur_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Cloud_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Cloud_Market",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_decal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_decal2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_decal2_normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_decalBadak",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Electric_4x4",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Electric_Vertical_Tilling_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Fire_M_BW",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_FractalNoise_M_05",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_GradientLaserSoft_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Ice_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Ice_01_NRM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Ice_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Ice_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_ice_1_n",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_ice_7_n",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Ice_smoke_8x8",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_lineCast_nominmap",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Noise_02",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_outsideGra2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_raindrop",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_raindrop_normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_raindrop_splash",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_raindrop_splash_NRM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Rock2x2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_rose_leaf",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_shockW_w7_01",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Spark_M",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_sw_0123_2",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_sw_0519_3_rect",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_SW_google_3_rect",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_SW_Rect",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_SW_Rect_512_M_00",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_SW_Rect_512_M_03",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_water",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_water_google",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_water_google_normal",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_water_NRM",
+      "class": "Texture2D"
+    },
+    {
+      "package": "/Game/Asset/TeleportationFX/Resource/Texture/T_Wavetiled_M_08",
+      "class": "Texture2D"
+    }
+  ],
+  "failed_load": [],
+  "missing_hard_dependencies": [],
+  "missing_soft_dependencies": [
+    [
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/BigMagic/M_BigMagic_shp",
+      "/Game/Master/Assets/Texture/AsanoTexture/t_001"
+    ],
+    [
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main4",
+      "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+    ],
+    [
+      "/Game/Asset/NiagaeaBigVFXPack/Effects/Materials/FlamePillar/MI_FlamePillar_main5",
+      "/Game/Ueser/Asano/Effect/Kamehame/Textures/MyTexture/t_001"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Manny",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Animations/ABP_Quinn",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SK_Mannequin",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/ABP_Manny_PostProcess",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_BasicFootIK",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/PA_Mannequin",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim",
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Manny"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_calf_r_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+    ],
+    [
+      "/Game/Asset/TeleportationFX/Demo/Characters/Mannequins/Rigs/Poses/Quinn/Quinn_clavicle_l_pose",
+      "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn"
+    ]
+  ],
+  "roots": [
+    "/Game/Asset/ProjectileHitVFX",
+    "/Game/Asset/NiagaeaBigVFXPack",
+    "/Game/Asset/FANVFXCollection2",
+    "/Game/Asset/TeleportationFX"
+  ],
+  "passed": true
+}

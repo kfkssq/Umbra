@@ -146,6 +146,14 @@ bool FUmbraRelicSlotsTest::RunTest(const FString&)
         TestEqual(TEXT("Four independent relics equip simultaneously"),Equipment->EquipInstance(Slot,Instance),EUmbraEquipResult::Success);
     }
     TestEqual(TEXT("Four occupied slots"),Equipment->GetSnapshot().Items.Num(),4);
+    for (auto Target : Slots)
+    {
+        TestEqual(TEXT("Relic swaps across all four occupied slots"), Equipment->MoveRelic(Ids[0], Target), EUmbraEquipResult::Success);
+        const auto Snapshot = Equipment->GetSnapshot();
+        TestEqual(TEXT("Swap conserves all relics"), Snapshot.Items.Num(), 4);
+        TestTrue(TEXT("Dragged identity reaches target"), Snapshot.Items.ContainsByPredicate([&](const auto& E) { return E.Slot == Target && E.InstanceId == Ids[0]; }));
+    }
+    TestEqual(TEXT("Relic cannot move to armor"), Equipment->MoveRelic(Ids[0], EUmbraEquipmentSlot::Head), EUmbraEquipResult::WrongSlot);
     for (int32 Index=0;Index<Slots.Num();++Index) TestTrue(TEXT("Relic unequips"),Equipment->Unequip(Slots[Index]));
     Relic->AllowedSlots={EUmbraEquipmentSlot::Ring1};
     for (auto Slot:Slots) TestTrue(TEXT("A ring relic fits the amulet and ring backgrounds"),Relic->CanEquipInSlot(Slot));

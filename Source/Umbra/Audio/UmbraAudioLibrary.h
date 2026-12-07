@@ -42,4 +42,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<FUmbraAudioEntry> Events;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) TMap<EUmbraAudioCategory, float> CategoryVolumes;
 	const FUmbraAudioEntry* Find(EUmbraAudioEvent Event, const FUmbraAudioContext& Context) const;
+#if WITH_EDITOR
+	virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;
+#endif
 };

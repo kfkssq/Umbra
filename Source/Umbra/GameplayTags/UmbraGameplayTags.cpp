@@ -4,6 +4,17 @@
 
 namespace UmbraGameplayTags
 {
+    UE_DEFINE_GAMEPLAY_TAG(Input_HealingPotion,"Input.Utility.HealingPotion");
+    UE_DEFINE_GAMEPLAY_TAG(Input_BlinkDash,"Input.Utility.BlinkDash");
+    UE_DEFINE_GAMEPLAY_TAG(Cooldown_HealingPotion,"Cooldown.Skill.HealingPotion");
+    UE_DEFINE_GAMEPLAY_TAG(Cooldown_BlinkDash,"Cooldown.Skill.BlinkDash");
+}
+
+namespace UmbraGameplayTags
+{
+	UE_DEFINE_GAMEPLAY_TAG(State_Burning, "State.Burning");
+	UE_DEFINE_GAMEPLAY_TAG(State_Frozen, "State.Frozen");
+	UE_DEFINE_GAMEPLAY_TAG(State_Poisoned, "State.Poisoned");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Input_Skill_Eight, "Input.Skill.Eight", "Isolated targeting prototype slot.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Input_Skill_Nine, "Input.Skill.Nine", "Directional targeting prototype.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Input_Skill_Zero, "Input.Skill.Zero", "Directional targeting prototype.");
@@ -45,6 +56,9 @@ namespace UmbraGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Attack_EnemyBasic, "Ability.Attack.EnemyBasic", "Enemy basic attack ability.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_HitReact, "Ability.HitReact", "Cosmetic hit-reaction ability.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Attacking, "State.Attacking", "Actor is performing an attack.");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_GuardCasting, "State.Skill.GuardCasting", "Mobile shield cast.");
+    UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_MobileCasting, "State.Skill.MobileCasting", "Movement allowed during an active cast; removed on completion or interruption.");
+    UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_FocusCasting, "State.Skill.FocusCasting", "Mobile battle focus cast; removed when casting ends, independent of buff duration.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_SwordStorm, "State.Skill.SwordStorm", "Mobile spinning attack; movement does not cancel the skill.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_HitReact, "State.HitReact", "Actor is playing a hit reaction.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Dead, "State.Dead", "Actor is dead and cannot react to hits.");

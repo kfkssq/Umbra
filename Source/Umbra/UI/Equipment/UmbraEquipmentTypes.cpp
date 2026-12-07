@@ -9,6 +9,10 @@ FUmbraEquipmentItemDisplay FUmbraEquipmentItemDisplay::FromDefinition(UUmbraItem
 	FUmbraEquipmentItemDisplay Display;
 	if (!IsValid(Definition)) return Display;
 	Display.Item = Definition;
+	Display.bIsCurrency = Definition->ItemCategory == EUmbraItemCategory::Currency;
+	Display.Category = UmbraItemClassification::DisplayCategory(*Definition);
+	FUmbraItemInstance Preview; Preview.Definition = Definition;
+	Display.GoldValue = Preview.GetGoldValue();
 	Display.AudioContext = FUmbraAudioContext::FromItem(Definition);
 	Display.InstanceId = Id;
 	Display.DisplayName = Definition->DisplayName.IsEmpty() ? FText::FromName(Definition->GetFName()) : Definition->DisplayName;
@@ -25,6 +29,7 @@ FUmbraEquipmentItemDisplay FUmbraEquipmentItemDisplay::FromInstance(const FUmbra
 {
 	auto Display = FromDefinition(Instance.Definition, Instance.InstanceId);
 	Display.Quantity = Instance.Quantity;
+	Display.GoldValue = Instance.Definition && Instance.Definition->DefinitionId == TEXT("Currency.Gold") ? Instance.Quantity : Instance.GetGoldValue();
 	Display.bShowQuantity = Instance.CanStack();
 	Display.AudioContext = FUmbraAudioContext::FromInstance(Instance);
 	Display.DisplayName = Instance.GetDisplayName();

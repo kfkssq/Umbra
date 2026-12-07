@@ -1,0 +1,22 @@
+{
+  "title": "Magical Hit",
+  "author": "SailorErick",
+  "page": "https://freesound.org/people/SailorErick/sounds/430769/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "download": "https://cdn.freesound.org/previews/430/430769_8617758-hq.mp3",
+  "source_type": "Public HQ MP3 preview; login-only original M4A not downloaded",
+  "sha256": "b2b2d188b223abc941a43bd55c0c29693c3405163b8e771f77876e1c32abc5f4",
+  "source_package": "/Game/Asset/DownloadedAudio/Freesound/SailorErick/SW_MagicalHit.SW_MagicalHit",
+  "package": "/Game/Skills/Greystone/Audio/Damage/SW_MagicalCritical.SW_MagicalCritical",
+  "duration": 0.800000011920929,
+  "volume": 0.45,
+  "processing": "Retain 2ms before 5% peak onset; shorten derived clip to 0.8s with 0.25s tail fade; source unchanged",
+  "trim_seconds": 0.03417233560090703,
+  "pitch": {
+    "window_seconds": 1.5,
+    "step": 0.03,
+    "cap": 1.12
+  },
+  "backup": "C:\\Users\\kfkssq\\Documents\\Unreal Projects\\Umbra\\Saved\\MagicalCritical\\Backup\\20261118_170058"
+}

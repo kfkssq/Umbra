@@ -51,7 +51,9 @@ bool FUmbraInventoryTransferTest::RunTest(const FString& Parameters)
 
 	const FGuid SecondId = FGuid::NewGuid();
 	Inventory->AddItem(Sword, SecondId);
-	TestEqual(TEXT("Occupied slot rejects transfer"), Owner->EquipFromInventory(EUmbraEquipmentSlot::MainHand, SecondId), EUmbraTransferResult::SlotOccupied);
+	TestEqual(TEXT("Occupied slot replaces"), Owner->EquipFromInventory(EUmbraEquipmentSlot::MainHand, SecondId), EUmbraTransferResult::Success);
+	TestTrue(TEXT("Displaced item returns to original cell"), Inventory->GetSnapshot().Items.ContainsByPredicate([SwordId](const auto& I) { return I.InstanceId == SwordId && I.SlotIndex == 0; }));
+	TestEqual(TEXT("Replacement round trip"), Owner->EquipFromInventory(EUmbraEquipmentSlot::MainHand, SwordId), EUmbraTransferResult::Success);
 	TestTrue(TEXT("Rejected transfer keeps inventory item"), Inventory->GetSnapshot().Items.ContainsByPredicate([SecondId](const FUmbraInventoryItem& I) { return I.InstanceId == SecondId; }));
 	TestEqual(TEXT("Wrong slot rejected"), Owner->EquipFromInventory(EUmbraEquipmentSlot::Head, SecondId), EUmbraTransferResult::InvalidSlot);
 
@@ -79,11 +81,16 @@ bool FUmbraInventoryTransferTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Unequip after duplicate cleared"), Owner->UnequipToInventory(EUmbraEquipmentSlot::MainHand, SwordId, Returned), EUmbraTransferResult::Success);
 
 	// Full inventory blocks return; equipment keeps the item.
+	Inventory->RemoveItem(SwordId, Returned);
 	Equipment->Equip(EUmbraEquipmentSlot::MainHand, Sword, SwordId);
 	for (int32 Index = 0; Index < 96; ++Index) Inventory->AddItem(Sword, FGuid::NewGuid());
 	TestEqual(TEXT("Full inventory rejects return"), Owner->UnequipToInventory(EUmbraEquipmentSlot::MainHand, SwordId, Returned), EUmbraTransferResult::InventoryFull);
 	TestTrue(TEXT("Full inventory keeps equipment"), Equipment->GetSnapshot().Items.ContainsByPredicate([SwordId](const FUmbraEquippedItem& E) { return E.InstanceId == SwordId; }));
 
+	const auto Incoming = Inventory->GetSnapshot().Items[0];
+	TestEqual(TEXT("Full bag allows replacement"), Owner->EquipFromInventory(EUmbraEquipmentSlot::MainHand, Incoming.InstanceId), EUmbraTransferResult::Success);
+	TestEqual(TEXT("Full bag count conserved"), Inventory->GetSnapshot().Items.Num(), 96);
+	TestTrue(TEXT("Full bag returns displaced identity to same cell"), Inventory->GetSnapshot().Items.ContainsByPredicate([&](const auto& I) { return I.InstanceId == SwordId && I.SlotIndex == Incoming.SlotIndex; }));
 	World->DestroyWorld(false);
 	return true;
 }

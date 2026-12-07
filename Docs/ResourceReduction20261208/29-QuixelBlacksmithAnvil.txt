@@ -1,0 +1,9 @@
+组号 29 | /Game/Asset/QuixelBlacksmithAnvil
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 3 个文件，0.003 GiB
+资产类型：Texture2D=3
+编号沿用原清单；有保留引用的资源不会强删。
+
+29-0001 | 1.058 MiB | Texture2D | Content/Asset/QuixelBlacksmithAnvil/Blacksmith_Anvil_tmgtaedfa_Mid_2K_Bump.uasset | 引用者 0
+29-0002 | 1.597 MiB | Texture2D | Content/Asset/QuixelBlacksmithAnvil/Blacksmith_Anvil_tmgtaedfa_Mid_2K_Cavity.uasset | 引用者 0
+29-0003 | 0.567 MiB | Texture2D | Content/Asset/QuixelBlacksmithAnvil/Blacksmith_Anvil_tmgtaedfa_Mid_2K_Gloss.uasset | 引用者 0

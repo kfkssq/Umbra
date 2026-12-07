@@ -30,5 +30,5 @@ public:
 	static TArray<FGameplayTag> MagnitudeTags();
 	static int32 AffixIndex(EUmbraEquipmentAffixStat Stat);
 	static bool ValidateBonuses(const UUmbraItemDefinition* Item);
-	static bool ApplyRolledAffixes(FGameplayEffectSpec& Spec, const TArray<FUmbraRolledAffix>& Rolls);
+	static bool ApplyRolledAffixes(FGameplayEffectSpec& Spec, const TArray<FUmbraRolledAffix>& Rolls, float UpgradeFactor = 1.f);
 };

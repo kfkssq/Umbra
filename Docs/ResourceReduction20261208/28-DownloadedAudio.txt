@@ -1,0 +1,28 @@
+组号 28 | /Game/Asset/DownloadedAudio
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 22 个文件，0.023 GiB
+资产类型：SoundWave=22
+编号沿用原清单；有保留引用的资源不会强删。
+
+28-0001 | 0.267 MiB | SoundWave | Content/Asset/DownloadedAudio/DragonStudioFireSpellImpact/SW_FireImpact_Original.uasset | 引用者 0
+28-0002 | 0.226 MiB | SoundWave | Content/Asset/DownloadedAudio/DragonStudioHardHeavyImpact/SW_HardHeavyImpact_Original.uasset | 引用者 0
+28-0003 | 0.229 MiB | SoundWave | Content/Asset/DownloadedAudio/FloraphonicReverseWhoosh/SW_CinematicWhooshReverse2.uasset | 引用者 0
+28-0004 | 0.280 MiB | SoundWave | Content/Asset/DownloadedAudio/Freesound/SailorErick/SW_MagicalHit.uasset | 引用者 0
+28-0005 | 0.865 MiB | SoundWave | Content/Asset/DownloadedAudio/Freesound/magnuswaker/SW_ColdWind_Original.uasset | 引用者 0
+28-0006 | 2.487 MiB | SoundWave | Content/Asset/DownloadedAudio/Freesound/opticaillusions/SW_Sparkly_Original.uasset | 引用者 0
+28-0007 | 0.016 MiB | SoundWave | Content/Asset/DownloadedAudio/KenneyInterfaceSounds/Audio/SW_Confirmation001.uasset | 引用者 0
+28-0008 | 0.505 MiB | SoundWave | Content/Asset/DownloadedAudio/LordSonnyPunchRock/SW_PunchRock_Original.uasset | 引用者 0
+28-0009 | 0.554 MiB | SoundWave | Content/Asset/DownloadedAudio/LordSonnyRockCinematic/SW_RockCinematic_Original.uasset | 引用者 0
+28-0010 | 0.468 MiB | SoundWave | Content/Asset/DownloadedAudio/MidimagicianFire/SW_FireLoop_Original.uasset | 引用者 0
+28-0011 | 3.750 MiB | SoundWave | Content/Asset/DownloadedAudio/MixkitLava/SW_BubblingVolcanoLavaFlow.uasset | 引用者 0
+28-0012 | 0.602 MiB | SoundWave | Content/Asset/DownloadedAudio/MusicForVideoWhoosh/SW_ApproachingWhoosh_Original.uasset | 引用者 0
+28-0013 | 11.063 MiB | SoundWave | Content/Asset/DownloadedAudio/Pixabay/DCSFX/SW_Underwater_Original.uasset | 引用者 0
+28-0014 | 0.156 MiB | SoundWave | Content/Asset/DownloadedAudio/Pixabay/biww/SW_BigFireBlast561961.uasset | 引用者 0
+28-0015 | 0.095 MiB | SoundWave | Content/Asset/DownloadedAudio/Pixabay/freesound_community/SW_MediumExplosion40472.uasset | 引用者 0
+28-0016 | 0.182 MiB | SoundWave | Content/Asset/DownloadedAudio/QvantorWhooshDeepHeavy/SW_WhooshDeepHeavy_Original.uasset | 引用者 0
+28-0017 | 0.248 MiB | SoundWave | Content/Asset/DownloadedAudio/SFXMintVolcano/SW_Volcano02.uasset | 引用者 0
+28-0018 | 0.057 MiB | SoundWave | Content/Asset/DownloadedAudio/Squirrel404LargeSword/SW_LargeSword_Original.uasset | 引用者 0
+28-0019 | 0.639 MiB | SoundWave | Content/Asset/DownloadedAudio/TheMediaGuyEarthquake/SW_EarthquakeCracking_Original.uasset | 引用者 0
+28-0020 | 0.216 MiB | SoundWave | Content/Asset/DownloadedAudio/UltraaxviiSwordContact/SW_SwordContact_Original.uasset | 引用者 0
+28-0021 | 0.282 MiB | SoundWave | Content/Asset/DownloadedAudio/ZapSplat/SW_Sizzle12_Original.uasset | 引用者 0
+28-0022 | 0.222 MiB | SoundWave | Content/Asset/DownloadedAudio/ZapSplat/SW_Sizzle14_Original.uasset | 引用者 0

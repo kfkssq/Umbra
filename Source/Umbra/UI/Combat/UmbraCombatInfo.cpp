@@ -10,6 +10,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Blueprint/WidgetTree.h"
 #include "GameplayEffect.h"
+#include "Stats/UmbraStatTestingComponent.h"
 
 void UUmbraCombatInfo::NativePreConstruct()
 {
@@ -23,6 +24,7 @@ void UUmbraCombatInfo::NativeConstruct()
 	if (AttackToggle) AttackToggle->OnClicked.AddUniqueDynamic(this, &ThisClass::ToggleAttack);
 	if (DefenseToggle) DefenseToggle->OnClicked.AddUniqueDynamic(this, &ThisClass::ToggleDefense);
 	if (UtilityToggle) UtilityToggle->OnClicked.AddUniqueDynamic(this, &ThisClass::ToggleUtility);
+	if (ResetStatTestsButton) ResetStatTestsButton->OnClicked.AddUniqueDynamic(this,&ThisClass::ResetStatTests);
 	RefreshSections();
 	Shutdown();
 	bObserving = true;
@@ -49,6 +51,7 @@ void UUmbraCombatInfo::NativeDestruct()
 	if (AttackToggle) AttackToggle->OnClicked.RemoveDynamic(this, &ThisClass::ToggleAttack);
 	if (DefenseToggle) DefenseToggle->OnClicked.RemoveDynamic(this, &ThisClass::ToggleDefense);
 	if (UtilityToggle) UtilityToggle->OnClicked.RemoveDynamic(this, &ThisClass::ToggleUtility);
+	if (ResetStatTestsButton) ResetStatTestsButton->OnClicked.RemoveDynamic(this,&ThisClass::ResetStatTests);
 	Shutdown();
 	Super::NativeDestruct();
 }
@@ -103,6 +106,9 @@ void UUmbraCombatInfo::BindPlayer()
 	UnbindData();
 	BoundPlayerState = PS;
 	BoundASC = ASC;
+	BoundTests=UUmbraStatTestingComponent::FindOrAdd(PS);
+	if(BoundTests.IsValid())TestsHandle=BoundTests->OnChanged.AddUObject(this,&ThisClass::RefreshValues);
+	if(StatTestControls)StatTestControls->SetVisibility(BoundTests.IsValid()?ESlateVisibility::SelfHitTestInvisible:ESlateVisibility::Collapsed);
 	for (int32 Index = 1; Index < StaticEnum<EUmbraCombatStat>()->NumEnums() - 1; ++Index)
 	{
 		const auto Attribute = UmbraCombatStats::AttributeFor(EUmbraCombatStat(Index));
@@ -160,6 +166,8 @@ void UUmbraCombatInfo::RefreshValues()
 
 void UUmbraCombatInfo::UnbindData()
 {
+	if(BoundTests.IsValid())BoundTests->OnChanged.Remove(TestsHandle);
+	TestsHandle.Reset();BoundTests.Reset();
 	if (auto* ASC = BoundASC.Get())
 	{
 		for (const auto& Pair : AttributeHandles) ASC->GetGameplayAttributeValueChangeDelegate(Pair.Key).Remove(Pair.Value);
@@ -177,6 +185,11 @@ void UUmbraCombatInfo::UnbindData()
 	if (BoundEquipment.IsValid()) BoundEquipment->OnEquipmentChanged.RemoveDynamic(this, &ThisClass::OnEquipment);
 	BoundDerived.Reset(); BoundEquipment.Reset(); BoundASC.Reset(); BoundPlayerState.Reset();
 	AttributeHandles.Reset(); ObservedEffects.Reset(); AddedHandle.Reset(); RemovedHandle.Reset();
+}
+
+void UUmbraCombatInfo::ResetStatTests()
+{
+ if(BoundTests.IsValid())BoundTests->ResetTests();
 }
 
 void UUmbraCombatInfo::Shutdown()

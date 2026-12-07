@@ -1,0 +1,42 @@
+{
+  "pack": "Vefects Level Up VFX",
+  "source_url": "https://www.fab.com/listings/0faab4dd-ca3e-4fec-8f9f-9b336f055f05",
+  "provided_archive": "C:/baidunetdiskdownload/Level Up VFX/Vefects.7z",
+  "sha256": "C44E0CCFE0CED3816191407C6219787FB94A135758926481AA8BDADACE7C2F6B",
+  "license": "User-supplied archive; no license file included. Acquisition terms not independently verified.",
+  "asset_root": "/Game/Asset/Vefects/Level_Up_VFX",
+  "migration": "UE5.8.2 Editor rename_directory in isolated staging project, then ResavePackages fixupredirects",
+  "configuration": {
+    "effect": "/Game/Asset/Vefects/Level_Up_VFX/Shared/Particles/NS_Level_Up_FULL_Custom.NS_Level_Up_FULL_Custom",
+    "colors": [
+      {
+        "name": "Color_01",
+        "before": "<Struct 'LinearColor' (0x000001DBFF25763C) {r: 1.000000, g: 0.480000, b: 0.035000, a: 1.000000}>",
+        "after": "<Struct 'LinearColor' (0x000001DC119650E0) {r: 1.000000, g: 0.480000, b: 0.035000, a: 1.000000}>"
+      },
+      {
+        "name": "Color_02",
+        "before": "<Struct 'LinearColor' (0x000001DBFF25760C) {r: 1.000000, g: 0.720000, b: 0.200000, a: 1.000000}>",
+        "after": "<Struct 'LinearColor' (0x000001DC119F5CE0) {r: 1.000000, g: 0.720000, b: 0.200000, a: 1.000000}>"
+      }
+    ],
+    "materials": [
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_Arrows_01_Custom.MI_VFX_Arrows_01_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_Glow_01_Custom.MI_VFX_Glow_01_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_Glow_02_Custom.MI_VFX_Glow_02_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_Lines_01_Custom.MI_VFX_Lines_01_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_ShockwaveTile_01_Custom.MI_VFX_ShockwaveTile_01_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_ShockwaveTile_02_Custom.MI_VFX_ShockwaveTile_02_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_ShockwaveTile_Ribbon_01_Custom.MI_VFX_ShockwaveTile_Ribbon_01_Custom",
+      "/Game/Asset/Vefects/Level_Up_VFX/Shared/Materials/MI_VFX_Shockwave_01_Custom.MI_VFX_Shockwave_01_Custom"
+    ],
+    "scale": 0.7,
+    "old_dependencies": [
+      "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_metallic",
+      "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_roughness",
+      "/Game/Vefects/Anime_Stylized_VFX/Demo/Textures/GridMetrics/Metrics_Grid_ambientocclusion"
+    ],
+    "runtime_missing": []
+  },
+  "imported_asset_count": 74
+}

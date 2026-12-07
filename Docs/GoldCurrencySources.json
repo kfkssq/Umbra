@@ -1,0 +1,33 @@
+{
+  "meshes": [
+    "/Game/Asset/TevyGoldCoinPile/LOD0/gold_coin_pile_lod0_UE/StaticMeshes/gold_coin_pile_lod0_UE.gold_coin_pile_lod0_UE",
+    "/Game/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/StaticMeshes/gold_coin_pile_lod1_UE.gold_coin_pile_lod1_UE"
+  ],
+  "scale": 1.0347695255195835,
+  "width_cm": 50,
+  "definition": "/Game/Items/Currency/DA_Gold.DA_Gold",
+  "sound": "/Game/Asset/Audio/Asset/Loot/SW_GoldPickup.SW_GoldPickup",
+  "source": "https://tevy.dev/models/gold-coin-pile",
+  "license": "CC0 1.0",
+  "sha256": {
+    "gold_coin_pile_lod0.glb": "0e28d50d421e4d8fc5b87077b640d7ad479580864137c9098e0098e065d18812",
+    "gold_coin_pile_lod0_UE.glb": "fad4d2acf88fbbb28066c60345086ebd4a2fac0040a23b06cd1b4501116278cc",
+    "gold_coin_pile_lod1.glb": "859ac973198bca9dda33ea66c88a99fcbf33fd213262f2ed85971a95c63908f7",
+    "gold_coin_pile_lod1_UE.glb": "62c03e492afceddae70673bd5ef5d271d05ee4fe368079f25a5cdc8450187d4c",
+    "SourceAssets/TevyGoldCoinPile/T_GoldPile.png": "ddabe7ad0247e1e0c1c4851ec069866f32a50448070257a3a557ca33b9e8f366",
+    "SourceAssets/UmbraGoldAudio/SW_GoldPickup.wav": "a2f81780d58da4e5d04931ca29bfad1fbc50e992a29381e34874df56a6c9f053"
+  },
+  "icon": "/Game/Items/Currency/T_GoldPile.T_GoldPile",
+  "icon_source": "SourceAssets/TevyGoldCoinPile/T_GoldPile.png",
+  "audio_source": "SourceAssets/UmbraGoldAudio/SW_GoldPickup.wav",
+  "audio_origin": "Original procedural metallic coin handling cue, generated for Umbra; no external recording",
+  "tool_sha256": {
+    "basis_transcoder.cjs": "40e3c544d5e1ffe11d02194883f50b3e2373e8a4cb930e53ce47e507aaad6b19",
+    "basis_transcoder.wasm": "a9a1b1d6655931b5ff167f0727a3917a275ce5d86548448c252ac1f269c8c9bb",
+    "meshopt_decoder.cjs": "05e1d7b12b8fe408b07690d701328671d026c4ace808684c942f398b1f0801d5"
+  },
+  "historical_import_scale": 0.2991239455825006,
+  "active_mesh": "/Game/Asset/TevyGoldCoinPile/LOD0/gold_coin_pile_lod0_UE/StaticMeshes/gold_coin_pile_lod0_UE.gold_coin_pile_lod0_UE",
+  "active_audio_source_record": "Docs/GoldPickupAudioSource.json",
+  "audio_fields_note": "Original import audio fields retained as historical provenance; active audio is G2 in the linked record."
+}

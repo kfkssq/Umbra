@@ -1,0 +1,11 @@
+组号 31 | /Game/Asset/TevyGoldCoinPile
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 5 个文件，0.001 GiB
+资产类型：Texture2D=3, MaterialInstanceConstant=1, StaticMesh=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+31-0001 | 0.070 MiB | MaterialInstanceConstant | Content/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/Materials/gold_coin_pile_mat1.uasset | 引用者 1
+31-0002 | 0.227 MiB | StaticMesh | Content/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/StaticMeshes/gold_coin_pile_lod1_UE.uasset | 引用者 0
+31-0003 | 0.150 MiB | Texture2D | Content/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/Textures/gold_coin_pile_color1.uasset | 引用者 1
+31-0004 | 0.364 MiB | Texture2D | Content/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/Textures/gold_coin_pile_normal1.uasset | 引用者 1
+31-0005 | 0.125 MiB | Texture2D | Content/Asset/TevyGoldCoinPile/LOD1/gold_coin_pile_lod1_UE/Textures/gold_coin_pile_orm1.uasset | 引用者 1

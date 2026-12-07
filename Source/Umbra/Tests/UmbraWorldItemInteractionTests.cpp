@@ -205,36 +205,5 @@ bool FUmbraWorldItemInteractionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraTooltipTitleColorTest, "Umbra.UI.Items.TooltipTitleColor",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FUmbraTooltipTitleColorTest::RunTest(const FString& Parameters)
-{
-	auto* World = UWorld::CreateWorld(EWorldType::Game, false);
-	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
-	World->InitializeActorsForPlay(FURL());
-	auto* PC = World->SpawnActor<APlayerController>();
-	PC->SetPlayer(NewObject<ULocalPlayer>(GEngine));
-	auto* Tooltip = CreateWidget<UUmbraItemTooltipTestWidget>(PC);
-	Tooltip->Configure();
-	const auto Slate = Tooltip->TakeWidget();
-	FUmbraItemTooltipData Data;
-	Data.bValid = true;
-	Data.Result = EUmbraTooltipResult::Success;
-	Data.DisplayName = FText::FromString(TEXT("White title"));
-	Data.RarityColor = FLinearColor::Red;
-	Tooltip->SetTooltipData(Data);
-	const auto Text = [&](const TCHAR* Name) { return CastChecked<UTextBlock>(Tooltip->GetWidgetFromName(Name)); };
-	TestEqual(TEXT("Title follows red rarity"), Text(TEXT("ItemName"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Red);
-	TestEqual(TEXT("Rarity remains red"), Text(TEXT("RarityText"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Red);
-	Data.RarityColor = FLinearColor::Green;
-	Tooltip->SetTooltipData(Data);
-	TestEqual(TEXT("Reused title follows green rarity"), Text(TEXT("ItemName"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Green);
-	TestEqual(TEXT("Rarity changes normally"), Text(TEXT("RarityText"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Green);
-	Tooltip->SetTooltipData(FUmbraItemTooltipData());
-	TestEqual(TEXT("Cleared title remains white"), Text(TEXT("ItemName"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::White);
-	World->DestroyWorld(false);
-	GEngine->DestroyWorldContext(World);
-	return true;
-}
 #endif

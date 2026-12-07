@@ -1,4 +1,6 @@
 #include "UI/Equipment/UmbraEquipmentMenu.h"
+#include "Components/ProgressBar.h"
+#include "Components/TextBlock.h"
 #include "UmbraPlayerController.h"
 #include "Audio/UmbraAudioFunctionLibrary.h"
 
@@ -250,8 +252,10 @@ bool UUmbraEquipmentMenu::CreatePreview()
 	if (!GetWorld() || !Cast<ACharacter>(GetOwningPlayerPawn())) return false;
 	// The Designer brush is the default material source, so it also previews the authored RT.
 	UMaterialInterface* Material = PreviewMaterial;
+	const auto* Identity = GetOwningPlayerState<AUmbraPlayerState>();
+	const TSubclassOf<AActor> RigClass = Identity && Identity->FullBodyPreviewClass ? Identity->FullBodyPreviewClass : PreviewActorClass;
 	if (!Material && CharacterPreview) Material = Cast<UMaterialInterface>(CharacterPreview->GetBrush().GetResourceObject());
-	if (!PreviewActorClass || !Material || !CharacterPreview || PreviewActorClass->IsChildOf(APawn::StaticClass()))
+	if (!RigClass || !Material || !CharacterPreview || RigClass->IsChildOf(APawn::StaticClass()))
 	{
 		UE_LOG(LogUmbra, Warning, TEXT("Equipment %s needs an independent Actor preview BP, PreviewMaterial, and CharacterPreview Image."), *GetName());
 		return false;
@@ -260,7 +264,7 @@ bool UUmbraEquipmentMenu::CreatePreview()
 	Params.Owner = GetOwningPlayer();
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Params.ObjectFlags |= RF_Transient;
-	PreviewActor = GetWorld()->SpawnActor<AActor>(PreviewActorClass, PreviewActorTransform, Params);
+	PreviewActor = GetWorld()->SpawnActor<AActor>(RigClass, PreviewActorTransform, Params);
 	if (!PreviewActor) return false;
 	TInlineComponentArray<USkeletalMeshComponent*> Meshes(PreviewActor);
 	TInlineComponentArray<USceneCaptureComponent2D*> Captures(PreviewActor);
@@ -314,6 +318,12 @@ void UUmbraEquipmentMenu::SetPageActive(bool bActive)
 	if (bActive && bObservingEquipment) BindEquipment();
 	if (bPageActive == bActive && (!bActive || IsValid(PreviewComponent))) return;
 	bPageActive = bActive;
+	if (!bActive)
+	{
+		// Cached menus must release the authored render target before another equipment page opens.
+		ReleasePreview();
+		return;
+	}
 	if (bActive && CreatePreview())
 	{
 		PreviewComponent->SetSourceCharacter(Cast<ACharacter>(GetOwningPlayerPawn()));
@@ -394,6 +404,16 @@ void UUmbraEquipmentMenu::RefreshSlotData()
 	bEquipmentDataReady = BoundASC.IsValid() && BoundASC->IsActorInfoReady() && Snapshot.bValid;
 	for (const auto& Entry : Snapshot.Items)
 		if (!IsValid(Entry.Definition) || !Entry.InstanceId.IsValid()) bEquipmentDataReady = false;
+	const bool bLoadReady = bEquipmentDataReady && FMath::IsFinite(Snapshot.EquipLoad) && FMath::IsFinite(Snapshot.MaxEquipLoad)
+		&& Snapshot.EquipLoad >= 0.f && Snapshot.MaxEquipLoad >= 0.f;
+	if (EquipLoadBar) EquipLoadBar->SetPercent(!bLoadReady ? 0.f : Snapshot.MaxEquipLoad > 0.f
+		? FMath::Clamp(Snapshot.EquipLoad / Snapshot.MaxEquipLoad, 0.f, 1.f) : Snapshot.EquipLoad > 0.f ? 1.f : 0.f);
+	if (EquipLoadText)
+	{
+		FNumberFormattingOptions Format; Format.MinimumFractionalDigits = 0; Format.MaximumFractionalDigits = 1;
+		EquipLoadText->SetText(bLoadReady ? FText::Format(NSLOCTEXT("UmbraEquipment", "EquipLoadSummary", "{0} / {1}"),
+			FText::AsNumber(Snapshot.EquipLoad, &Format), FText::AsNumber(Snapshot.MaxEquipLoad, &Format)) : FText::FromString(TEXT("— / —")));
+	}
 	if (bObservingEquipment && (!bEquipmentDataReady || !Snapshot.Items.ContainsByPredicate(
 		[this](const auto& Entry) { return Entry.InstanceId == SelectedInstanceId; }))) SelectedInstanceId.Invalidate();
 	// Project by Slot enum, not array order or definition pointer: two rings may share one asset.

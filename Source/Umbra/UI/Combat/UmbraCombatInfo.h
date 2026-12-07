@@ -50,6 +50,8 @@ protected:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UButton> UtilityToggle;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> UtilityArrow;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UVerticalBox> UtilityRows;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<UButton> ResetStatTestsButton;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<UWidget> StatTestControls;
 
 private:
 	UFUNCTION()
@@ -57,6 +59,7 @@ private:
 	UFUNCTION()
 	void ToggleDefense();
 	UFUNCTION() void ToggleUtility();
+	UFUNCTION() void ResetStatTests();
 	void RefreshSections();
 	void BindPlayer();
 	void UnbindData();
@@ -78,6 +81,8 @@ private:
 	TSet<FActiveGameplayEffectHandle> ObservedEffects;
 	FDelegateHandle AddedHandle, RemovedHandle, LifecycleHandle;
 	bool bObserving = false;
+	TWeakObjectPtr<class UUmbraStatTestingComponent> BoundTests;
+	FDelegateHandle TestsHandle;
 
 	// Retain expansion when the same menu instance is removed and re-added.
 	bool bAttackExpanded = true;

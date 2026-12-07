@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-22",
+  "root": "/Game/Asset/DownloadedAudio",
+  "assets": [
+    {
+      "old": "/Game/Asset/DragonStudioEpicSpellImpact/SW_EpicSpellImpact",
+      "new": "/Game/Asset/DownloadedAudio/DragonStudioEpicSpellImpact/SW_EpicSpellImpact",
+      "duration": 2.111999988555908,
+      "pcm_sha256": "1392b93c50697001b1c65647a04f066159ff0717298968d8b58251d2b1e0f028",
+      "referencers": [
+        "/Game/Asset/Audio/Libraries/DA_Audio_Default"
+      ]
+    },
+    {
+      "old": "/Game/Asset/DragonStudioFireSpellImpact/SW_FireImpact_Original",
+      "new": "/Game/Asset/DownloadedAudio/DragonStudioFireSpellImpact/SW_FireImpact_Original",
+      "duration": 2.8995919227600098,
+      "pcm_sha256": "02641500dbbb6dca39b1054e97992e28cc5c4cec2eff2c9fad80f613c83b95a5",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/DragonStudioHardHeavyImpact/SW_HardHeavyImpact_Original",
+      "new": "/Game/Asset/DownloadedAudio/DragonStudioHardHeavyImpact/SW_HardHeavyImpact_Original",
+      "duration": 2.9040000438690186,
+      "pcm_sha256": "02bbd6a9f09b3762cb137d517feb5a5f9a4725bad4735daecedd3f64250b4c59",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/FloraphonicReverseWhoosh/SW_CinematicWhooshReverse2",
+      "new": "/Game/Asset/DownloadedAudio/FloraphonicReverseWhoosh/SW_CinematicWhooshReverse2",
+      "duration": 3.4800000190734863,
+      "pcm_sha256": "eca5b1ba3e939ee1f3f1fa86806bb5d644f323aba17c3b45e7d57728004fe366",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/Freesound/SailorErick/SW_MagicalHit",
+      "new": "/Game/Asset/DownloadedAudio/Freesound/SailorErick/SW_MagicalHit",
+      "duration": 2.4845352172851562,
+      "pcm_sha256": "c97134213c9d8fb9dcb1f846f025c9e9a308c87e7427f5bc289f0144c6219189",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/GFXSoundsSuperhero/SW_SuperheroFlyingPast",
+      "new": "/Game/Asset/DownloadedAudio/GFXSoundsSuperhero/SW_SuperheroFlyingPast",
+      "duration": 2.8777778148651123,
+      "pcm_sha256": "04fe924ea1db85c63f6232affd153741e49666a7e5eff350a1f62285627a0724",
+      "referencers": [
+        "/Game/Skills/Greystone/DA_StoneRecovery"
+      ]
+    },
+    {
+      "old": "/Game/Asset/LordSonnyPunchRock/SW_PunchRock_Original",
+      "new": "/Game/Asset/DownloadedAudio/LordSonnyPunchRock/SW_PunchRock_Original",
+      "duration": 5.851428508758545,
+      "pcm_sha256": "bf8880806cb51124242d3d034ab3d4ec494dbc0beeee09f8ec2e046c6c714148",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/LordSonnyRockCinematic/SW_RockCinematic_Original",
+      "new": "/Game/Asset/DownloadedAudio/LordSonnyRockCinematic/SW_RockCinematic_Original",
+      "duration": 6.426122665405273,
+      "pcm_sha256": "3a7bc11dbf61711070633a4ff9fae10757340506099d6f7760f0a9417faf534f",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/MidimagicianFire/SW_FireLoop_Original",
+      "new": "/Game/Asset/DownloadedAudio/MidimagicianFire/SW_FireLoop_Original",
+      "duration": 16.1872501373291,
+      "pcm_sha256": "33b2d2e7b18a672d5ae9ced08cd7af1f325fad27d8f48d97331ed1d059c112fe",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/MixkitLava/SW_BubblingVolcanoLavaFlow",
+      "new": "/Game/Asset/DownloadedAudio/MixkitLava/SW_BubblingVolcanoLavaFlow",
+      "duration": 60.14700698852539,
+      "pcm_sha256": "92220dedabb6062ece5b1fef399b93bef652d7add8bd3bcf82c122c658ada6a0",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/MusicForVideoWhoosh/SW_ApproachingWhoosh_Original",
+      "new": "/Game/Asset/DownloadedAudio/MusicForVideoWhoosh/SW_ApproachingWhoosh_Original",
+      "duration": 6.989591598510742,
+      "pcm_sha256": "e616d90ba1eeaf2e08041f17025bb1bb8de405229cc25301a5fb692aa31e7968",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/QvantorWhooshDeepHeavy/SW_WhooshDeepHeavy_Original",
+      "new": "/Game/Asset/DownloadedAudio/QvantorWhooshDeepHeavy/SW_WhooshDeepHeavy_Original",
+      "duration": 3.000645875930786,
+      "pcm_sha256": "5a54d10e4d5770a66219e8ec4440ee6700b7994b5128dd214a8c8a30576c56a7",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/RyusaMagicShield/SW_MagicShieldOn",
+      "new": "/Game/Asset/DownloadedAudio/RyusaMagicShield/SW_MagicShieldOn",
+      "duration": 2.7457597255706787,
+      "pcm_sha256": "7214f504e2a6eff62d37b3ddcd401aef79a2df755b638c7ae998afb79c9cdf3f",
+      "referencers": [
+        "/Game/Skills/Greystone/DA_Guard"
+      ]
+    },
+    {
+      "old": "/Game/Asset/SFXMintMagicDebuff/SW_CurseMagicDebuff02",
+      "new": "/Game/Asset/DownloadedAudio/SFXMintMagicDebuff/SW_CurseMagicDebuff02",
+      "duration": 1.5066440105438232,
+      "pcm_sha256": "ba2a9ffd04800efa0db6803692fad56c02638751ad1cd3139d7c3e068fb29a45",
+      "referencers": [
+        "/Game/Skills/Greystone/DA_Guard"
+      ]
+    },
+    {
+      "old": "/Game/Asset/SFXMintVolcano/SW_Volcano02",
+      "new": "/Game/Asset/DownloadedAudio/SFXMintVolcano/SW_Volcano02",
+      "duration": 3.476167917251587,
+      "pcm_sha256": "2bfb5e9b2daed77ac4ba54711ad2e308185f90109d5e8db0ce09acc7abda9adc",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/Squirrel404LargeSword/SW_LargeSword_Original",
+      "new": "/Game/Asset/DownloadedAudio/Squirrel404LargeSword/SW_LargeSword_Original",
+      "duration": 0.6743310689926147,
+      "pcm_sha256": "c4280b1d20f9aacb8f0e2c3dbf0c69f2400ca1d653e0f469e02c1e1ff8b11013",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/TheMediaGuyEarthquake/SW_EarthquakeCracking_Original",
+      "new": "/Game/Asset/DownloadedAudio/TheMediaGuyEarthquake/SW_EarthquakeCracking_Original",
+      "duration": 7.105306148529053,
+      "pcm_sha256": "96965bca77d9ecef2087b66cf7758c9051f63bc8110c6c92636a328aacd29771",
+      "referencers": []
+    },
+    {
+      "old": "/Game/Asset/UltraaxviiSwordContact/SW_SwordContact_Original",
+      "new": "/Game/Asset/DownloadedAudio/UltraaxviiSwordContact/SW_SwordContact_Original",
+      "duration": 2.5714285373687744,
+      "pcm_sha256": "4155fd18bf040cc692b215eb7a4333af99d2ea4c21cd003246e6c0c3ec216c94",
+      "referencers": []
+    }
+  ]
+}

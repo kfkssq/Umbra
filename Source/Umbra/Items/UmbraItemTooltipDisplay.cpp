@@ -28,8 +28,8 @@ FText UmbraTooltipFormatting::RarityName(EUmbraItemRarity Rarity)
 void UmbraTooltipFormatting::BuildDisplayText(FUmbraItemTooltipData& Data)
 {
 	const auto Number = [](double Value) { return UmbraCombatStats::FormatNumber(Value, false, 0, 2); };
-	Data.RarityText = RarityName(Data.Rarity);
-	Data.RarityAndTypeText = FText::Format(LOCTEXT("RarityAndType", "{0} · {1}"), Data.RarityText, Data.ItemType);
+	Data.RarityText = Data.ItemCategory == EUmbraItemCategory::Currency ? FText::GetEmpty() : RarityName(Data.Rarity);
+	Data.RarityAndTypeText = Data.RarityText.IsEmpty() ? Data.ItemType : FText::Format(LOCTEXT("RarityAndType", "{0} · {1}"), Data.RarityText, Data.ItemType);
 	Data.ItemLevelText = FText::Format(LOCTEXT("ItemLevel", "物品等级 {0}"), FText::AsNumber(Data.ItemLevel));
 	if (Data.Requirements.bLevelKnown && !Data.Requirements.bLevelMet)
 		Data.ItemLevelText = FText::Format(LOCTEXT("LevelUnmet", "{0} ×"), Data.ItemLevelText);
@@ -75,9 +75,10 @@ void UmbraTooltipFormatting::BuildDisplayText(FUmbraItemTooltipData& Data)
 	{
 		const auto& Stat = Data.Stats[Index];
 		if (Stat.Source == EUmbraTooltipStatSource::Intrinsic && !Stat.bDamageBonus
-			&& (Stat.StatId == TEXT("Armor") || Stat.StatId == TEXT("MagicResistance")))
+			&& (Stat.StatId == TEXT("Armor") || Stat.StatId == TEXT("MagicResistance") || Stat.StatId == TEXT("BaseAttackRate")))
 		{
 			auto& Defense = Data.DefenseEntries.AddDefaulted_GetRef();
+			Defense.AttributeId = Stat.StatId;
 			Defense.DisplayMode = EUmbraTooltipEntryDisplayMode::KeyValue;
 			Defense.LabelText = StatName(Stat.StatId);
 			Defense.ValueText = Number(Stat.RawValue);
@@ -97,8 +98,14 @@ void UmbraTooltipFormatting::BuildDisplayText(FUmbraItemTooltipData& Data)
 		Entry.RolledValue = Stat.RawValue;
 		Entry.TierCount = Stat.CandidateValues.Num();
 		Entry.SelectedTier = Stat.SelectedTier;
+		const FString TierName = Stat.AffixTierId.ToString();
+		const int32 ContentTier = TierName.Len() == 2 && TierName[0] == TCHAR('T') ? int32(TierName[1] - TCHAR('1')) : INDEX_NONE;
+		if (ContentTier >= 0 && ContentTier < 6)
+		{
+			Entry.TierCount = 6; Entry.SelectedTier = ContentTier;
+		}
 		if (Entry.bRolled && Entry.bHasActualValue && Entry.TierCount == 6
-			&& Stat.CandidateValues.IsValidIndex(Entry.SelectedTier))
+			&& (ContentTier >= 0 || Stat.CandidateValues.IsValidIndex(Entry.SelectedTier)))
 		{
 			// Match the existing six-rarity palette; legacy definitions may have no profile.
 			const FColor Defaults[] = { FColor(255,255,255), FColor(75,203,99), FColor(68,138,255),
@@ -117,7 +124,7 @@ void UmbraTooltipFormatting::BuildDisplayText(FUmbraItemTooltipData& Data)
 				UmbraCombatStats::FormatNumber(Entry.MaxPossibleValue, Stat.Unit == EUmbraTooltipUnit::Percent, 0, 4));
 		}
 	}
-	Data.bHasSpecialEffect = Data.ItemCategory != EUmbraItemCategory::Material && Data.Rarity >= EUmbraItemRarity::Legendary;
+	Data.bHasSpecialEffect = Data.ItemCategory != EUmbraItemCategory::Material && Data.ItemCategory != EUmbraItemCategory::Currency && Data.Rarity >= EUmbraItemRarity::Legendary;
 	Data.bIsUnique = Data.Rarity == EUmbraItemRarity::Unique;
 	Data.SpecialEffects.Reset();
 	if (Data.bIsUnique) Data.SpecialEffects.Add(LOCTEXT("UniqueMarker", "独特物品"));
@@ -151,6 +158,16 @@ void UmbraTooltipFormatting::BuildDisplayText(FUmbraItemTooltipData& Data)
 	}
 	Data.RequirementStatusText = FText::GetEmpty();
 	Data.WeightText = FText::Format(LOCTEXT("Weight", "重量：{0}"), Number(Data.Weight));
+	if (Data.ItemCategory == EUmbraItemCategory::Currency)
+	{
+		Data.ItemLevelText = FText::GetEmpty();
+		Data.WeightText = FText::GetEmpty();
+		Data.RarityAndTypeText = Data.ItemType;
+		Data.RequirementStatusText = FText::GetEmpty();
+		Data.bHasEquipmentPenalty = false;
+		Data.PenaltyText = FText::GetEmpty();
+		return;
+	}
 	if (!Data.bEquippingEnabled)
 	{
 		Data.RequirementStatusText = Data.EquippingUnavailableReason.IsEmpty()

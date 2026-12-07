@@ -1,0 +1,14 @@
+{
+  "author": "Kenney",
+  "source_page": "https://kenney.nl/assets/interface-sounds",
+  "download_endpoint": "https://kenney.nl/download-link/6173736574732f696e746572666163652d736f756e6473",
+  "license": "CC0 1.0",
+  "attribution_required": false,
+  "download_date": "2026-11-30",
+  "archive_sha256": "F2193D072726D6758A5F7871B2DCC54DCCE0D5C35C6F0A62F92549B327C81232",
+  "original_file": "Audio/confirmation_001.ogg",
+  "original_sha256": "063564703B6094D70718A3E787A55CC9141611E4ECD6B6637F8828F79B4A8C3A",
+  "source_copy": "SourceArt/Audio/KenneyInterfaceSounds/Audio/confirmation_001.ogg",
+  "asset_path": "/Game/Asset/DownloadedAudio/KenneyInterfaceSounds/Audio/SW_Confirmation001",
+  "processing": "Original OGG, no trimming or pitch editing; audio library UI volume 0.65, fixed pitch 1.0"
+}

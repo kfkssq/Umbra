@@ -54,7 +54,9 @@ private:
 	void BindStat(EUmbraCharacterStat Stat);
 	void BindPlayer();
 	void UnbindASC();
-	void RefreshAll();
+	UFUNCTION() void RefreshAll();
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UTextBlock> PrimaryPointsText;
+	TWeakObjectPtr<class UUmbraProgressionComponent> BoundProgression;
 	void RefreshStat(EUmbraCharacterStat Stat);
 	bool TryReadStat(EUmbraCharacterStat Stat, float& OutValue) const;
 	void OnAttributeChanged(const FOnAttributeChangeData& Data);

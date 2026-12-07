@@ -1,0 +1,20 @@
+{
+  "weapon_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "weapon_mesh": "/Game/Asset/TrollCollection/Cave_Troll/BaseMesh/SM_Stone_axe",
+  "floor_clearance_cm": 2.0,
+  "locomotion_floor_clearance_cm": 6.0,
+  "max_arm_swing_deg": 40.0,
+  "weapon_scale_source": "Original vendor mesh and unit component scale; inherited character mesh scale 2.5 only.",
+  "hand_lift_rate_cm_per_second": 120.0,
+  "max_hand_lift_cm": 70.0,
+  "weapon_material": "/Game/Enemies/CaveTroll/Boss/Repair/M_CaveTrollStoneAxe",
+  "weapon_long_axis": 1,
+  "max_elbow_adjustment_deg": 85.0,
+  "max_wrist_adjustment_deg": 80.0,
+  "max_weapon_heading_adjustment_deg": 80.0,
+  "pose_smoothing_seconds": 0.08
+}

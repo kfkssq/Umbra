@@ -1,0 +1,20 @@
+{
+  "author": "Bastianhallo",
+  "title": "Level up",
+  "selection": "L1",
+  "source_url": "https://freesound.org/people/Bastianhallo/sounds/682633/",
+  "download_url": "https://cdn.freesound.org/previews/682/682633_8342190-hq.ogg",
+  "source_type": "Public HQ OGG preview; original download was not available locally",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "sha256": "a716480ba03a0ac7a730d9c7e7aa0fd5784f9087fb863143f1c7cf62a0126ab1",
+  "asset": "/Game/Asset/DownloadedAudio/Freesound/Bastianhallo/SW_LevelUp.SW_LevelUp",
+  "duration": 5.510000228881836,
+  "processing": "No trimming or pitch changes; imported by Unreal Editor",
+  "volume": 0.7,
+  "pitch": 1.0,
+  "library": "/Game/Asset/Audio/Libraries/DA_Audio_Default",
+  "event": "LevelUp",
+  "vfx_status": "User supplied Vefects Level Up VFX; imported and configured gold"
+}

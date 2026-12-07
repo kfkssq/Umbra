@@ -1,0 +1,12 @@
+{
+  "author": "ultraaxvii",
+  "license": "CC0",
+  "source_url": "https://freesound.org/people/ultraaxvii/sounds/591155/",
+  "original_sha256": "be10647732093ad0937091d3534612187961a34c5f8cc65267c0070ca463882f",
+  "original_duration": 2.5714285373687744,
+  "crop_start": 0.20498866213151928,
+  "impact_window": 0.22,
+  "duration": 2.3664398193359375,
+  "processing": "float stereo to PCM16 mono; strongest 10ms transient with 15ms lead; 3ms in/30ms out fade; unchanged pitch",
+  "gain": 1.0
+}

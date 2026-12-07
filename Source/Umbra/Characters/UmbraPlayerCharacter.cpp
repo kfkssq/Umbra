@@ -4,6 +4,7 @@
 #include "Skills/UmbraSkillTargetingComponent.h"
 #include "Audio/UmbraAudioComponent.h"
 #include "Skills/UmbraSweepAbility.h"
+#include "Skills/UmbraSweepDefinition.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
 #include "Animation/AnimSequence.h"
 #include "Net/UnrealNetwork.h"
@@ -88,6 +89,31 @@ void AUmbraPlayerCharacter::BeginPlay()
 void AUmbraPlayerCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+    if (PrimaryAttackFacingInstanceId && AttackTurnDuration>0.f && !bIsDead && (HasAuthority() || IsLocallyControlled()))
+    {
+        AttackTurnElapsed += DeltaSeconds;
+        const float T=FMath::Clamp(AttackTurnElapsed/AttackTurnDuration,0.f,1.f);
+        const float Smooth=T*T*(3.f-2.f*T);
+        SetActorRotation(FRotator(0.f,AttackTurnStartYaw+FMath::FindDeltaAngleDegrees(AttackTurnStartYaw,AttackTurnTargetYaw)*Smooth,0.f));
+        if(T>=1.f)AttackTurnDuration=0.f;
+    }
+    if (bMobileCastFacing && !bIsDead && (HasAuthority() || IsLocallyControlled()))
+    {
+        const auto* ASC=GetAbilitySystemComponent();
+        if (ASC && ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_MobileCasting))
+        {
+            const FVector ToPoint=((IsValid(MobileCastFacingActor) ? MobileCastFacingActor->GetActorLocation() : MobileCastFacingPoint)-GetActorLocation()).GetSafeNormal2D();
+            if (!ToPoint.IsNearlyZero())
+            {
+                // Core bow follows the target without teleporting the mesh and cloth each shot.
+                const FRotator Facing=(IsCoreBowPresentation() || IsMobileWavePresentation())
+                    ? FMath::RInterpConstantTo(GetActorRotation(),ToPoint.Rotation(),DeltaSeconds,GetCharacterMovement()->RotationRate.Yaw)
+                    : ToPoint.Rotation();
+                SetActorRotation(Facing);
+            }
+        }
+    }
+    if (GetVelocity().SizeSquared2D()>25.f) BowMovementDirection=GetCastMovementDirection();
 
 	if (IsLocallyControlled() && !bIsDead)
 	{
@@ -206,11 +232,13 @@ void AUmbraPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
 bool AUmbraPlayerCharacter::TryActivatePrimaryAttack(AActor* TargetActor, bool bContinueAttacking)
 {
 	UUmbraAbilitySystemComponent* AbilitySystemComponent = Cast<UUmbraAbilitySystemComponent>(GetAbilitySystemComponent());
-	if (bIsDead || !IsValid(TargetActor) || !AbilitySystemComponent)
+	if (bIsDead || !IsValid(TargetActor) || !AbilitySystemComponent || AbilitySystemComponent->IsLeapSkillActive())
 	{
 		return false;
 	}
 
+    if (auto* PC=Cast<AUmbraPlayerController>(GetController()); PC && PC->SkillTargeting && PC->SkillTargeting->IsWaveAttackMode())
+        return PC->SkillTargeting->TryWavePrimaryAttack(TargetActor);
 	PrimaryAttackTarget = TargetActor;
 	bContinuePrimaryAttack = bContinueAttacking;
 	if (!HasAuthority())
@@ -247,6 +275,15 @@ bool AUmbraPlayerCharacter::TryActivatePrimaryAttack(AActor* TargetActor, bool b
 bool AUmbraPlayerCharacter::IsTargetInPrimaryAttackRange(const AActor* TargetActor, float ExtraTolerance) const
 {
 	if (!IsValid(TargetActor)) return false;
+    const auto* TargetPC=Cast<AUmbraPlayerController>(GetController());
+    if (bRequirePrimaryAttackSight || (TargetPC && TargetPC->SkillTargeting && TargetPC->SkillTargeting->IsMobilePrimaryMode()))
+    {
+        FHitResult Hit; FCollisionQueryParams Query(SCENE_QUERY_STAT(RangedAttackSight),false,this);
+        if (GetWorld()->LineTraceSingleByChannel(Hit,GetActorLocation()+FVector(0,0,15),TargetActor->GetActorLocation(),ECC_Visibility,Query)
+            && Hit.GetActor()!=TargetActor) return false;
+    }
+    if (const auto* PC=Cast<AUmbraPlayerController>(GetController()); PC && PC->SkillTargeting && PC->SkillTargeting->IsWaveAttackMode())
+        return FVector::DistSquared2D(GetActorLocation(),TargetActor->GetActorLocation())<=FMath::Square(PC->SkillTargeting->GetWaveAttackRange());
 	const ACharacter* TargetCharacter = Cast<ACharacter>(TargetActor);
 	const float TargetRadius = TargetCharacter && TargetCharacter->GetCapsuleComponent()
 		? TargetCharacter->GetCapsuleComponent()->GetScaledCapsuleRadius() : 0.f;
@@ -257,6 +294,9 @@ bool AUmbraPlayerCharacter::IsTargetInPrimaryAttackRange(const AActor* TargetAct
 void AUmbraPlayerCharacter::ReceivePrimaryAttackIntent(
 	AActor* TargetActor, bool bCombo, bool bContinueAttacking)
 {
+    if (const auto* ASC=Cast<UUmbraAbilitySystemComponent>(GetAbilitySystemComponent()))
+        if (ASC->IsLeapSkillActive()) return;
+
 	if (!HasAuthority() || bIsDead)
 	{
 		return;
@@ -269,6 +309,8 @@ void AUmbraPlayerCharacter::ReceivePrimaryAttackIntent(
 		bContinuePrimaryAttack = false;
 		return;
 	}
+    if (auto* PC=Cast<AUmbraPlayerController>(GetController()); PC && PC->SkillTargeting && PC->SkillTargeting->IsWaveAttackMode())
+        return; // Wave-mode attacks use the targeted-skill RPC, never the melee combo RPC.
 	PrimaryAttackTarget = TargetActor;
 	bContinuePrimaryAttack = bContinueAttacking;
 	// The authoritative windup timer still decides whether this intent resolves a hit.
@@ -333,7 +375,7 @@ void AUmbraPlayerCharacter::Move(const FInputActionValue& Value)
 	AddMovementInput(RightDirection, MovementInput.X);
 }
 
-void AUmbraPlayerCharacter::BeginPrimaryAttackFacing(uint32 AttackInstanceId, const FVector& WorldLocation)
+void AUmbraPlayerCharacter::BeginPrimaryAttackFacing(uint32 AttackInstanceId, const FVector& WorldLocation, float WindupSeconds)
 {
 	if (bIsDead || AttackInstanceId == 0)
 	{
@@ -353,7 +395,9 @@ void AUmbraPlayerCharacter::BeginPrimaryAttackFacing(uint32 AttackInstanceId, co
 	FacingDirection.Z = 0.0f;
 	if (!FacingDirection.IsNearlyZero())
 	{
-		SetActorRotation(FRotator(0.0f, FacingDirection.Rotation().Yaw, 0.0f));
+        AttackTurnStartYaw=GetActorRotation().Yaw;AttackTurnTargetYaw=FacingDirection.Rotation().Yaw;AttackTurnElapsed=0.f;
+        AttackTurnDuration=FMath::Min(FMath::Max(0.f,PrimaryAttackTurnDuration),FMath::Max(0.f,WindupSeconds*.5f));
+        if(AttackTurnDuration<=SMALL_NUMBER)SetActorRotation(FRotator(0.0f,AttackTurnTargetYaw,0.0f));
 	}
 }
 
@@ -365,6 +409,7 @@ void AUmbraPlayerCharacter::EndPrimaryAttackFacing(uint32 AttackInstanceId)
 	}
 
 	PrimaryAttackFacingInstanceId = 0;
+    AttackTurnDuration=0.f;
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
@@ -411,6 +456,7 @@ void AUmbraPlayerCharacter::FinishSpawnAnimation()
 void AUmbraPlayerCharacter::AbilityInputTagPressed(FGameplayTag InputTag)
 {
 	if (bIsDead) return;
+	if (const auto* PC=Cast<AUmbraPlayerController>(GetController());PC && PC->IsCharacterMenuOpen())return;
 	if (auto* PC = Cast<AUmbraPlayerController>(GetController()); PC && PC->SkillTargeting
 		&& PC->SkillTargeting->HandleSkillInput(InputTag)) return;
 	if (const AUmbraPlayerController* PlayerController = Cast<AUmbraPlayerController>(GetController());
@@ -420,6 +466,17 @@ void AUmbraPlayerCharacter::AbilityInputTagPressed(FGameplayTag InputTag)
 	}
 	if (UUmbraAbilitySystemComponent* AbilitySystemComponent = Cast<UUmbraAbilitySystemComponent>(GetAbilitySystemComponent()))
 	{
+		if (InputTag == UmbraGameplayTags::Input_BlinkDash)
+        {
+            FVector Aim=GetVelocity().GetSafeNormal2D();FHitResult Hit;
+            if(auto* PC=Cast<AUmbraPlayerController>(GetController());PC && PC->IsLocalController())
+            {
+                if(Aim.IsNearlyZero() && PC->GetCursorGroundHit(Hit))Aim=(Hit.ImpactPoint-GetActorLocation()).GetSafeNormal2D();
+                if(Aim.IsNearlyZero())Aim=GetActorForwardVector().GetSafeNormal2D();
+                AbilitySystemComponent->ServerReceiveSkillAim(Aim);
+                PC->CancelAutoMove();
+            }
+        }
 		if (InputTag == UmbraGameplayTags::Input_Skill_Seven)
 		{
 			FHitResult Hit;
@@ -526,6 +583,9 @@ void AUmbraPlayerCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AUmbraPlayerCharacter, bIsDead);
+    DOREPLIFETIME(AUmbraPlayerCharacter, bMobileCastFacing);
+    DOREPLIFETIME(AUmbraPlayerCharacter, MobileCastFacingPoint);
+    DOREPLIFETIME(AUmbraPlayerCharacter, MobileCastFacingActor);
 }
 
 void AUmbraPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -533,4 +593,60 @@ void AUmbraPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	if (BoundHealthASC.IsValid())
 		BoundHealthASC->GetGameplayAttributeValueChangeDelegate(UUmbraAttributeSet::GetHealthAttribute()).Remove(HealthChangedHandle);
 	Super::EndPlay(EndPlayReason);
+}
+
+float AUmbraPlayerCharacter::GetCastMovementDirection() const
+{
+    const FVector Local = FRotator(0,GetActorRotation().Yaw,0).UnrotateVector(GetVelocity());
+    return Local.SizeSquared2D()>1.f ? FMath::RadiansToDegrees(FMath::Atan2(Local.Y,Local.X)) : 0.f;
+}
+float AUmbraPlayerCharacter::GetCastMovementPlayRate() const
+{
+    float Reference=LocomotionAnimationReferenceSpeed;
+    if (IsCoreBowPresentation() && BowLocomotionReferenceSpeeds.GetMin()>1.f)
+    {
+        const float Angle=FMath::Abs(GetCastMovementDirection());
+        Reference=Angle<=90.f ? FMath::Lerp(BowLocomotionReferenceSpeeds.X,BowLocomotionReferenceSpeeds.Y,Angle/90.f)
+            : FMath::Lerp(BowLocomotionReferenceSpeeds.Y,BowLocomotionReferenceSpeeds.Z,(Angle-90.f)/90.f);
+    }
+    return FMath::Clamp(GetVelocity().Size2D()/FMath::Max(1.f,Reference),.1f,3.f);
+}
+bool AUmbraPlayerCharacter::UseDirectionalCastLocomotion() const
+{
+    const auto* ASC = GetAbilitySystemComponent();
+    return ASC && ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_MobileCasting)
+        && GetCharacterMovement()->IsMovingOnGround() && GetVelocity().SizeSquared2D()>25.f;
+}
+
+bool AUmbraPlayerCharacter::IsCoreBowPresentation() const
+{
+    const auto* Anim=GetMesh()->GetAnimInstance();
+    const auto* Montage=Anim ? Anim->GetCurrentActiveMontage() : nullptr;
+    return Montage && Montage->GetPathName().StartsWith(TEXT("/Game/Skills/Rogue/"))
+        && Montage->GetName().EndsWith(TEXT("_Mobile"));
+}
+bool AUmbraPlayerCharacter::IsMobileWavePresentation() const
+{
+    const auto* ASC=GetAbilitySystemComponent();
+    if (ASC) for (const auto& Spec:ASC->GetActivatableAbilities())
+        if (const auto* D=Cast<UUmbraSweepDefinition>(Spec.SourceObject.Get()); Spec.IsActive() && D && D->bScaleCastWithAttackSpeed && D->IsMobilePrimarySkill()) return true;
+    const auto* PC=Cast<AUmbraPlayerController>(GetController());
+    return !bIsDead && GetWorld()->GetTimeSeconds()<WaveReadyUntil && PC && PC->SkillTargeting && PC->SkillTargeting->IsMobilePrimaryMode();
+}
+
+void AUmbraPlayerCharacter::BeginMobileCastFacing(const FVector& Point, AActor* Target)
+{
+    if (!HasAuthority() || Point.ContainsNaN()) return;
+    MobileCastFacingPoint=Point; MobileCastFacingActor=Target; bMobileCastFacing=true; ForceNetUpdate();
+}
+void AUmbraPlayerCharacter::EndMobileCastFacing()
+{
+    if (!HasAuthority()) return;
+    bMobileCastFacing=false; MobileCastFacingActor=nullptr; ForceNetUpdate();
+}
+
+float AUmbraPlayerCharacter::GetPrimaryAttackRange() const
+{
+    const auto* PC=Cast<AUmbraPlayerController>(GetController());
+    return PC && PC->SkillTargeting && PC->SkillTargeting->IsWaveAttackMode() ? PC->SkillTargeting->GetWaveAttackRange() : PrimaryAttackRange;
 }

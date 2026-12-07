@@ -1,0 +1,74 @@
+"""Actual slot-3 compound footprint, damage boundaries, rotation, deduplication and cancel; no saves."""
+import unreal as u,time,json,traceback,math
+from pathlib import Path
+out=Path(u.Paths.project_saved_dir()).resolve()/'GroundCrackShape';out.mkdir(exist_ok=True)
+lib=u.UmbraSkillEditorLibrary;level=u.get_editor_subsystem(u.LevelEditorSubsystem);editor=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+prev=u.UmbraEquipmentNetworkTestLibrary.configure_play_settings(0,1,True)
+state={'stage':'start','checks':[],'cases':[]};began=time.monotonic();stamp=0;world=player=target=aim=None;start=None;cd=0;case=None
+D=u.load_asset('/Game/Skills/Greystone/DA_LeapSlam');BP=u.load_asset('/Game/Asset/Barbar/Blueprints/BP_BarBar_Skill_GroundCrack')
+cases=[('crater_center',0,0,True,0),('crater_rear_in',-149,0,True,0),('crater_rear_out',-151,0,False,0),('crack_corner_in',899,127,True,0),('crack_end_out',901,0,False,0),('crack_side_in',600,127,True,0),('crack_side_out',600,129,False,0),('overlap',75,0,True,0),('rotated_crack',899,127,True,90),('leap_near',0,0,True,0),('leap_far',0,0,True,0),('leap_zero',0,0,True,0),('cancel',0,0,False,0)]
+u.EditorPythonScripting.set_keep_python_script_alive(True)
+def check(ok,label):
+ assert ok,label
+ state['checks'].append(label)
+def now():return u.GameplayStatics.get_time_seconds(world)
+def stage(name):
+ global stamp
+ state['stage']=name;stamp=now()
+def mouse(name):
+ k=u.Key();k.import_text(name);check(lib.inject_target_pointer(player,k,True),'pointer '+name);lib.inject_target_pointer(player,k,False)
+def vec(v):return [v.x,v.y,v.z]
+def finish(error=''):
+ state.update(result='failed' if error else 'passed',error=error)
+ if aim:aim.set_component_tick_enabled(True)
+ if world:u.SystemLibrary.execute_console_command(world,'umbra.Skills.IgnoreCooldowns '+str(cd))
+ if level.is_in_play_in_editor():level.editor_request_end_play()
+ u.UmbraEquipmentNetworkTestLibrary.configure_play_settings(*prev)
+ (out/'pie.json').write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding='utf8');u.unregister_slate_post_tick_callback(callback);u.EditorPythonScripting.set_keep_python_script_alive(False);u.SystemLibrary.quit_editor()
+def tick(dt):
+ global world,player,target,aim,start,case,cd
+ try:
+  assert time.monotonic()-began<240,'timeout '+state['stage']
+  if state['stage']=='start':level.editor_request_begin_play();state['stage']='wait';return
+  if state['stage']=='wait' and level.is_in_play_in_editor() and time.monotonic()-began>8:
+   world=editor.get_game_world();player=u.GameplayStatics.get_player_character(world,0)
+   if not player:return
+   start=player.get_actor_location();aim=u.GameplayStatics.get_player_controller(world,0).get_component_by_class(u.UmbraSkillTargetingComponent)
+   arm=player.get_component_by_class(u.SpringArmComponent)
+   if arm:arm.target_arm_length=2200
+   cd=u.SystemLibrary.get_console_variable_int_value('umbra.Skills.IgnoreCooldowns');u.SystemLibrary.execute_console_command(world,'umbra.Skills.IgnoreCooldowns 1')
+   check(D.leap_ground_crack and D.resource_cost==0,'saved composite and zero cost');stage('next');return
+  if state['stage']=='next':
+   if not cases:
+    a=next(c['damage'] for c in state['cases'] if c['name']=='crater_center');b=next(c['damage'] for c in state['cases'] if c['name']=='overlap');check(a>0 and abs(a-b)<.01,'overlap damages only once');finish();return
+   for actor in u.GameplayStatics.get_all_actors_of_class(world,BP.generated_class()):actor.destroy_actor()
+   player.set_actor_location(start,False,True);target=lib.prepare_skill_test(world);player.set_actor_rotation(u.Rotator(0,0,0),True);lib.set_skill_test_attribute(player,'Resource',0.)
+   name,x,y,hit,yaw=cases.pop(0);rad=math.radians(yaw);f=u.Vector(math.cos(rad),math.sin(rad),0);r=u.Vector(-f.y,f.x,0)
+   case=dict(name=name,expected_hit=hit,forward=vec(f),right=vec(r),local_target=[x,y],fx_seen=False);state['cases'].append(case)
+   distance=100 if name=='leap_near' else (450 if name=='leap_far' else (0 if name=='leap_zero' else 350));case['request']=vec(start+f*distance+u.Vector(0,0,-96));check(lib.inject_skill_test_input(player,2),name+' input');stage('aim');return
+  t=now()-stamp
+  if state['stage']=='aim' and t>.25:
+   aim.set_component_tick_enabled(False);check(aim.update_target_location(u.Vector(*case['request'])),'valid landing');ground=aim.aim_location;f=u.Vector(*case['forward']);r=u.Vector(*case['right']);center=ground+f*D.leap_contact_offset.x+r*D.leap_contact_offset.y;case['center']=vec(center)
+   target.set_actor_location(center+f*case['local_target'][0]+r*case['local_target'][1]+u.Vector(0,0,start.z-ground.z),False,True)
+   decals=[]
+   for a in u.GameplayStatics.get_all_actors_of_class(world,u.Actor):
+    for d in a.get_components_by_class(u.DecalComponent):
+     m=d.get_decal_material()
+     if isinstance(m,u.MaterialInstanceDynamic) and m.get_editor_property('parent')==D.leap_impact_indicator_material:decals.append(d)
+   check(len(decals)==1,'one composite preview');decal=decals[0];m=decal.get_decal_material();p=m.get_vector_parameter_value('ShapeOrigin')
+   check(math.hypot(p.r-center.x,p.g-center.y)<.1,'preview center uses sword contact');check(m.get_scalar_parameter_value('Radius')==D.radius,'preview radius matches rule');check(m.get_scalar_parameter_value('Length')==D.leap_crack_length,'preview length matches rule');check(m.get_scalar_parameter_value('HalfWidth')==D.leap_crack_half_width,'preview width matches rule')
+   if case['name']=='crater_center':u.SystemLibrary.execute_console_command(world,'Shot SHOWUI filename="'+(out/'preview.png').as_posix()+'" -nosuffix')
+   stage('confirm');return
+  if state['stage']=='confirm' and t>.4:
+   mouse('RightMouseButton' if case['name']=='cancel' else 'LeftMouseButton');check(not aim.is_targeting(),'confirmation/cancel closes preview');stage('flight');return
+  if state['stage']=='flight':
+   actors=u.GameplayStatics.get_all_actors_of_class(world,BP.generated_class())
+   if actors and not case['fx_seen']:
+    check(len(actors)==1,'one effect');p=actors[0].get_actor_location();c=u.Vector(*case['center']);check((p-c).length()<1,'actual VFX matches preview center');case['fx_seen']=True;case['impact_time']=t;case['effect']=vec(p);socket=player.mesh.get_socket_location('FX_Sword_Top');case['sword_error_xy']=math.hypot(socket.x-p.x,socket.y-p.y);check(case['sword_error_xy']<60,'calibrated contact stays at sword')
+   if case['name']=='crater_center' and case['fx_seen'] and t-case['impact_time']>1.2 and not case.get('shot'):
+    u.SystemLibrary.execute_console_command(world,'Shot SHOWUI filename="'+(out/'impact.png').as_posix()+'" -nosuffix');case['shot']=True
+   if t<3.5:return
+   hp=lib.read_test_attribute(target,'Health');case['damage']=10000-hp
+   check((hp<10000)==case['expected_hit'],case['name']+' damage boundary');check(case['fx_seen']==(case['name']!='cancel'),case['name']+' effect presence');check(lib.read_test_attribute(player,'Resource')==0,'zero resource');case['result']='passed';stage('next')
+ except Exception:finish(traceback.format_exc())
+callback=u.register_slate_post_tick_callback(tick)

@@ -8,13 +8,26 @@ FText UmbraItemClassification::CategoryName(EUmbraItemCategory Category)
 	switch (Category)
 	{
 	case EUmbraItemCategory::Weapon: return LOCTEXT("Weapon", "武器");
-	case EUmbraItemCategory::Armor: return LOCTEXT("Armor", "防具");
-	case EUmbraItemCategory::Accessory: return LOCTEXT("Accessory", "遗物");
-	case EUmbraItemCategory::Consumable: return LOCTEXT("Consumable", "消耗品");
+	case EUmbraItemCategory::Armor: return LOCTEXT("Armor", "装备");
+	case EUmbraItemCategory::Accessory: return LOCTEXT("Accessory", "饰品");
+	case EUmbraItemCategory::Consumable:
+	case EUmbraItemCategory::Currency:
+	case EUmbraItemCategory::Misc: return LOCTEXT("Misc", "其他");
 	case EUmbraItemCategory::Material: return LOCTEXT("Material", "材料");
-	case EUmbraItemCategory::Misc: return LOCTEXT("Misc", "杂项");
 	default: return LOCTEXT("Unknown", "物品");
 	}
+}
+
+EUmbraItemCategory UmbraItemClassification::DisplayCategory(const UUmbraItemDefinition& Item)
+{
+    if (Item.ItemCategory == EUmbraItemCategory::Currency || Item.ItemCategory == EUmbraItemCategory::Consumable || Item.ItemCategory == EUmbraItemCategory::Misc) return EUmbraItemCategory::Misc;
+    if (Item.ItemCategory == EUmbraItemCategory::Material) return EUmbraItemCategory::Material;
+    if (Item.ItemCategory == EUmbraItemCategory::Accessory) return EUmbraItemCategory::Accessory;
+    if (Item.ItemCategory == EUmbraItemCategory::Weapon || (Item.ItemCategory == EUmbraItemCategory::Unknown && Item.Weapon)) return EUmbraItemCategory::Weapon;
+    if (Item.AllowedSlots.Contains(EUmbraEquipmentSlot::MainHand) || Item.AllowedSlots.Contains(EUmbraEquipmentSlot::OffHand)) return EUmbraItemCategory::Weapon;
+    if (Item.AllowedSlots.ContainsByPredicate([](EUmbraEquipmentSlot S) { return IsUmbraRelicSlot(S); })) return EUmbraItemCategory::Accessory;
+    if (!Item.AllowedSlots.IsEmpty()) return EUmbraItemCategory::Armor;
+    return Item.ItemCategory == EUmbraItemCategory::Armor ? EUmbraItemCategory::Armor : EUmbraItemCategory::Misc;
 }
 
 FText UmbraItemClassification::WeaponTypeName(EUmbraWeaponType Type)
@@ -22,13 +35,13 @@ FText UmbraItemClassification::WeaponTypeName(EUmbraWeaponType Type)
 	switch (Type)
 	{
 	case EUmbraWeaponType::OneHandedSword: return LOCTEXT("OneHandedSword", "单手剑");
-	case EUmbraWeaponType::TwoHandedSword: return LOCTEXT("TwoHandedSword", "双手剑");
+	case EUmbraWeaponType::TwoHandedSword: return LOCTEXT("TwoHandedSword", "重剑");
 	case EUmbraWeaponType::Dagger: return LOCTEXT("Dagger", "匕首");
 	case EUmbraWeaponType::Rapier: return LOCTEXT("Rapier", "刺剑");
 	case EUmbraWeaponType::OneHandedAxe: return LOCTEXT("OneHandedAxe", "单手斧");
-	case EUmbraWeaponType::TwoHandedAxe: return LOCTEXT("TwoHandedAxe", "双手斧");
+	case EUmbraWeaponType::TwoHandedAxe: return LOCTEXT("TwoHandedAxe", "重斧");
 	case EUmbraWeaponType::OneHandedMace: return LOCTEXT("OneHandedMace", "单手锤");
-	case EUmbraWeaponType::TwoHandedMace: return LOCTEXT("TwoHandedMace", "双手锤");
+	case EUmbraWeaponType::TwoHandedMace: return LOCTEXT("TwoHandedMace", "重锤");
 	case EUmbraWeaponType::Spear: return LOCTEXT("Spear", "长枪");
 	case EUmbraWeaponType::Halberd: return LOCTEXT("Halberd", "长戟");
 	case EUmbraWeaponType::Staff: return LOCTEXT("Staff", "法杖");
@@ -65,7 +78,7 @@ FText UmbraItemClassification::WeaponTypeName(EUmbraWeaponType Type)
 FText UmbraItemClassification::Describe(const UUmbraItemDefinition& Item, TArray<FText>& Warnings)
 {
 	Warnings.Reset();
-	const bool bValidCategory = uint8(Item.ItemCategory) <= uint8(EUmbraItemCategory::Misc);
+	const bool bValidCategory = uint8(Item.ItemCategory) <= uint8(EUmbraItemCategory::Currency);
 	const bool bValidType = uint8(Item.WeaponType) <= uint8(EUmbraWeaponType::BeastClaw);
 	const bool bUnknown = !bValidCategory || Item.ItemCategory == EUmbraItemCategory::Unknown;
 	const bool bProfile = IsValid(Item.Weapon);
@@ -77,10 +90,16 @@ FText UmbraItemClassification::Describe(const UUmbraItemDefinition& Item, TArray
 		Warnings.Add(LOCTEXT("WrongWeaponType", "非武器分类配置了具体WeaponType；忽略具体武器标题，请核对资产分类。"));
 	if (bProfile && !bUnknown && !bWeaponCategory)
 		Warnings.Add(LOCTEXT("ConflictingProfile", "非武器分类配置了WeaponProfile；分类仅展示，不改变现有装备或伤害规则。"));
-	if (bSpecific && (bWeaponCategory || (bUnknown && bProfile))) return WeaponTypeName(Item.WeaponType);
-	if (!bUnknown) return CategoryName(Item.ItemCategory);
-	return bProfile ? CategoryName(EUmbraItemCategory::Weapon)
-		: !Item.AllowedSlots.IsEmpty() ? LOCTEXT("Equipment", "装备") : CategoryName(EUmbraItemCategory::Unknown);
+	const auto Group = DisplayCategory(Item);
+	if (Group == EUmbraItemCategory::Armor)
+	{
+		if (Item.EquipmentTemplate == TEXT("Light")) return LOCTEXT("LightArmor", "装备 · 轻甲");
+		if (Item.EquipmentTemplate == TEXT("Medium")) return LOCTEXT("MediumArmor", "装备 · 中甲");
+		if (Item.EquipmentTemplate == TEXT("Heavy")) return LOCTEXT("HeavyArmor", "装备 · 重甲");
+	}
+	if (bSpecific && Group == EUmbraItemCategory::Weapon)
+		return FText::Format(LOCTEXT("WeaponCategoryType", "{0} · {1}"), CategoryName(Group), WeaponTypeName(Item.WeaponType));
+	return CategoryName(Group);
 }
 
 #undef LOCTEXT_NAMESPACE

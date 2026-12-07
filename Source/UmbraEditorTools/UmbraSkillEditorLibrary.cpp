@@ -21,9 +21,16 @@ bool UUmbraSkillEditorLibrary::InjectTargetPointer(AActor* Player,FKey Key,bool 
     auto* Pawn=Cast<APawn>(Player);
     auto* PC=Pawn ? Cast<AUmbraPlayerController>(Pawn->GetController()) : nullptr;
     if (!PC || PC->GetWorld()->WorldType!=EWorldType::PIE) return false;
-    FInputKeyEventArgs Args;
-    Args.Key=Key; Args.Event=bPressed ? IE_Pressed : IE_Released;
+    const FInputKeyEventArgs Args = FInputKeyEventArgs::CreateSimulated(
+        Key, bPressed ? IE_Pressed : IE_Released, bPressed ? 1.f : 0.f);
     return PC->InputKey(Args);
+}
+bool UUmbraSkillEditorLibrary::InjectCameraMouseDelta(AActor* Player, float DeltaX)
+{
+    auto* Pawn = Cast<APawn>(Player);
+    auto* PC = Pawn ? Cast<AUmbraPlayerController>(Pawn->GetController()) : nullptr;
+    if (!PC || PC->GetWorld()->WorldType != EWorldType::PIE || !FMath::IsFinite(DeltaX)) return false;
+    return PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseX, IE_Axis, DeltaX, 1));
 }
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
@@ -343,7 +350,7 @@ bool UUmbraSkillEditorLibrary::AdoptActionbarTemplates()
 
 FString UUmbraSkillEditorLibrary::DescribeTemplateBehavior(UObject* Asset)
 {
-    auto* BP = Cast<UWidgetBlueprint>(Asset);
+    auto* BP = Cast<UBlueprint>(Asset);
     if (!BP) return FString();
     FString Result;
     const auto Properties = [&Result](UObject* Object)
@@ -357,7 +364,8 @@ FString UUmbraSkillEditorLibrary::DescribeTemplateBehavior(UObject* Asset)
         }
     };
     Properties(BP->GeneratedClass->GetDefaultObject());
-    BP->WidgetTree->ForEachWidget([&](UWidget* Widget) { if (Cast<UUserWidget>(Widget)) Properties(Widget); });
+    if (auto* WidgetBP = Cast<UWidgetBlueprint>(BP))
+        WidgetBP->WidgetTree->ForEachWidget([&](UWidget* Widget) { if (Cast<UUserWidget>(Widget)) Properties(Widget); });
     TArray<UEdGraph*> Graphs;
     BP->GetAllGraphs(Graphs);
     for (UEdGraph* Graph : Graphs)
@@ -504,8 +512,19 @@ float UUmbraSkillEditorLibrary::ReadTestAttribute(AActor* Actor,FName Attribute)
 {
     auto* ASC=UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Actor);
     if (!ASC) return -1.f;
+    if (Attribute==TEXT("Strength")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetStrengthAttribute());
+    if (Attribute==TEXT("Dexterity")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetDexterityAttribute());
+    if (Attribute==TEXT("Intelligence")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetIntelligenceAttribute());
+    if (Attribute==TEXT("Faith")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetFaithAttribute());
+    if (Attribute==TEXT("MoveSpeed")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetMoveSpeedAttribute());
     if (Attribute==TEXT("Resource")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetResourceAttribute());
+    if (Attribute==TEXT("Toughness")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetToughnessAttribute());
+    if (Attribute==TEXT("MaxToughness")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetMaxToughnessAttribute());
+    if (Attribute==TEXT("ToughnessLayerSize")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetToughnessLayerSizeAttribute());
+    if (Attribute==TEXT("Shield")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute());
     if (Attribute==TEXT("Health")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute());
+    if (Attribute==TEXT("AttackSpeed")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetAttackSpeedAttribute());
+    if (Attribute==TEXT("FireResistance")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetFireResistanceAttribute());
     if (Attribute==TEXT("Armor")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetArmorAttribute());
     if (Attribute==TEXT("CriticalChance")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetCriticalChanceAttribute());
     if (Attribute==TEXT("SlashingResistance")) return ASC->GetNumericAttribute(UUmbraAttributeSet::GetSlashingResistanceAttribute());
@@ -555,9 +574,31 @@ bool UUmbraSkillEditorLibrary::SetSkillTestAttribute(AActor* Actor, FName Attrib
     if (!ASC) return false;
     FGameplayAttribute Target;
     if (Attribute == TEXT("Health")) Target = UUmbraAttributeSet::GetHealthAttribute();
+    else if (Attribute == TEXT("Toughness")) Target = UUmbraAttributeSet::GetToughnessAttribute();
+    else if (Attribute == TEXT("MaxToughness")) Target = UUmbraAttributeSet::GetMaxToughnessAttribute();
+    else if (Attribute == TEXT("ToughnessLayerSize")) Target = UUmbraAttributeSet::GetToughnessLayerSizeAttribute();
     else if (Attribute == TEXT("HealthRegen")) Target = UUmbraAttributeSet::GetHealthRegenAttribute();
+    else if (Attribute == TEXT("ResourceRegen")) Target = UUmbraAttributeSet::GetResourceRegenAttribute();
+      else if (Attribute == TEXT("AttackSpeed")) Target = UUmbraAttributeSet::GetAttackSpeedAttribute();
+      else if (Attribute == TEXT("Armor")) Target = UUmbraAttributeSet::GetArmorAttribute();
+      else if (Attribute == TEXT("MagicResistance")) Target = UUmbraAttributeSet::GetMagicResistanceAttribute();
+      else if (Attribute == TEXT("SlashingResistance")) Target = UUmbraAttributeSet::GetSlashingResistanceAttribute();
+      else if (Attribute == TEXT("BluntResistance")) Target = UUmbraAttributeSet::GetBluntResistanceAttribute();
+      else if (Attribute == TEXT("PiercingResistance")) Target = UUmbraAttributeSet::GetPiercingResistanceAttribute();
+      else if (Attribute == TEXT("Shield")) Target = UUmbraAttributeSet::GetShieldAttribute();
+    else if (Attribute == TEXT("AbilityHaste")) Target = UUmbraAttributeSet::GetAbilityHasteAttribute();
+    else if (Attribute == TEXT("Thorn")) Target = UUmbraAttributeSet::GetThornAttribute();
+    else if (Attribute == TEXT("DodgeChance")) Target = UUmbraAttributeSet::GetDodgeChanceAttribute();
+    else if (Attribute == TEXT("BlockChance")) Target = UUmbraAttributeSet::GetBlockChanceAttribute();
+    else if (Attribute == TEXT("BlockReduction")) Target = UUmbraAttributeSet::GetBlockReductionAttribute();
+    else if (Attribute == TEXT("ShieldStrength")) Target = UUmbraAttributeSet::GetShieldStrengthAttribute();
+    else if (Attribute == TEXT("HealingBonus")) Target = UUmbraAttributeSet::GetHealingBonusAttribute();
+    else if (Attribute == TEXT("ShieldGeneration")) Target = UUmbraAttributeSet::GetShieldGenerationAttribute();
+    else if (Attribute == TEXT("LuckyHitChance")) Target = UUmbraAttributeSet::GetLuckyHitChanceAttribute();
+
     else if (Attribute == TEXT("Resource")) Target = UUmbraAttributeSet::GetResourceAttribute();
     else if (Attribute == TEXT("CriticalChance")) Target = UUmbraAttributeSet::GetCriticalChanceAttribute();
+    else if (Attribute == TEXT("MoveSpeed")) Target = UUmbraAttributeSet::GetMoveSpeedAttribute();
     else return false;
     ASC->SetNumericAttributeBase(Target, Value);
     return true;
@@ -890,4 +931,790 @@ int32 UUmbraSkillEditorLibrary::CountStormHitParticlesNear(AActor* Actor, UParti
             && FVector::DistSquared(It->GetComponentLocation(),Actor->GetActorLocation()) <= FMath::Square(Radius))
             Count+=It->GetNumActiveParticles();
     return Count;
+}
+
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Rendering/SkeletalMeshRenderData.h"
+#include "Rendering/SkeletalMeshLODRenderData.h"
+#include "Rendering/SkinWeightVertexBuffer.h"
+#include "StaticMeshAttributes.h"
+#include "MeshDescription.h"
+bool UUmbraSkillEditorLibrary::ConfigureOrbitSummon(UAnimMontage* Montage, UAnimSequence* Animation)
+{
+    if (!SetSkillMontageSequence(Montage,Animation,1)) return false;
+    Montage->CompositeSections.Reset(); Montage->AddAnimCompositeSection(TEXT("Summon"),0.f);
+    Montage->MarkPackageDirty(); return true;
+}
+FString UUmbraSkillEditorLibrary::ExtractOrbitSword(USkeletalMesh* Source, UStaticMesh* Destination)
+{
+    if (!Source || !Destination || !Source->GetResourceForRendering()) return TEXT("Missing mesh");
+    const auto& Ref=Source->GetRefSkeleton();
+    FString Bones; int32 Weapon=INDEX_NONE;
+    for (int32 I=0;I<Ref.GetNum();++I)
+    {
+        const FString Name=Ref.GetBoneName(I).ToString();
+        if (Name.Contains(TEXT("weapon")) || Name.Contains(TEXT("sword"))) Bones+=Name+TEXT(" ");
+        if (Name==TEXT("weapon_r") || Name==TEXT("sword") || Name==TEXT("sword_bottom")) Weapon=I;
+    }
+    if (Weapon==INDEX_NONE) return TEXT("No sword bone: ")+Bones;
+    const auto& LOD=Source->GetResourceForRendering()->LODRenderData[0];
+    const auto* Weights=LOD.GetSkinWeightVertexBuffer();
+    const auto* Indices=LOD.MultiSizeIndexContainer.GetIndexBuffer();
+    FMeshDescription Description; FStaticMeshAttributes Attributes(Description); Attributes.Register();
+    auto Positions=Attributes.GetVertexPositions(); auto Normals=Attributes.GetVertexInstanceNormals();
+    auto Tangents=Attributes.GetVertexInstanceTangents(); auto Signs=Attributes.GetVertexInstanceBinormalSigns();
+    auto UVs=Attributes.GetVertexInstanceUVs(); UVs.SetNumChannels(1);
+    auto Colors=Attributes.GetVertexInstanceColors();
+    Destination->GetStaticMaterials().Reset();
+    for (const auto& M : Source->GetMaterials()) Destination->GetStaticMaterials().Add(FStaticMaterial(M.MaterialInterface,M.MaterialSlotName));
+    FBox Bounds(ForceInit); int32 Triangles=0;
+    for (const auto& Section : LOD.RenderSections)
+    {
+        FPolygonGroupID Group=Description.CreatePolygonGroup();
+        Attributes.GetPolygonGroupMaterialSlotNames()[Group]=Source->GetMaterials()[Section.MaterialIndex].MaterialSlotName;
+        auto IsSword=[&](uint32 Vertex)
+        {
+            uint32 SwordWeight=0,Total=0;
+            for (uint32 I=0;I<Weights->GetMaxBoneInfluences();++I)
+            {
+                const uint32 W=Weights->GetBoneWeight(Vertex,I); Total+=W;
+                const int32 LocalBone=Weights->GetBoneIndex(Vertex,I);
+                if (Section.BoneMap.IsValidIndex(LocalBone))
+                {
+                    const int32 Bone=Section.BoneMap[LocalBone];
+                    if (Bone==Weapon || Ref.BoneIsChildOf(Bone,Weapon) || Ref.GetBoneName(Bone).ToString().StartsWith(TEXT("sword_"))) SwordWeight+=W;
+                }
+            }
+            return Total>0 && SwordWeight> Total*.9f;
+        };
+        for (uint32 T=0;T<Section.NumTriangles;++T)
+        {
+            uint32 V[3]; for(int32 C=0;C<3;++C) V[C]=Indices->Get(Section.BaseIndex+T*3+C);
+            if (!IsSword(V[0]) || !IsSword(V[1]) || !IsSword(V[2])) continue;
+            TArray<FVertexInstanceID> Corners;
+            for (int32 C=0;C<3;++C)
+            {
+                const FVertexID Vertex=Description.CreateVertex();
+                const FVector3f P=LOD.StaticVertexBuffers.PositionVertexBuffer.VertexPosition(V[C]);
+                Positions[Vertex]=P; Bounds+=FVector(P);
+                const auto Instance=Description.CreateVertexInstance(Vertex); Corners.Add(Instance);
+                Normals[Instance]=LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentZ(V[C]);
+                Tangents[Instance]=LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentX(V[C]); Signs[Instance]=1.f;
+                UVs.Set(Instance,0,LOD.StaticVertexBuffers.StaticMeshVertexBuffer.GetVertexUV(V[C],0)); Colors[Instance]=FVector4f(1,1,1,1);
+            }
+            Description.CreatePolygon(Group,Corners); ++Triangles;
+        }
+    }
+    if (!Triangles) return TEXT("No sword triangles: ")+Bones;
+    for (const auto Vertex : Description.Vertices().GetElementIDs()) Positions[Vertex]-=FVector3f(Bounds.GetCenter());
+    UStaticMesh::FBuildMeshDescriptionsParams Params; Params.bBuildSimpleCollision=false; Params.bFastBuild=false;
+    if (!Destination->BuildFromMeshDescriptions({&Description},Params)) return TEXT("Static mesh build failed");
+    Destination->MarkPackageDirty();
+    return FString::Printf(TEXT("OK bone=%s triangles=%d bounds=%s"),*Ref.GetBoneName(Weapon).ToString(),Triangles,*Bounds.GetSize().ToString());
+}
+
+FString UUmbraSkillEditorLibrary::ExtractFocusSword(USkeletalMesh* Source, UStaticMesh* Destination)
+{
+    if (!Source || !Destination || !Source->GetResourceForRendering()) return TEXT("Missing mesh");
+    const auto& Ref=Source->GetRefSkeleton();
+    FString Bones; int32 Weapon=INDEX_NONE;
+    for (int32 I=0;I<Ref.GetNum();++I)
+    {
+        const FString Name=Ref.GetBoneName(I).ToString();
+        if (Name.Contains(TEXT("weapon")) || Name.Contains(TEXT("sword"))) Bones+=Name+TEXT(" ");
+        if (Name==TEXT("weapon_r") || Name==TEXT("sword") || Name==TEXT("sword_bottom")) Weapon=I;
+    }
+    if (Weapon==INDEX_NONE) return TEXT("No sword bone: ")+Bones;
+    const auto& LOD=Source->GetResourceForRendering()->LODRenderData[0];
+    const auto* Weights=LOD.GetSkinWeightVertexBuffer();
+    const auto* Indices=LOD.MultiSizeIndexContainer.GetIndexBuffer();
+    FMeshDescription Description; FStaticMeshAttributes Attributes(Description); Attributes.Register();
+    auto Positions=Attributes.GetVertexPositions(); auto Normals=Attributes.GetVertexInstanceNormals();
+    auto Tangents=Attributes.GetVertexInstanceTangents(); auto Signs=Attributes.GetVertexInstanceBinormalSigns();
+    auto UVs=Attributes.GetVertexInstanceUVs(); UVs.SetNumChannels(1);
+    auto Colors=Attributes.GetVertexInstanceColors();
+    Destination->GetStaticMaterials().Reset();
+    for (const auto& M : Source->GetMaterials()) Destination->GetStaticMaterials().Add(FStaticMaterial(M.MaterialInterface,M.MaterialSlotName));
+    FBox Bounds(ForceInit); int32 Triangles=0;
+    for (const auto& Section : LOD.RenderSections)
+    {
+        FPolygonGroupID Group=Description.CreatePolygonGroup();
+        Attributes.GetPolygonGroupMaterialSlotNames()[Group]=Source->GetMaterials()[Section.MaterialIndex].MaterialSlotName;
+        auto IsSword=[&](uint32 Vertex)
+        {
+            uint32 SwordWeight=0,Total=0;
+            for (uint32 I=0;I<Weights->GetMaxBoneInfluences();++I)
+            {
+                const uint32 W=Weights->GetBoneWeight(Vertex,I); Total+=W;
+                const int32 LocalBone=Weights->GetBoneIndex(Vertex,I);
+                if (Section.BoneMap.IsValidIndex(LocalBone))
+                {
+                    const int32 Bone=Section.BoneMap[LocalBone];
+                    if (Bone==Weapon || Ref.BoneIsChildOf(Bone,Weapon) || Ref.GetBoneName(Bone).ToString().StartsWith(TEXT("sword_"))) SwordWeight+=W;
+                }
+            }
+            return Total>0 && SwordWeight> Total*.9f;
+        };
+        for (uint32 T=0;T<Section.NumTriangles;++T)
+        {
+            uint32 V[3]; for(int32 C=0;C<3;++C) V[C]=Indices->Get(Section.BaseIndex+T*3+C);
+            if (!IsSword(V[0]) || !IsSword(V[1]) || !IsSword(V[2])) continue;
+            TArray<FVertexInstanceID> Corners;
+            for (int32 C=0;C<3;++C)
+            {
+                const FVertexID Vertex=Description.CreateVertex();
+                const FVector3f P=LOD.StaticVertexBuffers.PositionVertexBuffer.VertexPosition(V[C]);
+                Positions[Vertex]=P; Bounds+=FVector(P);
+                const auto Instance=Description.CreateVertexInstance(Vertex); Corners.Add(Instance);
+                Normals[Instance]=LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentZ(V[C]);
+                Tangents[Instance]=LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentX(V[C]); Signs[Instance]=1.f;
+                UVs.Set(Instance,0,LOD.StaticVertexBuffers.StaticMeshVertexBuffer.GetVertexUV(V[C],0)); Colors[Instance]=FVector4f(1,1,1,1);
+            }
+            Description.CreatePolygon(Group,Corners); ++Triangles;
+        }
+    }
+    if (!Triangles) return TEXT("No sword triangles: ")+Bones;
+    // Bake into the sword bone frame so the glow follows the held weapon exactly.
+    FTransform BoneReference = Ref.GetRefBonePose()[Weapon];
+    for (int32 Parent=Ref.GetParentIndex(Weapon); Parent!=INDEX_NONE; Parent=Ref.GetParentIndex(Parent))
+        BoneReference = BoneReference * Ref.GetRefBonePose()[Parent];
+    for (const auto Vertex : Description.Vertices().GetElementIDs())
+        Positions[Vertex]=FVector3f(BoneReference.InverseTransformPosition(FVector(Positions[Vertex])));
+    for (const auto Instance : Description.VertexInstances().GetElementIDs())
+    {
+        Normals[Instance]=FVector3f(BoneReference.InverseTransformVectorNoScale(FVector(Normals[Instance])));
+        Tangents[Instance]=FVector3f(BoneReference.InverseTransformVectorNoScale(FVector(Tangents[Instance])));
+    }
+    UStaticMesh::FBuildMeshDescriptionsParams Params; Params.bBuildSimpleCollision=false; Params.bFastBuild=false;
+    if (!Destination->BuildFromMeshDescriptions({&Description},Params)) return TEXT("Static mesh build failed");
+    Destination->MarkPackageDirty();
+    return FString::Printf(TEXT("OK bone=%s triangles=%d bounds=%s"),*Ref.GetBoneName(Weapon).ToString(),Triangles,*Bounds.GetSize().ToString());
+}
+
+#include "AbilitySystemBlueprintLibrary.h"
+bool UUmbraSkillEditorLibrary::SendSkillTestHit(AActor* Player)
+{
+    if (!Player || Player->GetWorld()->WorldType!=EWorldType::PIE) return false;
+    auto* ASC=UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Player);
+    const bool Protected=ASC && ASC->HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(TEXT("State.SuperArmor")));
+    FGameplayEventData Event;
+    const auto Tag=FGameplayTag::RequestGameplayTag(TEXT("Event.Combat.HitReceived"));
+    Event.EventTag=Tag; Event.Target=Player;
+    UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Player,Tag,Event);
+    return Protected;
+}
+
+#include "Components/AudioComponent.h"
+#include "NiagaraComponent.h"
+#include "NiagaraSystem.h"
+#include "NiagaraEmitter.h"
+#include "NiagaraScript.h"
+#include "NiagaraRendererProperties.h"
+#include "NiagaraMeshRendererProperties.h"
+#include "NiagaraRibbonRendererProperties.h"
+#include "NiagaraScript.h"
+
+bool UUmbraSkillEditorLibrary::ConfigureEzrealProjectile(UNiagaraSystem* System)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    FNiagaraVariable Speed(FNiagaraTypeDefinition::GetFloatDef(),TEXT("User.SlashVelocity"));
+    if (!System->GetExposedParameters().GetParameterData(Speed)) return false;
+    System->Modify(); const float Zero=0.f;
+    System->GetExposedParameters().SetParameterData(reinterpret_cast<const uint8*>(&Zero),Speed);
+    // Keep the original visual evolution, but let the replicated projectile own displacement.
+    for (auto& Handle : System->GetEmitterHandles()) if (auto* Data=Handle.GetEmitterData()) Data->bLocalSpace=true;
+    System->RequestCompile(false); System->WaitForCompilationComplete(); System->MarkPackageDirty(); return true;
+}
+
+bool UUmbraSkillEditorLibrary::ConfigureWaveRibbon(UNiagaraSystem* System, UMaterialInterface* TrailMaterial, UMaterialInterface* ArcMaterial)
+{
+    if (!System || !TrailMaterial || !ArcMaterial || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    System->Modify();
+    FNiagaraVariable Normal(FNiagaraTypeDefinition::GetVec3Def(),TEXT("User.WaveTrailNormal"));
+    // The cosmetic Actor is rolled 90 degrees: its local Y becomes world up.
+    Normal.SetValue(FVector3f(0,1,0));
+    System->GetExposedParameters().AddParameter(Normal,true);
+    System->GetExposedParameters().SetParameterData(Normal.GetData(),Normal);
+    bool bRibbon=false;
+    for (auto& Handle : System->GetEmitterHandles()) if (auto* Data=Handle.GetEmitterData())
+    {
+        if (Handle.GetName()==TEXT("Projectile"))
+            for (auto* Renderer : Data->GetRenderers()) if (auto* Mesh=Cast<UNiagaraMeshRendererProperties>(Renderer))
+            {
+                Mesh->Modify(); Mesh->bOverrideMaterials=true;
+                Mesh->OverrideMaterials.SetNum(1); Mesh->OverrideMaterials[0].ExplicitMat=ArcMaterial;
+                Mesh->PostEditChange();
+            }
+        if (Handle.GetName()!=TEXT("Trail_Small_Ground")) continue;
+        for (auto* Renderer : Data->GetRenderers()) if (auto* Ribbon=Cast<UNiagaraRibbonRendererProperties>(Renderer))
+        {
+            Ribbon->Modify(); Ribbon->FacingMode=ENiagaraRibbonFacingMode::Custom;
+            Ribbon->RibbonFacingBinding.SetValue(Normal.GetName(),Handle.GetInstance(),ENiagaraRendererSourceDataMode::Particles);
+            Ribbon->Material=TrailMaterial; Ribbon->PostEditChange(); bRibbon=true;
+        }
+        TArray<UNiagaraScript*> Scripts; Data->GetScripts(Scripts,false);
+        for (auto* Script : Scripts) if (Script)
+        {
+            TArray<FNiagaraVariable> Variables; Script->RapidIterationParameters.GetParameters(Variables);
+            for (const auto& V : Variables)
+            {
+                const FString Name=V.GetName().ToString();
+                if (Name.EndsWith(TEXT("SystemLocation.Offset")) && V.GetType()==FNiagaraTypeDefinition::GetVec3Def())
+                {
+                    const FVector3f Zero=FVector3f::ZeroVector;
+                    Script->Modify(); Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Zero),V);
+                }
+                if (Name.EndsWith(TEXT("CurlNoiseForce.Noise Strength")) && V.GetType()==FNiagaraTypeDefinition::GetFloatDef())
+                {
+                    const float Zero=0.f;
+                    Script->Modify(); Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Zero),V);
+                }
+            }
+        }
+    }
+    System->RequestCompile(false); System->WaitForCompilationComplete(); System->MarkPackageDirty(); return bRibbon;
+}
+
+FString UUmbraSkillEditorLibrary::TuneWaveTrail(UNiagaraSystem* System, FString ParameterSuffix, float Width)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return TEXT("Project copy required");
+    FString Result; int32 Changed=0;
+    for (auto& Handle : System->GetEmitterHandles())
+        if (Handle.GetName()==TEXT("Trail_Small_Ground"))
+            if (auto* Data=Handle.GetEmitterData())
+            {
+                Result+=FString::Printf(TEXT("LocalSpace=%d\n"),Data->bLocalSpace);
+                TArray<UNiagaraScript*> Scripts; Data->GetScripts(Scripts,false);
+                for (auto* Script : Scripts)
+                {
+                    if (!Script) continue;
+                    TArray<FNiagaraVariable> Variables; Script->RapidIterationParameters.GetParameters(Variables);
+                    for (const auto& Variable : Variables)
+                    {
+                        const FString Name=Variable.GetName().ToString();
+                        if (Variable.GetType()!=FNiagaraTypeDefinition::GetFloatDef()) continue;
+                        if (!ParameterSuffix.IsEmpty() && Name.EndsWith(ParameterSuffix) && FMath::IsFinite(Width) && Width>0.f)
+                        {
+                            Script->Modify(); Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Width),Variable); ++Changed;
+                        }
+                        if (const uint8* Value=Script->RapidIterationParameters.GetParameterData(Variable))
+                            Result+=Name+FString::Printf(TEXT("=%g\n"),*reinterpret_cast<const float*>(Value));
+                    }
+                }
+            }
+    if (Changed) { System->Modify(); System->RequestCompile(false); System->MarkPackageDirty(); }
+    return FString::Printf(TEXT("Changed=%d\n"),Changed)+Result;
+}
+
+bool UUmbraSkillEditorLibrary::AlignWaveRenderer(UNiagaraSystem* System, FRotator Rotation, FVector Pivot)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/")) || Rotation.ContainsNaN() || Pivot.ContainsNaN()) return false;
+    for (auto& Handle : System->GetEmitterHandles())
+        if (Handle.GetName() == TEXT("Projectile"))
+            if (auto* Data = Handle.GetEmitterData())
+                for (auto* Renderer : Data->GetRenderers())
+                    if (auto* MeshRenderer = Cast<UNiagaraMeshRendererProperties>(Renderer))
+                    {
+                        System->Modify(); MeshRenderer->Modify();
+                        for (auto& Mesh : MeshRenderer->Meshes)
+                        {
+                            Mesh.Rotation = Rotation;
+                            Mesh.PivotOffset = Pivot;
+                            Mesh.PivotOffsetSpace = ENiagaraMeshPivotOffsetSpace::Simulation;
+                        }
+                        MeshRenderer->PostEditChange(); System->MarkPackageDirty(); return true;
+                    }
+    return false;
+}
+
+FString UUmbraSkillEditorLibrary::FilterWaveEmitters(UNiagaraSystem* System, const TArray<FName>& Keep)
+{
+    if (!System) return TEXT("Missing system");
+    const bool bEdit = !Keep.IsEmpty();
+    if (bEdit && !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return TEXT("Refusing to edit vendor system");
+    if (bEdit) System->Modify();
+    FString Result=TEXT("SYSTEM ")+System->GetName()+TEXT("\n");
+    for (const auto& V : System->GetExposedParameters().ReadParameterVariables())
+    {
+        FNiagaraVariable Value(V.GetType(),V.GetName());
+        if (const uint8* Bytes=System->GetExposedParameters().GetParameterData(V))
+        { Value.SetData(Bytes); Result+=TEXT("USER ")+Value.ToString()+TEXT("\n"); }
+    }
+    for (auto& Handle : System->GetEmitterHandles())
+    {
+        if (bEdit) Handle.SetIsEnabled(Keep.Contains(Handle.GetName()), *System, true);
+        Result += FString::Printf(TEXT("Emitter %s enabled=%d\n"), *Handle.GetName().ToString(), Handle.GetIsEnabled());
+        if (auto* Data = Handle.GetEmitterData())
+            Result += FString::Printf(TEXT("SIM local=%d target=%d\n"),Data->bLocalSpace,int32(Data->SimTarget));
+        if (auto* Data = Handle.GetEmitterData())
+            for (auto* Renderer : Data->GetRenderers())
+            {
+                Result += Renderer->GetClass()->GetName() + TEXT("\n");
+                TArray<UMaterialInterface*> Materials; Renderer->GetUsedMaterials(nullptr, Materials);
+                for (auto* Material : Materials) Result += GetPathNameSafe(Material) + TEXT("\n");
+                for (TFieldIterator<FProperty> Property(Renderer->GetClass(),EFieldIteratorFlags::ExcludeSuper); Property; ++Property)
+                {
+                    FString Value; Property->ExportText_InContainer(0,Value,Renderer,Renderer,Renderer,PPF_None);
+                    Result+=TEXT("RENDER ")+Property->GetName()+TEXT("=")+Value+TEXT("\n");
+                }
+                if (auto* MeshRenderer = Cast<UNiagaraMeshRendererProperties>(Renderer))
+                {
+                    for (const auto& Mesh : MeshRenderer->Meshes)
+                        Result += FString::Printf(TEXT("Mesh=%s rotation=%s scale=%s pivot=%s\n"),
+                            *GetPathNameSafe(Mesh.Mesh), *Mesh.Rotation.ToString(), *Mesh.Scale.ToString(), *Mesh.PivotOffset.ToString());
+                    Result += TEXT("Orientation=") + MeshRenderer->MeshOrientationBinding.GetDataSetBindableVariable().GetName().ToString() + TEXT("\n");
+                }
+            }
+        if (Keep.IsEmpty() && (System->GetName().Contains(TEXT("Ezreal")) || Handle.GetName() == TEXT("Projectile") || Handle.GetName()==TEXT("Trail_Small_Ground")))
+        {
+            if (auto* Data=Handle.GetEmitterData())
+            {
+                TArray<UNiagaraScript*> Scripts; Data->GetScripts(Scripts,false);
+                for (auto* Script : Scripts) if (Script)
+                {
+                    TArray<FNiagaraVariable> Variables; Script->RapidIterationParameters.GetParameters(Variables);
+                    for (auto& V : Variables) if (const uint8* Bytes=Script->RapidIterationParameters.GetParameterData(V))
+                    {
+                        V.SetData(Bytes); Result+=TEXT("RAPID ")+V.ToString()+TEXT("\n");
+                    }
+                }
+            }
+            TArray<UObject*> Objects;
+            GetObjectsWithOuter(Handle.GetInstance().Emitter, Objects, true);
+            for (UObject* Object : Objects)
+                if (auto* Node = Cast<UEdGraphNode>(Object))
+                {
+                    Result += TEXT("NODE ") + Node->GetNodeTitle(ENodeTitleType::FullTitle).ToString() + TEXT("\n");
+                    for (auto* Pin : Node->Pins)
+                    {
+                        Result += TEXT(" PIN ") + Pin->PinName.ToString() + TEXT("=") + Pin->DefaultValue + TEXT("\n");
+                        for (auto* Link : Pin->LinkedTo) Result += TEXT(" LINK ") + Link->GetOwningNode()->GetNodeTitle(ENodeTitleType::FullTitle).ToString() + TEXT(".") + Link->PinName.ToString() + TEXT("\n");
+                    }
+                }
+        }
+    }
+    if (bEdit) System->MarkPackageDirty();
+    return Result;
+}
+bool UUmbraSkillEditorLibrary::ConfigureSkyRecoveryMontage(UAnimMontage* Montage,UAnimSequence* Animation)
+{
+    if (!SetSkillMontageSequence(Montage,Animation,1)) return false;
+    Montage->CompositeSections.Reset();
+    Montage->AddAnimCompositeSection(TEXT("Point"),0.f);
+    Montage->AddAnimCompositeSection(TEXT("Fall"),2.75f);
+    Montage->AddAnimCompositeSection(TEXT("Land"),3.333333f);
+    Montage->CompositeSections[0].NextSectionName=NAME_None;
+    Montage->CompositeSections[1].NextSectionName=TEXT("Fall");
+    Montage->CompositeSections[2].NextSectionName=NAME_None;
+    Montage->PostEditChange(); Montage->MarkPackageDirty(); return true;
+}
+int32 UUmbraSkillEditorLibrary::CountSkillTestSound(AActor* Player,USoundBase* Sound)
+{
+    if (!Player || !Sound || Player->GetWorld()->WorldType!=EWorldType::PIE) return 0;
+    int32 Count=0;
+    for (TObjectIterator<UAudioComponent> It; It; ++It)
+        if (It->GetWorld()==Player->GetWorld() && It->Sound==Sound && It->IsPlaying()) ++Count;
+    return Count;
+}
+int32 UUmbraSkillEditorLibrary::CountSkillTestNiagara(AActor* Player,UNiagaraSystem* System)
+{
+    if (!Player || !System || Player->GetWorld()->WorldType!=EWorldType::PIE) return 0;
+    int32 Count=0;
+    for (TObjectIterator<UNiagaraComponent> It; It; ++It)
+        if (It->GetWorld()==Player->GetWorld() && It->GetAsset()==System && It->IsActive()) ++Count;
+    return Count;
+}
+
+#include "Engine/TimelineTemplate.h"
+#include "Curves/CurveFloat.h"
+#include "Engine/SCS_Node.h"
+#include "Engine/SimpleConstructionScript.h"
+#include "Materials/MaterialInstance.h"
+FString UUmbraSkillEditorLibrary::ConfigureRecoveryTeleport(UUmbraSweepDefinition* Definition,UBlueprint* Blueprint,UCurveVector* Curves,UAnimSequence* Animation,USkeleton* TargetSkeleton)
+{
+    if (!Definition || !Blueprint || !Curves || !Animation || !TargetSkeleton) return TEXT("Missing input");
+    const auto& SourceRef=Animation->GetSkeleton()->GetReferenceSkeleton();
+    const auto& TargetRef=TargetSkeleton->GetReferenceSkeleton();
+    if (SourceRef.GetNum()!=TargetRef.GetNum()) return TEXT("Skeleton bone count differs");
+    for (int32 I=0;I<SourceRef.GetNum();++I)
+        if (SourceRef.GetBoneName(I)!=TargetRef.GetBoneName(I) || SourceRef.GetParentIndex(I)!=TargetRef.GetParentIndex(I)) return TEXT("Skeleton hierarchy differs");
+    FString Report;
+    int32 Found=0;
+    for (const auto& Timeline : Blueprint->Timelines)
+        for (const auto& Track : Timeline->FloatTracks)
+        {
+            const FName Name=Track.GetTrackName();
+            const int32 Index=Name==TEXT("Dissolve")?0:Name==TEXT("Strength_VertexNoise")?1:Name==TEXT("Color Opacity")?2:INDEX_NONE;
+            if (Index==INDEX_NONE || !Track.CurveFloat) continue;
+            Curves->FloatCurves[Index]=Track.CurveFloat->FloatCurve; ++Found;
+            Report+=Name.ToString()+TEXT(": ");
+            for (const auto& Key : Track.CurveFloat->FloatCurve.GetConstRefOfKeys()) Report+=FString::Printf(TEXT("(%.3f,%.3f) "),Key.Time,Key.Value);
+            Report+=TEXT("\n");
+        }
+    if (Found!=3) return TEXT("Missing timeline curves");
+    Definition->RecoveryTeleportMaterials.Reset();
+    for (const auto* Node : Blueprint->SimpleConstructionScript->GetAllNodes())
+        if (auto* Mesh=Cast<USkeletalMeshComponent>(Node->ComponentTemplate))
+            for (int32 I=0;I<Mesh->GetNumMaterials();++I)
+            {
+                auto* Material=Mesh->GetMaterial(I); Definition->RecoveryTeleportMaterials.Add(Material);
+                Report+=GetPathNameSafe(Material)+TEXT("\n");
+            }
+    if (Definition->RecoveryTeleportMaterials.IsEmpty()) return TEXT("Missing materials");
+    Definition->RecoveryTeleportCurves=Curves;
+    Animation->SetSkeleton(TargetSkeleton);
+    Animation->PostEditChange(); Animation->MarkPackageDirty();
+    Curves->MarkPackageDirty(); Definition->MarkPackageDirty();
+    return TEXT("OK\n")+Report;
+}
+
+#include "Engine/StaticMeshSocket.h"
+#include "Particles/Lifetime/ParticleModuleLifetime.h"
+#include "Distributions/DistributionFloatConstant.h"
+#include "Distributions/DistributionVectorConstant.h"
+#include "Particles/Color/ParticleModuleColor.h"
+bool UUmbraSkillEditorLibrary::ConfigureOrbitTrail(UStaticMesh* Mesh, UParticleSystem* System, FVector Root, FVector Tip)
+{
+    if (!Mesh || !System) return false;
+    for (int32 I=0;I<2;++I)
+    {
+        const FName Name=I==0 ? TEXT("TrailRoot") : TEXT("TrailTip");
+        auto* Socket=Mesh->FindSocket(Name);
+        if (!Socket) { Socket=NewObject<UStaticMeshSocket>(Mesh); Socket->SocketName=Name; Mesh->AddSocket(Socket); }
+        Socket->RelativeLocation=I==0 ? Root : Tip;
+    }
+    Mesh->MarkPackageDirty();
+    for (UParticleEmitter* Emitter : System->Emitters)
+        if (Emitter) for (UParticleLODLevel* LOD : Emitter->LODLevels)
+            if (LOD && LOD->RequiredModule)
+            {
+                LOD->bEnabled=true;
+                LOD->RequiredModule->EmitterLoops=0;
+                LOD->RequiredModule->bUseLocalSpace=false;
+                LOD->RequiredModule->bKillOnDeactivate=false;
+                LOD->RequiredModule->bKillOnCompleted=false;
+                for (UParticleModule* Module : LOD->Modules)
+                {
+                    if (auto* Life=Cast<UParticleModuleLifetime>(Module))
+                    {
+                        auto* Value=NewObject<UDistributionFloatConstant>(Life); Value->Constant=.15f;
+                        Life->Lifetime.Distribution=Value; Life->Lifetime.Initialize();
+                    }
+                    if (auto* Color=Cast<UParticleModuleColor>(Module))
+                    {
+                        // The original initial-color curves reach zero at emitter time 0.5s.
+                        // Continuous trails need constant birth color; ColorScaleOverLife still fades each sample.
+                        auto* RGB=NewObject<UDistributionVectorConstant>(Color); RGB->Constant=FVector(2.,1.733333,1.6);
+                        auto* Alpha=NewObject<UDistributionFloatConstant>(Color); Alpha->Constant=1.f;
+                        Color->StartColor.Distribution=RGB; Color->StartColor.Initialize();
+                        Color->StartAlpha.Distribution=Alpha; Color->StartAlpha.Initialize();
+                    }
+                }
+            }
+    System->SetupSoloing(); System->PostEditChange(); System->MarkPackageDirty(); return true;
+}
+
+bool UUmbraSkillEditorLibrary::ConfigureElementalOrbit(UNiagaraSystem* System, bool bTrail)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    for (auto& Handle : System->GetEmitterHandles())
+    {
+        Handle.SetIsEnabled(Handle.GetName()==(bTrail ? TEXT("Empty") : TEXT("Fire")),*System,true);
+        if (auto* Data=Handle.GetEmitterData())
+        {
+            if (bTrail) { Data->SimTarget=ENiagaraSimTarget::CPUSim; Data->bLocalSpace=false; }
+            TArray<UNiagaraScript*> Scripts; Data->GetScripts(Scripts);
+            for (auto* Script : Scripts)
+            {
+                TArray<FNiagaraVariable> Variables; Script->RapidIterationParameters.GetParameters(Variables);
+                for (const auto& V : Variables)
+                {
+                    const FString N=V.GetName().ToString();
+                    if (V.GetType()==FNiagaraTypeDefinition::GetFloatDef())
+                    {
+                        float Value;
+                        if (bTrail && N.EndsWith(TEXT("InitializeParticle.Lifetime"))) Value=.15f;
+                        else if (bTrail && N.EndsWith(TEXT("SpawnRate.SpawnRate"))) Value=120.f;
+                        else if (!bTrail && N.EndsWith(TEXT("SpawnRate.SpawnRate"))) Value=70.f;
+                        else if (!bTrail && N.EndsWith(TEXT("Cylinder Radius"))) Value=2.f;
+                        else continue;
+                        Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Value),V);
+                    }
+                    else if (!bTrail && N.EndsWith(TEXT("ShapeLocation001.Offset")))
+                    {
+                        FVector3f Offset=FVector3f::ZeroVector;
+                        Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Offset),V);
+                    }
+                }
+            }
+        }
+    }
+    System->RequestCompile(false); System->WaitForCompilationComplete(); System->MarkPackageDirty(); return true;
+}
+
+#include "NiagaraScript.h"
+#include "NiagaraSystemInstanceController.h"
+#include "NiagaraSystemInstance.h"
+#include "NiagaraEmitterInstance.h"
+int32 UUmbraSkillEditorLibrary::CountOrbitNiagaraParticles(AActor* Actor, UNiagaraSystem* System)
+{
+    if (!Actor || Actor->GetWorld()->WorldType!=EWorldType::PIE) return 0;
+    int32 Count=0;
+    TArray<UNiagaraComponent*> Components; Actor->GetComponents(Components);
+    for (auto* C : Components) if (C->GetAsset()==System)
+        if (auto Controller=C->GetSystemInstanceController())
+        {
+            Controller->WaitForConcurrentTickAndFinalize();
+            if (auto* Instance=Controller->GetSystemInstance_Unsafe())
+                for (const auto& Emitter : Instance->GetEmitters()) Count+=Emitter->GetNumParticles();
+        }
+    return Count;
+}
+
+#include "NiagaraScriptSource.h"
+#include "NiagaraGraph.h"
+#include "NiagaraNodeFunctionCall.h"
+#include "ViewModels/Stack/NiagaraStackGraphUtilities.h"
+#include "NiagaraRibbonRendererProperties.h"
+// Retain the original Python entry point; fire and ice now use this same sampling contract.
+bool UUmbraSkillEditorLibrary::BindOriginalFireTrail(UNiagaraSystem* System)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    auto& Parameters=System->GetExposedParameters();
+    const FNiagaraVariable SlashWidth(FNiagaraTypeDefinition::GetFloatDef(),TEXT("User.Slash Width"));
+    const FNiagaraVariable TrailWidth(FNiagaraTypeDefinition::GetFloatDef(),TEXT("User.Trail Width"));
+    const float Width=Parameters.GetParameterValue<float>(Parameters.GetParameterData(SlashWidth)?SlashWidth:TrailWidth);
+    if (Width<=0.f) return false;
+    const FVector3f Zero=FVector3f::ZeroVector,Radial(1,0,0);
+    auto Bind=[&](UNiagaraNodeFunctionCall* Node,const TCHAR* Input,const TCHAR* User,const FNiagaraTypeDefinition& Type,const void* Default)
+    {
+        FNiagaraVariable Variable(Type,FName(User));
+        Parameters.AddParameter(Variable);
+        Parameters.SetParameterData(static_cast<const uint8*>(Default),Variable);
+        auto& Pin=FNiagaraStackGraphUtilities::GetOrCreateStackFunctionInputOverridePin(*Node,
+            FNiagaraParameterHandle(FName(*(Node->GetFunctionName()+TEXT(".")+Input))),Type,FGuid(),FGuid());
+        Pin.BreakAllPinLinks();
+        TSet<FNiagaraVariableBase> Known;Known.Add(Variable);
+        FNiagaraStackGraphUtilities::SetLinkedParameterValueForFunctionInput(Pin,Variable,Known);
+    };
+    int32 Bound=0;
+    for (auto& Handle : System->GetEmitterHandles())
+    {
+        auto* Data=Handle.GetEmitterData();
+        auto* Source=Data ? Cast<UNiagaraScriptSource>(Data->GraphSource) : nullptr;
+        if (!Source || !Source->NodeGraph) return false;
+        Data->bLocalSpace=true;
+        bool bRibbon=false;
+        for (auto* Renderer : Data->GetRenderers()) bRibbon|=Cast<UNiagaraRibbonRendererProperties>(Renderer)!=nullptr;
+        // RunUpdateScript still blends uniform positions by the spawn remainder in UE5.8.
+        // Emit the ribbon at the current blade position, rather than partway through the last frame.
+        if (bRibbon)
+        {
+            Data->InterpolatedSpawnMode=ENiagaraInterpolatedSpawnMode::NoInterpolation;
+            Data->SpawnScriptProps.Script->SetUsage(ENiagaraScriptUsage::ParticleSpawnScript);
+            Data->bGpuAlwaysRunParticleUpdateScript=true;
+        }
+        TArray<UNiagaraNodeFunctionCall*> Nodes;Source->NodeGraph->GetNodesOfClass(Nodes);
+        for (auto* Node : Nodes)
+        {
+            const FString Function=Node->GetFunctionName();
+            if (Function==TEXT("InitializeParticle"))
+            {
+                auto* Mode=Node->FindPin(TEXT("Position Mode"));if (!Mode) return false;
+                Mode->DefaultValue=TEXT("NewEnumerator1"); // Direct Set, in the translating owner frame.
+                Bind(Node,TEXT("Position"),bRibbon?TEXT("User.OrbitBladePosition"):TEXT("User.OrbitBladeTipPosition"),FNiagaraTypeDefinition::GetPositionDef(),&Zero);
+                Bind(Node,TEXT("Position Offset"),TEXT("User.OrbitParticleOffset"),FNiagaraTypeDefinition::GetVec3Def(),&Zero);
+                if (bRibbon)
+                {
+                    Bind(Node,TEXT("Ribbon Facing Vector"),TEXT("User.OrbitBladeFacing"),FNiagaraTypeDefinition::GetVec3Def(),&Radial);
+                    Bind(Node,TEXT("Ribbon Width"),TEXT("User.OrbitTrailWidth"),FNiagaraTypeDefinition::GetFloatDef(),&Width);
+                }
+                ++Bound;
+            }
+            else if (bRibbon && Function==TEXT("SpawnRate"))
+            {
+                const float InitialRate=120.f;
+                // Remove the unused display-name pin from the first authoring pass.
+                auto& Obsolete=FNiagaraStackGraphUtilities::GetOrCreateStackFunctionInputOverridePin(*Node,
+                    FNiagaraParameterHandle(FName(*(Function+TEXT(".Spawn Rate")))),FNiagaraTypeDefinition::GetFloatDef(),FGuid(),FGuid());
+                Obsolete.BreakAllPinLinks();
+                Obsolete.GetOwningNode()->RemovePin(&Obsolete);
+                Bind(Node,TEXT("SpawnRate"),TEXT("User.OrbitRibbonSpawnRate"),FNiagaraTypeDefinition::GetFloatDef(),&InitialRate);
+            }
+            else if (Function==TEXT("SpawnPerUnit"))
+                Bind(Node,TEXT("Velocity Vector"),TEXT("User.OrbitBladeVelocity"),FNiagaraTypeDefinition::GetVec3Def(),&Zero);
+            else if (Function.StartsWith(TEXT("ShapeLocation")) || Function.StartsWith(TEXT("Collision")))
+            {
+                // Tip sampling replaces the source world-space volume. Ground contacts cannot pin local history.
+                Node->SetEnabledState(ENodeEnabledState::Disabled,true);
+            }
+        }
+        Source->NodeGraph->NotifyGraphChanged();
+    }
+    // Keep emitters, materials, colors, decorative spawn density and all particle lifetimes intact.
+    System->RequestCompile(true);System->WaitForCompilationComplete();System->MarkPackageDirty();
+    return Bound>0 && Bound==System->GetEmitterHandles().Num();
+}
+bool UUmbraSkillEditorLibrary::BindOrbitTuning(UNiagaraSystem* System, bool bTrail, UMaterialInterface* TrailMaterial)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    int32 Bound=0;
+    for (auto& Handle : System->GetEmitterHandles())
+    {
+        if (!Handle.GetIsEnabled()) continue;
+        auto* Data=Handle.GetEmitterData();
+        if (Data && bTrail && TrailMaterial)
+            for (auto* Renderer : Data->GetRenderers())
+                if (auto* Ribbon=Cast<UNiagaraRibbonRendererProperties>(Renderer))
+                {
+                    Ribbon->Material=TrailMaterial;
+                    const FNiagaraVariable MaterialVar(FNiagaraTypeDefinition(UMaterialInterface::StaticClass()),TEXT("User.TrailMaterial"));
+                    System->GetExposedParameters().AddParameter(MaterialVar);
+                    Ribbon->MaterialUserParamBinding.Parameter=MaterialVar;
+                }
+        auto* Source=Data ? Cast<UNiagaraScriptSource>(Data->GraphSource) : nullptr;
+        if (!Source || !Source->NodeGraph) continue;
+        TArray<UNiagaraNodeFunctionCall*> Nodes; Source->NodeGraph->GetNodesOfClass(Nodes);
+        for (auto* Node : Nodes) if (Node->GetFunctionName()==TEXT("InitializeParticle"))
+        {
+            auto Bind=[&](const TCHAR* Input,const TCHAR* User,const FNiagaraTypeDefinition& Type,const uint8* Default)
+            {
+                FNiagaraVariable Variable(Type,FName(User));
+                System->GetExposedParameters().AddParameter(Variable);
+                System->GetExposedParameters().SetParameterData(Default,Variable);
+                auto& Pin=FNiagaraStackGraphUtilities::GetOrCreateStackFunctionInputOverridePin(*Node,
+                    FNiagaraParameterHandle(FName(*(Node->GetFunctionName()+TEXT(".")+Input))),Type,FGuid(),FGuid());
+                Pin.BreakAllPinLinks();
+                TSet<FNiagaraVariableBase> Known; Known.Add(Variable);
+                FNiagaraStackGraphUtilities::SetLinkedParameterValueForFunctionInput(Pin,Variable,Known);
+                ++Bound;
+            };
+            if (bTrail)
+            {
+                const float Lifetime=.15f;
+                Bind(TEXT("Lifetime"),TEXT("User.TrailLifetime"),FNiagaraTypeDefinition::GetFloatDef(),reinterpret_cast<const uint8*>(&Lifetime));
+                // Only the system frame translates; each sample captures the blade's local orbit.
+                Data->bLocalSpace=true;
+                auto* PositionMode=Node->FindPin(TEXT("Position Mode"));
+                if (!PositionMode) return false;
+                PositionMode->DefaultValue=TEXT("NewEnumerator1"); // UE5.8 InitializeParticle: Direct Set.
+                const FVector3f Position(0,0,0),Facing(1,0,0);
+                Bind(TEXT("Position"),TEXT("User.OrbitBladePosition"),FNiagaraTypeDefinition::GetPositionDef(),reinterpret_cast<const uint8*>(&Position));
+                Bind(TEXT("Ribbon Facing Vector"),TEXT("User.OrbitBladeFacing"),FNiagaraTypeDefinition::GetVec3Def(),reinterpret_cast<const uint8*>(&Facing));
+            }
+            else
+            {
+                const FVector2f Min(5.629706f,6.62435f),Max(10.502908f,12.107136f);
+                Bind(TEXT("Sprite Size Min"),TEXT("User.FlameSizeMin"),FNiagaraTypeDefinition::GetVec2Def(),reinterpret_cast<const uint8*>(&Min));
+                Bind(TEXT("Sprite Size Max"),TEXT("User.FlameSizeMax"),FNiagaraTypeDefinition::GetVec2Def(),reinterpret_cast<const uint8*>(&Max));
+            }
+            Source->NodeGraph->Modify();
+        }
+    }
+    System->RequestCompile(true); System->WaitForCompilationComplete(); System->MarkPackageDirty();
+    return Bound==(bTrail ? 3 : 2);
+}
+
+#include "NiagaraDataSetAccessor.h"
+TArray<FVector> UUmbraSkillEditorLibrary::ReadOrbitTrailPositions(AActor* Actor, UNiagaraSystem* System)
+{
+    TArray<FVector> Positions;
+    if (!Actor || Actor->GetWorld()->WorldType!=EWorldType::PIE) return Positions;
+    TArray<UNiagaraComponent*> Components; Actor->GetComponents(Components);
+    for (auto* C : Components) if (C->GetAsset()==System)
+        if (auto Controller=C->GetSystemInstanceController())
+        {
+            Controller->WaitForConcurrentTickAndFinalize();
+            if (auto* Instance=Controller->GetSystemInstance_Unsafe())
+                for (const auto& Emitter : Instance->GetEmitters())
+                {
+                    if (Emitter->GetSimTarget()!=ENiagaraSimTarget::CPUSim || Emitter->GetNumParticles()==0) continue;
+                    const auto Reader=FNiagaraDataSetAccessor<FNiagaraPosition>::CreateReader(Emitter->GetParticleData(),TEXT("Position"));
+                    // A fragment cloud is not evidence of a continuous ribbon.
+                    const auto Width=FNiagaraDataSetAccessor<float>::CreateReader(Emitter->GetParticleData(),TEXT("RibbonWidth"));
+                    if (!Width.IsValid()) continue;
+                    if (Reader.IsValid()) for (int32 I=0; I<Emitter->GetNumParticles(); ++I) Positions.Add(FVector(Reader.Get(I)));
+                }
+        }
+    return Positions;
+}
+
+FString UUmbraSkillEditorLibrary::AuditNiagaraColors(UNiagaraSystem* System)
+{
+    if (!System) return TEXT("Missing");
+    FString Out;
+    for (const auto& P : System->GetExposedParameters().ReadParameterVariables()) Out+=TEXT("USER ")+P.GetName().ToString()+TEXT(" ")+P.GetType().GetName()+TEXT("\n");
+    TArray<UObject*> Objects; GetObjectsWithOuter(System,Objects,true);
+    for (auto* O:Objects) if(auto* Script=Cast<UNiagaraScript>(O))
+        for(const auto& P:Script->RapidIterationParameters.ReadParameterVariables())
+            if(P.GetName().ToString().Contains(TEXT("Color")) || P.GetName().ToString().Contains(TEXT("Loop")))
+                Out+=Script->GetName()+TEXT(" ")+P.GetName().ToString()+TEXT(" ")+P.GetType().GetName()+TEXT("\n");
+    return Out;
+}
+
+bool UUmbraSkillEditorLibrary::ConfigureGuardLayer(UNiagaraSystem* System,bool bShell,UMaterialInterface* ShieldMaterial)
+{
+    if (!System || !System->GetPathName().StartsWith(TEXT("/Game/Skills/"))) return false;
+    System->Modify();
+    auto Extend=[](UNiagaraScript* Script)
+    {
+        if (!Script) return;
+        TArray<FNiagaraVariable> Variables; Script->RapidIterationParameters.GetParameters(Variables);
+        for(const auto& V:Variables)
+            if(V.GetType()==FNiagaraTypeDefinition::GetFloatDef() &&
+                (V.GetName().ToString().EndsWith(TEXT("Loop Duration")) || V.GetName().ToString().EndsWith(TEXT(".Lifetime"))))
+            {
+                const float Seconds=60.f;
+                Script->RapidIterationParameters.SetParameterData(reinterpret_cast<const uint8*>(&Seconds),V);
+            }
+    };
+    Extend(System->GetSystemUpdateScript()); Extend(System->GetSystemSpawnScript());
+    int32 Bound=0;
+    for(auto& Handle:System->GetEmitterHandles())
+    {
+        if(!bShell && !Handle.GetName().ToString().StartsWith(TEXT("NE_Shield"))) Handle.SetIsEnabled(false,*System,true);
+        if(!Handle.GetIsEnabled())continue;
+        auto* Data=Handle.GetEmitterData();if(!Data)continue;
+        Data->bLocalSpace=true;
+        TArray<UNiagaraScript*> Scripts;Data->GetScripts(Scripts);for(auto* Script:Scripts)Extend(Script);
+        if(!bShell && ShieldMaterial)
+            for(auto* Renderer:Data->GetRenderers())if(auto* Mesh=Cast<UNiagaraMeshRendererProperties>(Renderer))
+            {
+                Mesh->bOverrideMaterials=true; Mesh->OverrideMaterials.Reset();
+                FNiagaraMeshMaterialOverride Override;Override.ExplicitMat=ShieldMaterial;Mesh->OverrideMaterials.Add(Override);
+            }
+        auto* Source=Cast<UNiagaraScriptSource>(Data->GraphSource);if(!Source || !Source->NodeGraph)continue;
+        TArray<UNiagaraNodeFunctionCall*> Nodes;Source->NodeGraph->GetNodesOfClass(Nodes);
+        for(auto* Node:Nodes)
+        {
+            const FString Function=Node->GetFunctionName();
+            if (Function.StartsWith(TEXT("InitializeParticle")))
+            {
+                FNiagaraVariable Life(FNiagaraTypeDefinition::GetFloatDef(),TEXT("User.GuardLifetime"));
+                const float Seconds=5.5f;System->GetExposedParameters().AddParameter(Life);
+                System->GetExposedParameters().SetParameterData(reinterpret_cast<const uint8*>(&Seconds),Life);
+                auto& LifePin=FNiagaraStackGraphUtilities::GetOrCreateStackFunctionInputOverridePin(*Node,
+                    FNiagaraParameterHandle(FName(*(Function+TEXT(".Lifetime")))),Life.GetType(),FGuid(),FGuid());
+                LifePin.BreakAllPinLinks();TSet<FNiagaraVariableBase> LifeKnown;LifeKnown.Add(Life);
+                FNiagaraStackGraphUtilities::SetLinkedParameterValueForFunctionInput(LifePin,Life,LifeKnown);
+            }
+            if (!bShell) continue;
+
+            const TCHAR* Input=Function.StartsWith(TEXT("InitializeParticle"))?TEXT("Color"):
+                Function.StartsWith(TEXT("SetVariables"))?TEXT("Particles.BaseColor"):nullptr;
+            if(!Input)continue;
+            FNiagaraVariable Variable(FNiagaraTypeDefinition::GetColorDef(),TEXT("User.GuardColor"));
+            System->GetExposedParameters().AddParameter(Variable);
+            const FLinearColor White=FLinearColor::White;
+            System->GetExposedParameters().SetParameterData(reinterpret_cast<const uint8*>(&White),Variable);
+            auto& Pin=FNiagaraStackGraphUtilities::GetOrCreateStackFunctionInputOverridePin(*Node,
+                FNiagaraParameterHandle(FName(*(Function+TEXT(".")+Input))),Variable.GetType(),FGuid(),FGuid());
+            Pin.BreakAllPinLinks();TSet<FNiagaraVariableBase> Known;Known.Add(Variable);
+            FNiagaraStackGraphUtilities::SetLinkedParameterValueForFunctionInput(Pin,Variable,Known);++Bound;
+        }
+        Source->NodeGraph->Modify();
+    }
+    System->RequestCompile(true);System->WaitForCompilationComplete();System->MarkPackageDirty();
+    return !bShell || Bound>=2;
 }

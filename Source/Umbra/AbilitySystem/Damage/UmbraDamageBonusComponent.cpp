@@ -63,42 +63,71 @@ bool UUmbraDamageBonusComponent::CanGameplayEffectApply(const FActiveGameplayEff
 	return false;
 }
 
-bool UmbraDamageBonuses::Evaluate(const UAbilitySystemComponent* Source, const UAbilitySystemComponent* Target,
+bool UmbraDamageBonuses::Capture(const UAbilitySystemComponent* Source,TArray<FCapturedBonus>& Out)
+{
+    Out.Reset(); if (!Source) return false;
+    for (const auto Handle:Source->GetActiveEffects(FGameplayEffectQuery()))
+    {
+        const auto* Effect=Source->GetActiveGameplayEffect(Handle);
+        if (!Effect || Effect->bIsInhibited || !Effect->Spec.Def) continue;
+        const auto* Component=Effect->Spec.Def->FindComponent<UUmbraDamageBonusComponent>();
+        if (!Component) continue;
+        if (!Component->Validate(Effect->Spec) || Effect->Spec.GetStackCount()<=0) return false;
+        for (const auto& Bonus:Component->GetBonuses(Effect->Spec))
+        {
+            auto& Entry=Out.AddDefaulted_GetRef(); Entry.Bonus=Bonus; Entry.Stacks=Effect->Spec.GetStackCount();
+            Entry.Bonus.Magnitude=FScalableFloat(Bonus.Magnitude.GetValueAtLevel(Effect->Spec.GetLevel()));
+        }
+    }
+    return true;
+}
+
+bool UmbraDamageBonuses::Evaluate(const UAbilitySystemComponent* Source,const UAbilitySystemComponent* Target,
+    const FGameplayEffectSpec& Hit,bool bCritical,bool bVulnerable,FUmbraDamageBuckets& Out)
+{
+    TArray<FCapturedBonus> Bonuses; FGameplayTagContainer Tags;
+    if (!Capture(Source,Bonuses)) return false;
+    Source->GetOwnedGameplayTags(Tags);
+    return EvaluateCaptured(Bonuses,Tags,Target,Hit,bCritical,bVulnerable,Out);
+}
+
+bool UmbraDamageBonuses::EvaluateCaptured(const TArray<FCapturedBonus>& Bonuses, const FGameplayTagContainer& SourceTags, const UAbilitySystemComponent* Target,
 	const FGameplayEffectSpec& Hit, bool bCritical, bool bVulnerable, FUmbraDamageBuckets& Out)
 {
 	Out = FUmbraDamageBuckets();
-	if (!Source || !Target) return false;
+	TMap<FName, double> Groups[9];
+	if (!Target) return false;
 	const auto& AttackTags = Hit.GetDynamicAssetTags();
 	const bool bBasic = AttackTags.HasTagExact(UmbraGameplayTags::Damage_Source_BasicAttack);
 	const bool bSkill = AttackTags.HasTagExact(UmbraGameplayTags::Damage_Source_Skill);
 	if (bBasic == bSkill) return false;
-	FGameplayTagContainer SourceTags, TargetTags;
-	Source->GetOwnedGameplayTags(SourceTags);
+	FGameplayTagContainer TargetTags;
+	
 	Target->GetOwnedGameplayTags(TargetTags);
-	for (const auto Handle : Source->GetActiveEffects(FGameplayEffectQuery()))
-	{
-		const auto* Effect = Source->GetActiveGameplayEffect(Handle);
-		if (!Effect || Effect->bIsInhibited || !Effect->Spec.Def) continue;
-		const auto* Component = Effect->Spec.Def->FindComponent<UUmbraDamageBonusComponent>();
-		if (!Component) continue;
-		if (!Component->Validate(Effect->Spec)) return false;
-		const int32 Stacks = Effect->Spec.GetStackCount();
-		if (Stacks <= 0) return false;
-		for (const auto& Bonus : Component->GetBonuses(Effect->Spec))
+	for (const auto& Entry : Bonuses)
 		{
+			const auto& Bonus=Entry.Bonus; const int32 Stacks=Entry.Stacks;
 			if ((Bonus.bRequiresCritical && !bCritical) || (Bonus.bRequiresVulnerable && !bVulnerable)
 				|| (Bonus.AttackSource == EUmbraBonusAttackSource::BasicAttack && !bBasic)
 				|| (Bonus.AttackSource == EUmbraBonusAttackSource::Skill && !bSkill)
 				|| !Bonus.SourceRequirements.RequirementsMet(SourceTags) || !Bonus.TargetRequirements.RequirementsMet(TargetTags)) continue;
-			const double Value = Bonus.Magnitude.GetValueAtLevel(Effect->Spec.GetLevel());
+			const double Value = Bonus.Magnitude.GetValueAtLevel(1.f);
 			for (int32 Index = 0; Index < 9; ++Index)
 			{
 				if (!Bonus.Types.IsEmpty() && !Bonus.Types.Contains(EUmbraWeaponDamageType(Index))) continue;
 				if (Bonus.Bucket == EUmbraDamageBucket::Additive) Out.Additive[Index] += Value * Stacks;
+				else if (!Bonus.MultiplierGroup.IsNone()) Groups[Index].FindOrAdd(Bonus.MultiplierGroup) += (Value - 1.) * Stacks;
 				else Out.Multiplicative[Index] *= FMath::Pow(Value, double(Stacks));
 				if (!FMath::IsFinite(Out.Additive[Index]) || !FMath::IsFinite(Out.Multiplicative[Index])) return false;
 			}
 		}
-	}
+	for (int32 Index = 0; Index < 9; ++Index)
+		for (const auto& Group : Groups[Index])
+		{
+			const double Factor = 1. + Group.Value;
+			if (!FMath::IsFinite(Factor) || Factor < 0.) return false;
+			Out.Multiplicative[Index] *= Factor;
+			if (!FMath::IsFinite(Out.Multiplicative[Index])) return false;
+		}
 	return true;
 }

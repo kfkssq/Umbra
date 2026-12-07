@@ -4,6 +4,7 @@
 #include "Blueprint/UserWidget.h"
 #include "Inventory/UmbraInventoryComponent.h"
 #include "Player/UmbraPlayerState.h"
+#include "UI/Equipment/UmbraEquipmentTypes.h"
 #include "UmbraInventoryMenu.generated.h"
 
 class UUmbraItemTooltip;
@@ -24,6 +25,14 @@ class UMBRA_API UUmbraInventoryMenu : public UUserWidget
 	GENERATED_BODY()
 	friend class UUmbraItemDragDropOperation;
 public:
+	/** Service-owned immutable projection; cannot use equip/storage transfer paths. */
+	void SetExternalSnapshot(const FUmbraInventorySnapshot& Snapshot);
+	/** Presentation ordering preserves authoritative cell identity for transfers. */
+	UFUNCTION(BlueprintCallable, Category="Inventory") void SortByValue();
+	UFUNCTION(BlueprintCallable, Category="Inventory") void SortByType();
+	/** Unknown means all; filtering never changes physical inventory indices. */
+	UFUNCTION(BlueprintCallable, Category="Inventory") void SetCategoryFilter(EUmbraItemCategory Category);
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Inventory") EUmbraItemCategory CategoryFilter = EUmbraItemCategory::Unknown;
 	/** Shared WBP_ItemTooltip, configured in the menu's Class Defaults. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item Tooltip") TSubclassOf<UUmbraItemTooltip> ItemTooltipClass;
 	/** CharacterMenu supplies effective ancestor/page visibility. */
@@ -35,6 +44,10 @@ public:
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Inventory|Interaction") EUmbraTransferResult LastEquipResult = EUmbraTransferResult::NotReady;
 	UFUNCTION(BlueprintImplementableEvent, Category = "Inventory|Interaction") void BP_EquipFinished(EUmbraTransferResult Result, FGuid InstanceId, const FText& Message);
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory|Data") bool bBindInventoryData = true;
+	/** Display-only gold when live binding is disabled; never grants currency. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory|Preview", meta=(ClampMin="0")) int64 PreviewGold = 0;
+	/** Read-only service views still select/inspect items, but cannot equip, move or drag storage. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory|Interaction") bool bAllowItemTransfers = true;
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Inventory|Data") bool bInventoryDataReady = false;
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Inventory|Data") EUmbraInventoryViewState InventoryViewState = EUmbraInventoryViewState::NotReady;
 	static EUmbraInventoryViewState ValidateSnapshot(const FUmbraInventorySnapshot& Snapshot);
@@ -68,8 +81,21 @@ protected:
 	TObjectPtr<UUniformGridPanel> InventoryGrid;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	TObjectPtr<UTextBlock> CapacityText;
+	/** Optional currency summary; derived from the same inventory snapshot, never a separate balance. */
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> GoldText;
 
 private:
+	void ApplyCategoryFilter();
+	uint8 SortMode = 0;
+	bool bApplyingCategoryFilter = false;
+	bool bExternalSnapshot = false;
+	UPROPERTY(Transient) TMap<int32, FUmbraEquipmentItemDisplay> FilteredPreviewItems;
+	UFUNCTION() void FilterAll();
+	UFUNCTION() void FilterArmor();
+	UFUNCTION() void FilterWeapons();
+	UFUNCTION() void FilterAccessories();
+	UFUNCTION() void FilterMaterials();
+	UFUNCTION() void FilterOther();
 	void HandleTooltipHover(UUmbraInventorySlot* Slot, bool bHovered);
 	void RefreshHoveredTooltip();
 	void ClearHoveredTooltip(bool bForgetHover = true);

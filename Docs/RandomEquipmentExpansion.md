@@ -93,3 +93,17 @@ UE只读回读580份Library定义：296件武器分类装备、284件防具。V1
 生产身份前缀RandomV2与旧RandomV1分开，旧实例保留原定义和随机结果，不自动迁移；当前项目尚未实现长期存档。创建器比对字段及配方，重复运行零写入；来源/用途/可装备状态写入报告。
 
 验证入口：`Umbra.Items.Generation.ProductionLoot`、`ProductionAssets`、`StagedEquipment`，以及现有Generation/Inventory/Equipment/UI.Items回归。PIE覆盖各类型真实死亡掉落、拾取，近战/防具穿脱，特殊装备服务端拒绝穿戴且物品不丢失。实际结果见 [Progress](Progress.md)，未完成的格挡、远程和施法行为不能用掉落测试冒充验收。
+
+## 2026-12-01 六品质恢复：现役配置优先于前述历史四品质规则
+
+现役 DA_Generation_Equipment 启用 UseSourceRarityRules，RulesVersion=1004。品质由模板 SourceRarity 和该 Profile 的六个显式 Rarities 行决定；Balance 仅继续负责等级、T1～T6梯度、部位类别及数值预算。普通/魔法/稀有/史诗/传奇/独特分别1/2/3/4/4/4条随机词缀。传奇威能与独特效果仍未实现，不因恢复品质自动授予。
+
+SourceRarity=0只允许普通/魔法/稀有，权重50:30:15归一化；=1为普通50%、魔法30%、稀有15%、史诗5%；=2为史诗75%、传奇25%；=3为传奇与独特各50%。Profile.SourceTwoLegendaryChance控制来源2晋升概率；其他来源使用Rarities对应权重。原型学派模板没有导入品质来源，保留-1，通过UnclassifiedRarities明确允许前四品质，概率50/30/15/5。不是按外形猜测原作品质，也没有把其冒充来源1。
+
+启用此模式时，旧Balance.Bands.RarityWeights、BossRarityWeights、RarityAffixCounts及Profile.AffixCountWeights不参与品质计算；精英/Boss标签不再覆盖品质。普通/精英/Boss的掉落机会、件数、大类及类型模板权重保持现值。等级与挑战标签仍选择原有词缀梯度。T1～T6按TierId查找，重排数组不改变含义；缺失梯度拒绝配置。
+
+Scripts/configure_six_rarity.py只迁移引用现役生成Profile的定义SourceRarity及该Profile品质字段。来源从UmbraItemImport.Source或V2配方链接读取；Balance的主副手克隆先用稳定表/行ID追溯原V2资产再读元数据。全量预检通过后才保存，缺失导入证据拒绝，不猜数值。Scripts/six_rarity_authoring.py共享该规则；configure_balance_v1.py已同步，重跑完整作者脚本不会再写SourceRarity=-1或覆盖为四品质。完整作者脚本仍会重写其原有战斗配置，本轮没有运行它。
+
+不迁移已经创建的物品实例。旧品质、零词缀普通、GUID、DefinitionId、ItemLevel、UpgradeLevel、GenerationSeed、GenerationRulesVersion及已掷词缀保持；数量规则只约束新生成，不能拿新规则使旧实例失效。内存Record不是完整跨会话存档。
+
+验证入口：Umbra.Items.SixRarity.Rules、Umbra.Items.SixRarity.Assets；Scripts/smoke_six_rarity.py。资产保存清单、前后固定种子分布、实例兼容及PIE证据在Saved/SixRarity。自然抽样与强制逐模板覆盖分开统计；本轮最终执行结果见Progress。

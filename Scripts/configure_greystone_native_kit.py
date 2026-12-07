@@ -37,7 +37,7 @@ breach.set_editor_properties(dict(skill_id='BreachSlash',display_name='破阵斩
 focus=create('DA_BattleFocus',u.UmbraSweepDefinition,factory)
 focus.set_editor_properties(dict(skill_id='BattleFocus',display_name='战意',execution=u.UmbraSkillExecution.BATTLE_FOCUS,
     cooldown_tag=tag('Cooldown.Skill.BattleFocus'),strike_time=.55,play_rate=1.,resource_cost=20.,cooldown_seconds=12.,
-    focus_duration=6.,focus_critical_chance=.2))
+    focus_duration=15.,focus_critical_chance=.2))
 definitions=[]
 for name,source,number in zip(names,sources,numbers):
     d=load(root+'/DA_'+name)

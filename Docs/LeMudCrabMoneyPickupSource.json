@@ -1,0 +1,41 @@
+{
+  "author": "LeMudCrab",
+  "title": "Money Pickup",
+  "source_url": "https://freesound.org/people/LeMudCrab/sounds/163451/",
+  "download_url": "https://cdn.freesound.org/previews/163/163451_2263027-hq.ogg",
+  "source_type": "Public HQ OGG preview, not the original WAV",
+  "license": "CC0 1.0",
+  "attribution_required": false,
+  "sha256": "484b05b20871d4850a888a9297c5ed31b8b0b24c9a4c83cf9de1268081cba61e",
+  "asset": "/Game/Asset/DownloadedAudio/Freesound/LeMudCrab/SW_MoneyPickup.SW_MoneyPickup",
+  "duration": 0.21551020443439484,
+  "processing": "No trimming; pitch variation 0.97..1.03 at playback",
+  "changes": [
+    {
+      "event": "<UmbraAudioEvent.PICKUP_SUCCESS: 16>",
+      "before": [
+        "/Game/Asset/Audio/Asset/UI/put_item.put_item"
+      ],
+      "after": [
+        "/Game/Asset/Audio/Asset/UI/put_item.put_item"
+      ]
+    },
+    {
+      "event": "<UmbraAudioEvent.GOLD_PICKUP: 34>",
+      "before": [
+        "/Game/Asset/DownloadedAudio/Freesound/LeMudCrab/SW_MoneyPickup.SW_MoneyPickup"
+      ],
+      "after": [
+        "/Game/Asset/DownloadedAudio/Freesound/LeMudCrab/SW_MoneyPickup.SW_MoneyPickup"
+      ]
+    }
+  ],
+  "ordinary_source": [
+    "C:/Users/kfkssq/Downloads/freesound_community-put_item-83043.mp3"
+  ],
+  "preview_mp3_sha256": "0612157de82da7e04e798ea81e6ec264e38d95b2c9a513994e283a82bf612696",
+  "previous_binding": {
+    "PickupSuccess": "/Game/Asset/Audio/Asset/Loot/Pickup",
+    "GoldPickup": "/Game/Asset/Audio/Asset/Loot/SW_GoldPickup"
+  }
+}

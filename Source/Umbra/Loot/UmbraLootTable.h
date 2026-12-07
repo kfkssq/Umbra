@@ -4,6 +4,7 @@
 #include "Engine/DataAsset.h"
 #include "Items/UmbraItemClassification.h"
 #include "Equipment/UmbraEquipmentSlot.h"
+#include "GameplayTagContainer.h"
 #include "UmbraLootTable.generated.h"
 
 class UUmbraItemDefinition;
@@ -61,6 +62,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) float EquipmentDropChance = 1.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 MinEquipmentCount = 1;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 MaxEquipmentCount = 1;
+	/** Independent extra piece after the gate; elite 1 guaranteed + 20% extra uses count 1. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(ClampMin="0", ClampMax="1")) float ExtraEquipmentChance = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) FGameplayTagContainer GenerationSourceTags;
 	bool ValidateTypeGroups(FString& Error) const;
 #if WITH_EDITOR
 	virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;

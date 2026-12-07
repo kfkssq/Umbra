@@ -33,7 +33,7 @@ specs=[
  dict(name='Guard',title='坚盾防御',key='Three',label='3',tag='Five',anim='Deflect_InPlace',icon='08361',mode=u.UmbraSkillExecution.GUARD,
       cost=20.,cooldown=9.,radius=100.,mult=0.,strike=.1,rate=1.133333/2.5,
       active='Deflect/FX/P_Greystone_Deflect_Looping',effect=None),
- dict(name='StoneRecovery',title='石化复苏',key='Four',label='4',tag='Six',anim='Ability_Ultimate',icon='08421',mode=u.UmbraSkillExecution.STONE_RECOVERY,
+ dict(name='StoneRecovery',title='凤凰俯冲',key='Four',label='4',tag='Six',anim='Ability_Ultimate',icon='08421',mode=u.UmbraSkillExecution.STONE_RECOVERY,
       cost=40.,cooldown=20.,radius=350.,mult=1.25,strike=3.333333,rate=1.,
       active='Ultimate/FX/P_Greystone_Ultimate_Stone',effect='Ultimate/FX/P_Greystone_HToKill_Resurrect')]
 

@@ -107,7 +107,7 @@ Designer Image显示的是RT最近一帧；如果还没有任何Capture写入新
 ## 5. 运行时仍由逻辑管理的部分
 
 - 打开且切到装备页：读取子BP配置、同步玩家主体Mesh/Materials、恢复循环Idle或专用AnimBP，启动Capture Timer。
-- 切离装备页/关闭：停止Capture与主体Mesh更新，暂时关灯；保留RT最近画面，不清空输出。
+- 切离装备页/关闭：装备菜单释放预览 Actor 与 Capture 的 RT 引用，保留 RT 最近画面；重开时按原 Blueprint 配置重建。单独调用预览组件的 SetPreviewActive(false) 仍只暂停，不释放。
 - 运行时接管实例的Capture Every Frame/OnMovement会关闭，由30Hz Timer驱动，避免菜单关闭后仍捕获。
 - 运行时重建ShowOnly只包含本展示Actor的组件；禁用展示碰撞/阴影、开启仅捕获可见。原玩家和HUD捕获实例不参与。
 - 专用RT只允许一个游戏Capture使用；误填HUD RT或另一实例共用RT会输出警告并拒绝开启，不强抢输出。多本地预览需要不同RT；也可显式切回下面的旧隔离模式。

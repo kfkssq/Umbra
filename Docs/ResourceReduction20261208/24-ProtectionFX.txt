@@ -1,0 +1,72 @@
+组号 24 | /Game/Asset/ProtectionFX
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 66 个文件，0.039 GiB
+资产类型：Texture2D=32, NiagaraSystem=12, MaterialInstanceConstant=10, Material=5, NiagaraEmitter=2, StaticMesh=2, LevelSequence=1, World=1, MapBuildDataRegistry=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+24-0001 | 0.025 MiB | LevelSequence | Content/Asset/ProtectionFX/Demo/DemoLevelSequence.uasset | 引用者 1
+24-0002 | 0.102 MiB | NiagaraEmitter | Content/Asset/ProtectionFX/FX/Emitters/NE_Glyph.uasset | 引用者 2
+24-0003 | 0.112 MiB | NiagaraEmitter | Content/Asset/ProtectionFX/FX/Emitters/NE_Sparkles.uasset | 引用者 1
+24-0004 | 0.552 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Breastplate.uasset | 引用者 1
+24-0005 | 0.933 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_DoubleShields.uasset | 引用者 1
+24-0006 | 0.611 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Heart.uasset | 引用者 1
+24-0007 | 1.429 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Helmet.uasset | 引用者 1
+24-0008 | 0.580 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Honeycomb.uasset | 引用者 1
+24-0009 | 0.584 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Honeycomb_Wide.uasset | 引用者 1
+24-0010 | 0.633 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Shield.uasset | 引用者 1
+24-0011 | 0.902 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_ShieldSpin.uasset | 引用者 1
+24-0012 | 0.612 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Shield_Pristine.uasset | 引用者 1
+24-0013 | 0.632 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Stars.uasset | 引用者 1
+24-0014 | 0.649 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_Swords.uasset | 引用者 1
+24-0015 | 1.197 MiB | NiagaraSystem | Content/Asset/ProtectionFX/FX/NS_TripleShields.uasset | 引用者 1
+24-0016 | 0.108 MiB | World | Content/Asset/ProtectionFX/Maps/Overview.umap | 引用者 0
+24-0017 | 1.501 MiB | MapBuildDataRegistry | Content/Asset/ProtectionFX/Maps/Overview_BuiltData.uasset | 引用者 1
+24-0018 | 0.091 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Breastplate.uasset | 引用者 1
+24-0019 | 0.074 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Glyph_Defence.uasset | 引用者 1
+24-0020 | 0.072 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Glyph_Helmet.uasset | 引用者 3
+24-0021 | 0.087 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Heart.uasset | 引用者 1
+24-0022 | 0.095 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Helmet.uasset | 引用者 1
+24-0023 | 0.091 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Shield_Polished.uasset | 引用者 1
+24-0024 | 0.087 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Shield_Wooden.uasset | 引用者 1
+24-0025 | 0.108 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Shield_Worn.uasset | 引用者 1
+24-0026 | 0.083 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Star.uasset | 引用者 1
+24-0027 | 0.076 MiB | MaterialInstanceConstant | Content/Asset/ProtectionFX/Materials/MI_Sword.uasset | 引用者 1
+24-0028 | 0.077 MiB | Material | Content/Asset/ProtectionFX/Materials/M_Glyphs.uasset | 引用者 2
+24-0029 | 0.078 MiB | Material | Content/Asset/ProtectionFX/Materials/M_Honeycomb.uasset | 引用者 1
+24-0030 | 0.078 MiB | Material | Content/Asset/ProtectionFX/Materials/M_Honeycomb_Wide.uasset | 引用者 1
+24-0031 | 0.073 MiB | Material | Content/Asset/ProtectionFX/Materials/M_Sparkles.uasset | 引用者 3
+24-0032 | 0.140 MiB | Material | Content/Asset/ProtectionFX/Materials/M_WoodenSlabFloor.uasset | 引用者 1
+24-0033 | 0.092 MiB | StaticMesh | Content/Asset/ProtectionFX/Meshes/SM_Circle.uasset | 引用者 3
+24-0034 | 0.098 MiB | StaticMesh | Content/Asset/ProtectionFX/Meshes/SM_Plane_Simple.uasset | 引用者 3
+24-0035 | 0.714 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Armor.uasset | 引用者 1
+24-0036 | 0.546 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Armor_Normal.uasset | 引用者 1
+24-0037 | 0.539 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Armor_Roughness.uasset | 引用者 1
+24-0038 | 0.083 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Glyph_Helmet.uasset | 引用者 1
+24-0039 | 0.099 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Glyphs_Shield.uasset | 引用者 1
+24-0040 | 0.462 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Heart.uasset | 引用者 1
+24-0041 | 0.131 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Heart_Normal.uasset | 引用者 1
+24-0042 | 0.189 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Helemet_Roughness.uasset | 引用者 1
+24-0043 | 0.653 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Helmet.uasset | 引用者 1
+24-0044 | 0.543 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Helmet_Normal.uasset | 引用者 1
+24-0045 | 0.295 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_HoneycombGate.uasset | 引用者 1
+24-0046 | 1.343 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_HoneycombGate_Normal.uasset | 引用者 1
+24-0047 | 0.222 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_HoneycombShield.uasset | 引用者 1
+24-0048 | 1.176 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_HoneycombShield_Normal.uasset | 引用者 1
+24-0049 | 0.884 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Polished.uasset | 引用者 1
+24-0050 | 0.448 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Polished_Normal.uasset | 引用者 1
+24-0051 | 0.928 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Polished_Roughness.uasset | 引用者 1
+24-0052 | 0.725 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Wood.uasset | 引用者 1
+24-0053 | 0.305 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Wood_Normal.uasset | 引用者 1
+24-0054 | 0.541 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Wood_Roughness.uasset | 引用者 1
+24-0055 | 1.314 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Worn.uasset | 引用者 1
+24-0056 | 1.030 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Worn_Normal.uasset | 引用者 1
+24-0057 | 0.328 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Shield_Worn_Roughness.uasset | 引用者 1
+24-0058 | 0.038 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Sparkle.uasset | 引用者 1
+24-0059 | 0.342 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Star.uasset | 引用者 1
+24-0060 | 0.217 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Star_Normal.uasset | 引用者 1
+24-0061 | 1.246 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Sword.uasset | 引用者 1
+24-0062 | 0.099 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Sword_Normal.uasset | 引用者 1
+24-0063 | 0.058 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Sword_Roughness.uasset | 引用者 1
+24-0064 | 3.988 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Wood1_BaseColor.uasset | 引用者 1
+24-0065 | 5.788 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Wood1_Normal.uasset | 引用者 1
+24-0066 | 1.554 MiB | Texture2D | Content/Asset/ProtectionFX/Textures/T_Wood1_OcclusionRoughnessMetallic.uasset | 引用者 1

@@ -1,0 +1,18 @@
+{
+  "author": "drummyfish",
+  "source": "https://opengameart.org/content/fantasy-rpg-icons-2",
+  "license": "CC0 1.0",
+  "download": "https://opengameart.org/sites/default/files/fantasy_rpg_icons_2.zip",
+  "source_file": "SourceAssets\\DrummyfishFantasyRPGIcons2\\icon_moneygold_transparent.png",
+  "sha256": "a21cd16daec93f477110d3638a78d3cac208e6037626f2fa0f10acffa3cf8f09",
+  "archive_sha256": "51ef8b8201b5414d4bd9c4d64c417083b916a80eb2c8636a6ceafacb060bf83d",
+  "asset": "/Game/Asset/DrummyfishFantasyRPGIcons2/icon_moneygold",
+  "shared_currency_asset": "/Game/Items/Currency/T_GoldPile",
+  "original_sha256": "759cb8ef73a832ff79621f39d7ed9618bfb40be1ee9a625fd7ce31cca8ef5841",
+  "modifications": "Built-in image_gen background extraction, transparent alpha, enlarged painted derivative. Existing shared currency texture reimported through Unreal.",
+  "prompt": "Use case: background-extraction. Edit this CC0 hand-painted fantasy RPG gold currency icon. Remove only the dark square background, making it fully transparent alpha. Preserve the composition, overlapping gold coins, embossed engraving, warm gold color and hand-painted style. Clean crisp silhouette readable at 24-32 px. No new objects, no text, no surrounding shadow, no checkerboard baked into image. Keep coins centered, almost filling square with a narrow safe margin. Output production transparent PNG.",
+  "references": [
+    "https://bg3.wiki/wiki/Gold",
+    "https://www.gamepressure.com/originalsinii/interface/z491a9"
+  ]
+}

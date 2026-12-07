@@ -4,6 +4,9 @@
 
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Characters/UmbraEnemyCharacter.h"
+#include "Characters/UmbraEnemyControlComponent.h"
+#include "AbilitySystem/UmbraAttributeSet.h"
+#include "AbilitySystemComponent.h"
 #include "GameplayTags/UmbraGameplayTags.h"
 
 UUmbraHitReactAbility::UUmbraHitReactAbility()
@@ -19,6 +22,8 @@ UUmbraHitReactAbility::UUmbraHitReactAbility()
 	ActivationBlockedTags.AddTag(UmbraGameplayTags::State_HitReact);
 	ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Dead);
 	ActivationBlockedTags.AddTag(UmbraGameplayTags::State_SuperArmor);
+    ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Stunned);
+    ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Frozen);
 
 	FAbilityTriggerData TriggerData;
 	TriggerData.TriggerTag = UmbraGameplayTags::Event_Combat_HitReceived;
@@ -35,6 +40,12 @@ void UUmbraHitReactAbility::ActivateAbility(
 	Super::ActivateAbility(Handle, ActorInfo, ActivationInfo, TriggerEventData);
 
 	const AUmbraEnemyCharacter* Enemy = ActorInfo ? Cast<AUmbraEnemyCharacter>(ActorInfo->AvatarActor.Get()) : nullptr;
+	// Opted-in enemies react exactly once from authoritative settlement. Even an unbroken
+	// poise bar must never let this legacy montage steal the active attack slot.
+	if (Enemy && Enemy->CrowdControl && Enemy->CrowdControl->bUsePoiseReactions)
+	{ FinishHitReact(true); return; }
+    if (Enemy && Enemy->GetAbilitySystemComponent()->GetNumericAttribute(UUmbraAttributeSet::GetToughnessAttribute()) > 0.f)
+    { FinishHitReact(true); return; }
 	UAnimMontage* HitReactMontage = Enemy ? Enemy->GetHitReactMontage() : nullptr;
 	if (!HitReactMontage || !CommitAbility(Handle, ActorInfo, ActivationInfo))
 	{

@@ -1,0 +1,50 @@
+组号 22 | /Game/Asset/Undead_Knight
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 44 个文件，0.063 GiB
+资产类型：StaticMesh=16, Texture2D=9, SkeletalMesh=3, PhysicsAsset=3, Skeleton=3, AnimSequence=2, Blueprint=2, MaterialInstanceConstant=2, Material=2, World=1, MapBuildDataRegistry=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+22-0001 | 0.267 MiB | AnimSequence | Content/Asset/Undead_Knight/Animation/Anim_Undead_Knight_Third_Person_Prone_To_Stand.uasset | 引用者 0
+22-0002 | 0.157 MiB | AnimSequence | Content/Asset/Undead_Knight/Animation/Anim_Undead_Knight_Third_Person_Walk.uasset | 引用者 1
+22-0003 | 0.026 MiB | Blueprint | Content/Asset/Undead_Knight/Blueprint/SK_Undead_Knight_Blueprint.uasset | 引用者 1
+22-0004 | 0.027 MiB | Blueprint | Content/Asset/Undead_Knight/Blueprint/SK_Undead_Knight_Cloth_Blueprint.uasset | 引用者 1
+22-0005 | 0.133 MiB | World | Content/Asset/Undead_Knight/Map/Undead_Knight.umap | 引用者 0
+22-0006 | 2.538 MiB | MapBuildDataRegistry | Content/Asset/Undead_Knight/Map/Undead_Knight_BuiltData.uasset | 引用者 1
+22-0007 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Undead_Knight/Material/Instance/M_Head_Inst.uasset | 引用者 2
+22-0008 | 0.006 MiB | MaterialInstanceConstant | Content/Asset/Undead_Knight/Material/Instance/M_TW_sword_Inst.uasset | 引用者 3
+22-0009 | 0.008 MiB | Material | Content/Asset/Undead_Knight/Material/M_Shield.uasset | 引用者 2
+22-0010 | 0.014 MiB | Material | Content/Asset/Undead_Knight/Material/M_TW_sword.uasset | 引用者 1
+22-0011 | 0.159 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Acess.uasset | 引用者 1
+22-0012 | 0.148 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Armor.uasset | 引用者 1
+22-0013 | 0.091 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Armor_2.uasset | 引用者 1
+22-0014 | 0.250 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Boots.uasset | 引用者 1
+22-0015 | 0.025 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Cloak.uasset | 引用者 1
+22-0016 | 0.053 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Cloth.uasset | 引用者 1
+22-0017 | 0.055 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Fur.uasset | 引用者 1
+22-0018 | 0.220 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Glove.uasset | 引用者 1
+22-0019 | 0.104 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Hand.uasset | 引用者 1
+22-0020 | 0.115 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Head.uasset | 引用者 1
+22-0021 | 0.081 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Helmet.uasset | 引用者 1
+22-0022 | 0.249 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Leg.uasset | 引用者 1
+22-0023 | 0.148 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_SM_Armor.uasset | 引用者 0
+22-0024 | 0.041 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Shield.uasset | 引用者 2
+22-0025 | 0.116 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_TW_Sword.uasset | 引用者 2
+22-0026 | 0.442 MiB | StaticMesh | Content/Asset/Undead_Knight/Mesh/Separate/SM_Top.uasset | 引用者 1
+22-0027 | 0.093 MiB | SkeletalMesh | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_One_Hand.uasset | 引用者 1
+22-0028 | 0.014 MiB | PhysicsAsset | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_One_Hand_PhysicsAsset.uasset | 引用者 1
+22-0029 | 0.002 MiB | Skeleton | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_One_Hand_Skeleton.uasset | 引用者 1
+22-0030 | 0.100 MiB | SkeletalMesh | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_Shield.uasset | 引用者 1
+22-0031 | 0.015 MiB | PhysicsAsset | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_Shield_PhysicsAsset.uasset | 引用者 1
+22-0032 | 0.002 MiB | Skeleton | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_Shield_Skeleton.uasset | 引用者 1
+22-0033 | 0.333 MiB | SkeletalMesh | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_TW_Hand.uasset | 引用者 1
+22-0034 | 0.042 MiB | PhysicsAsset | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_TW_Hand_PhysicsAsset.uasset | 引用者 1
+22-0035 | 0.002 MiB | Skeleton | Content/Asset/Undead_Knight/Mesh/Separate/Skeletal_Mesh/Weapon/SK_Undead_Knight_TW_Hand_Skeleton.uasset | 引用者 1
+22-0036 | 0.034 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/4.uasset | 引用者 0
+22-0037 | 11.486 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_Head_OcclusionRoughnessMetallic.uasset | 引用者 0
+22-0038 | 5.207 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_Shield_BaseColor.uasset | 引用者 1
+22-0039 | 5.635 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_Shield_Normal.uasset | 引用者 1
+22-0040 | 6.830 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_Shield_OcclusionRoughnessMetallic.uasset | 引用者 1
+22-0041 | 9.761 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_TW_Sword_BaseColor.uasset | 引用者 2
+22-0042 | 0.193 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_TW_Sword_ID.uasset | 引用者 2
+22-0043 | 6.255 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_TW_Sword_Normal.uasset | 引用者 2
+22-0044 | 12.816 MiB | Texture2D | Content/Asset/Undead_Knight/Textures/T_Undead_Knight_TW_Sword_OcclusionRoughnessMetallic.uasset | 引用者 2

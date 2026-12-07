@@ -7,6 +7,10 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TimerManager.h"
 #include "Umbra.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraComponent.h"
+#include "NiagaraSystem.h"
+#include "Components/CapsuleComponent.h"
 
 bool AUmbraPlayerController::CanPickupItems() const
 {
@@ -28,12 +32,12 @@ bool AUmbraPlayerController::IsWithinPickupRange(const AUmbraWorldItem* Item) co
 
 AUmbraWorldItem* AUmbraPlayerController::GetWorldItemUnderCursor() const
 {
-	if (!IsLocalPlayerController() || bCharacterMenuOpen || IsPointerOverAttributeDebugPanel()) return nullptr;
+	if (!IsLocalPlayerController() || IsCharacterMenuOpen() || IsPointerOverAttributeDebugPanel()) return nullptr;
 	if (auto* LabelItem = GetWorldItemLabelUnderCursor()) return LabelItem;
 	FHitResult Hit;
 	// Complex visibility queries cover the displayed weapon, including parts outside
 	// the root pickup sphere. Keep the original simple query as the no-mesh fallback.
-	if (GetHitResultUnderCursor(ECC_Visibility, true, Hit) && Hit.bBlockingHit)
+	if (GetCameraAwareCursorHit(Hit, true) && Hit.bBlockingHit)
 	{
 		if (auto* Item = Cast<AUmbraWorldItem>(Hit.GetActor())) return Item;
 	}
@@ -136,4 +140,35 @@ void AUmbraPlayerController::ReportPickupResult(EUmbraPickupResult Result)
 		UUmbraAudioFunctionLibrary::PlayUI(this, EUmbraAudioEvent::PickupFailed, {});
 	UE_LOG(LogUmbra, Log, TEXT("Pickup: %s"), *UEnum::GetValueAsString(Result));
 	BP_PickupResult(Result);
+}
+
+void AUmbraPlayerController::ClientGoldPickup_Implementation()
+{
+	UUmbraAudioFunctionLibrary::PlayUI(this, EUmbraAudioEvent::GoldPickup, {});
+}
+
+void AUmbraPlayerController::ClientLevelUp_Implementation(int32 NewLevel)
+{
+	if (!IsLocalController() || NewLevel < 2) return;
+	UUmbraAudioFunctionLibrary::PlayUI(this, EUmbraAudioEvent::LevelUp, {});
+	if (auto* PlayerCharacter = Cast<ACharacter>(GetPawn()))
+	{
+		if (auto* System = LevelUpEffect.LoadSynchronous())
+		{
+			const FVector Offset(0, 0, -PlayerCharacter->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+			auto* FX = UNiagaraFunctionLibrary::SpawnSystemAttached(System, PlayerCharacter->GetRootComponent(), NAME_None,
+				Offset, FRotator::ZeroRotator, EAttachLocation::KeepRelativeOffset, true);
+			if (FX)
+			{
+				FX->SetRelativeScale3D(FVector(FMath::Clamp(LevelUpEffectScale, 0.1f, 3.f)));
+				// A hard lifetime bounds imported looping emitters, even if the pawn is destroyed.
+				FTimerHandle Expiry;
+				GetWorldTimerManager().SetTimer(Expiry, [WeakFX=TWeakObjectPtr<UNiagaraComponent>(FX)]
+				{
+					if (WeakFX.IsValid()) WeakFX->DestroyComponent();
+				}, 6.f, false);
+			}
+		}
+	}
+	UE_LOG(LogUmbra, Log, TEXT("LevelUpFeedback Level=%d"), NewLevel);
 }

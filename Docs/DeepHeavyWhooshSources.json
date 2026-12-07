@@ -1,0 +1,12 @@
+{
+  "author": "Qvantor",
+  "license": "CC0",
+  "source_url": "https://freesound.org/people/Qvantor/sounds/877977/",
+  "original_sha256": "424aad8fe5980535ed48baecb2e969ab86011b56428fb9ee146eac44e58cbcab",
+  "original_duration": 3.000645875930786,
+  "derived_sha256": "28bbe0b55be05496dad256c3f1c655bf5273118874ad10b3e887d95b73cfbe92",
+  "crop_start": 0.33,
+  "duration": 0.8333333134651184,
+  "fade_seconds": 0.015,
+  "processing": "mono average, 16-bit, unchanged pitch and gain"
+}

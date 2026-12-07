@@ -101,17 +101,23 @@ bool UUmbraAudioSubsystem::Play(UObject* Emitter, EUmbraAudioEvent Event, const 
 		Library = DefaultLibrary;
 		Entry = Library ? Library->Find(Event, Context) : nullptr;
 	}
-	if (!Entry) return false;
+	if (!Entry)
+	{
+		if (Event == EUmbraAudioEvent::DamageImpact) UE_LOG(LogUmbra, Warning, TEXT("Missing DamageImpact form=%d style=%d surface=%d"), int32(Context.DamageForm), int32(Context.DamageStyle), int32(Context.Surface));
+		return false;
+	}
+	const uint32 Family = uint32(Event) | (Event == EUmbraAudioEvent::DamageImpact ? (uint32(Context.DamageForm) << 8) | (uint32(Context.DamageStyle) << 16) : 0);
 	TArray<USoundBase*, TInlineAllocator<8>> Sounds;
 	for (USoundBase* Sound : Entry->Sounds) if (IsValid(Sound)) Sounds.Add(Sound);
 	if (Sounds.IsEmpty()) return false;
 	const double Now = World->GetRealTimeSeconds(); // UI remains usable while the world is paused.
 	// Event-driven pruning bounds lifetime without a housekeeping tick or retaining actors/widgets.
 	for (auto It = NextEmitterTimes.CreateIterator(); It; ++It) if (!It.Key().IsValid()) It.RemoveCurrent();
+	for (auto It=LastSounds.CreateIterator(); It; ++It) if (!It.Key().IsValid()) It.RemoveCurrent();
 	auto& Times = NextEmitterTimes.FindOrAdd(Emitter);
 	const bool bRaritySpawn = Event == EUmbraAudioEvent::LootSpawn && Context.bHasRarity;
-	const double GlobalNext = bRaritySpawn ? NextLootSpawnTimes.FindRef(Context.Rarity) : NextGlobalTimes.FindRef(Event);
-	if (Now < Times.FindRef(Event) || Now < GlobalNext) return false;
+	const double GlobalNext = bRaritySpawn ? NextLootSpawnTimes.FindRef(Context.Rarity) : NextGlobalTimes.FindRef(Family);
+	if (Now < Times.FindRef(Family) || Now < GlobalNext) return false;
 	const float Chance = Safe(Entry->Probability, 0.f, 0.f, 1.f);
 	if (Chance <= 0.f || (Chance < 1.f && AudioRandom.FRand() >= Chance)) return false;
 	const float* LibraryVolume = Library->CategoryVolumes.Find(Entry->Category);
@@ -120,22 +126,31 @@ bool UUmbraAudioSubsystem::Play(UObject* Emitter, EUmbraAudioEvent Event, const 
 		* (LibraryVolume ? Safe(*LibraryVolume, 1.f, 0.f, 4.f) : 1.f)
 		* (RuntimeVolume ? *RuntimeVolume : 1.f);
 	if (Volume <= 0.f) return false;
-	Times.Add(Event, Now + Safe(Entry->Cooldown, 0.08f, 0.f, 3600.f));
+	Times.Add(Family, Now + Safe(Entry->Cooldown, 0.08f, 0.f, 3600.f));
 	const double Next = Now + Safe(Entry->GlobalCooldown, 0.015f, 0.f, 60.f);
 	if (bRaritySpawn) NextLootSpawnTimes.Add(Context.Rarity, Next);
-	else NextGlobalTimes.Add(Event, Next);
+	else NextGlobalTimes.Add(Family, Next);
 	const float Low = Safe(Entry->PitchMin, 1.f, 0.25f, 4.f);
 	const float High = Safe(Entry->PitchMax, 1.f, 0.25f, 4.f);
-	const float Pitch = AudioRandom.FRandRange(FMath::Min(Low, High), FMath::Max(Low, High));
-	USoundBase* Sound = Sounds[AudioRandom.RandHelper(Sounds.Num())];
+	const float Pitch = AudioRandom.FRandRange(FMath::Min(Low, High), FMath::Max(Low, High))
+		* (Event == EUmbraAudioEvent::Critical ? Safe(Context.PitchMultiplier, 1.f, 1.f, 1.2f) : 1.f);
+    auto& Last=LastSounds.FindOrAdd(Emitter).FindOrAdd(Family);
+    if (Sounds.Num()>1 && Last.IsValid())
+    {
+        // Exclude all duplicates of the preceding asset; preserve single-sound rows.
+        auto Choices=Sounds; Choices.Remove(Last.Get());
+        if (!Choices.IsEmpty()) Sounds=MoveTemp(Choices);
+    }
+    USoundBase* Sound = Sounds[AudioRandom.RandHelper(Sounds.Num())];
+    Last=Sound;
 	USoundConcurrency* Concurrency = Entry->Concurrency ? Entry->Concurrency.Get() : DefaultConcurrency.Get();
 	if (Entry->bSpatial && !bForce2D)
 		UGameplayStatics::PlaySoundAtLocation(World, Sound, Location, FRotator::ZeroRotator, Volume, Pitch, 0.f,
 			Entry->Attenuation ? Entry->Attenuation.Get() : DefaultAttenuation.Get(), Concurrency, Cast<AActor>(Emitter));
 	else
 		UGameplayStatics::PlaySound2D(World, Sound, Volume, Pitch, 0.f, Concurrency, nullptr, true);
-	UE_LOG(LogUmbra, Verbose, TEXT("AudioDispatch event=%s rarity=%d sound=%s emitter=%s"),
-		*UEnum::GetValueAsString(Event), int32(Context.Rarity), *GetPathNameSafe(Sound), *GetNameSafe(Emitter));
+	UE_LOG(LogUmbra, Verbose, TEXT("AudioDispatch event=%s rarity=%d sound=%s emitter=%s skill=%s time=%.3f pitch=%.3f form=%d style=%d surface=%d phase=%d"),
+		*UEnum::GetValueAsString(Event), int32(Context.Rarity), *GetPathNameSafe(Sound), *GetNameSafe(Emitter), *Context.SkillId.ToString(),World->GetTimeSeconds(),Pitch,int32(Context.DamageForm),int32(Context.DamageStyle),int32(Context.Surface),int32(Context.DamagePhase));
 #if WITH_DEV_AUTOMATION_TESTS
 	OnDispatchedForTest.Broadcast(Emitter, Event, Context);
 #endif

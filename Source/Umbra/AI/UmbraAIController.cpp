@@ -4,6 +4,8 @@
 
 #include "AbilitySystemComponent.h"
 #include "Characters/UmbraEnemyCharacter.h"
+#include "Characters/UmbraEnemyControlComponent.h"
+#include "Characters/UmbraEnemyDefenseComponent.h"
 #include "Characters/UmbraPlayerCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameplayTags/UmbraGameplayTags.h"
@@ -31,6 +33,7 @@ void AUmbraAIController::OnPossess(APawn* InPawn)
 
 void AUmbraAIController::OnUnPossess()
 {
+	bDefenseResetPending = false;
 	CombatTarget.Reset();
 	Super::OnUnPossess();
 }
@@ -44,7 +47,15 @@ void AUmbraAIController::Tick(float DeltaSeconds)
 		StopMovement();
 		return;
 	}
-	if (!Enemy->IsAIBehaviorEnabled())
+    if ((Enemy->CrowdControl && Enemy->CrowdControl->IsControlled()) || Enemy->GetAbilitySystemComponent()->HasMatchingGameplayTag(UmbraGameplayTags::State_Stunned)
+        || Enemy->GetAbilitySystemComponent()->HasMatchingGameplayTag(UmbraGameplayTags::State_Frozen)
+        || Enemy->GetCharacterMovement()->IsFalling())
+    {
+        // Preserve externally applied launch velocity; resume navigation/attacks after landing.
+        StopMovement();
+        return;
+    }
+    if (!Enemy->IsAIBehaviorEnabled())
 	{
 		// Remain possessed so the normal controller can resume on the next play session.
 		// Do not disable character/GAS ticking: passive targets still receive hits and die.
@@ -58,6 +69,11 @@ void AUmbraAIController::Tick(float DeltaSeconds)
 		return;
 	}
 
+	if (bDefenseResetPending && FVector::DistSquared2D(Enemy->GetActorLocation(), SpawnLocation) <= FMath::Square(100.f))
+	{
+		if (Enemy->Defenses) Enemy->Defenses->ResetDefenses();
+		bDefenseResetPending = false;
+	}
 	APawn* Target = CombatTarget.Get();
 	if (!IsValid(Target) || Target->IsActorBeingDestroyed())
 	{
@@ -65,6 +81,7 @@ void AUmbraAIController::Tick(float DeltaSeconds)
 		if (Target && FVector::DistSquared2D(Enemy->GetActorLocation(), Target->GetActorLocation()) <= FMath::Square(DetectionRange))
 		{
 			CombatTarget = Target;
+			bDefenseResetPending = false;
 			Enemy->SetCombatTarget(Target);
 		}
 		else
@@ -138,6 +155,7 @@ void AUmbraAIController::ClearCombatTarget(bool bMoveHome)
 	StopMovement();
 	if (bMoveHome && bReturnToSpawn)
 	{
+		bDefenseResetPending = true;
 		MoveToLocation(SpawnLocation, 25.0f, true, true, true, false, nullptr, true);
 	}
 }

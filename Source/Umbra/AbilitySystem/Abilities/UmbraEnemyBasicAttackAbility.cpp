@@ -10,6 +10,9 @@
 #include "Characters/UmbraEnemyCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameplayTags/UmbraGameplayTags.h"
+#include "Characters/UmbraPlayerCharacter.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
 
 UUmbraEnemyBasicAttackAbility::UUmbraEnemyBasicAttackAbility()
 {
@@ -22,6 +25,8 @@ UUmbraEnemyBasicAttackAbility::UUmbraEnemyBasicAttackAbility()
 	ActivationOwnedTags.AddTag(UmbraGameplayTags::State_Attacking);
 	ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Attacking);
 	ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Dead);
+    ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Stunned);
+    ActivationBlockedTags.AddTag(UmbraGameplayTags::State_Frozen);
 }
 
 void UUmbraEnemyBasicAttackAbility::ActivateAbility(FGameplayAbilitySpecHandle Handle,
@@ -88,7 +93,15 @@ void UUmbraEnemyBasicAttackAbility::HandleHitWindow(FGameplayEventData Payload)
 	Request.EffectClass = DamageEffectClass;
 	Request.Config = DamageConfig;
 	Request.Level = GetAbilityLevel();
-	UmbraDamage::Apply(GetAbilitySystemComponentFromActorInfo(), TargetASC, Request);
+    if(!bAreaAttack){UmbraDamage::Apply(GetAbilitySystemComponentFromActorInfo(),TargetASC,Request);return;}
+    FCollisionObjectQueryParams Objects;Objects.AddObjectTypesToQuery(ECC_WorldStatic);Objects.AddObjectTypesToQuery(ECC_WorldDynamic);
+    for(TActorIterator<AUmbraPlayerCharacter> It(Enemy->GetWorld());It;++It)
+    {
+        if(It->IsDead() || FVector::DistSquared2D(Enemy->GetActorLocation(),It->GetActorLocation())>FMath::Square(HitRadius))continue;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(EnemyAreaStrike),false,Enemy);Query.AddIgnoredActor(*It);FHitResult Block;
+        if(Enemy->GetWorld()->LineTraceSingleByObjectType(Block,Enemy->GetActorLocation(),It->GetActorLocation(),Objects,Query))continue;
+        if(auto* VictimASC=UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(*It))UmbraDamage::Apply(GetAbilitySystemComponentFromActorInfo(),VictimASC,Request);
+    }
 }
 
 void UUmbraEnemyBasicAttackAbility::FinishAttack(bool bCancelled)

@@ -1,0 +1,217 @@
+{
+  "origin": "BattleSoundSources.json",
+  "recipe_script": "Scripts/prepare_battle_skill_audio.py",
+  "sample_rate": 48000,
+  "bits": 16,
+  "channels": 1,
+  "clips": [
+    {
+      "name": "WaveCharge",
+      "duration": 0.65,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Air/Warmup_Short/Air_Warmup_Short_1_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "WaveRelease",
+      "duration": 0.55,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Sword/Sword_On_Flesh_Sword_1",
+          "gain": 0.8
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Air/Hit/Air_Hit_1_M",
+          "gain": 0.55
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "WaveFlight",
+      "duration": 0.8,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Air/Warmup_Short/Air_Warmup_Short_2_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "OrbitSummon",
+      "duration": 0.65,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Buff/Generic_Buff_2_M",
+          "gain": 0.65
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Sword/Sword_On_Flesh_Sword_2",
+          "gain": 0.5
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "OrbitPass",
+      "duration": 0.32,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Sword/Sword_On_Flesh/Sword/Sword_On_Flesh_Sword_3",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "LeapRise",
+      "duration": 0.55,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Air/Warmup_Short/Air_Warmup_Short_3_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "LeapLand",
+      "duration": 1.2,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Earth/Hit/Earth_Hit_1_M",
+          "gain": 1
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Earth/Explosion/Earth_Explosion_2_M",
+          "gain": 0.5
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "ShieldRaise",
+      "duration": 0.65,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Buff/Generic_Buff_3_M",
+          "gain": 0.6
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Shield/Shield/Shield_On_Flesh_Shield_1",
+          "gain": 0.6
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "ShieldHit",
+      "duration": 0.4,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Shield/Shield/Shield_On_Flesh_Shield_2",
+          "gain": 1
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/HolyLight/Hit/HolyLight_Hit_1_M",
+          "gain": 0.35
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "ShieldBreak",
+      "duration": 0.8,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/HolyLight/Hit/HolyLight_Hit_3_M",
+          "gain": 0.75
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Battle/Shield/Shield/Shield_On_Flesh_Shield_3",
+          "gain": 0.8
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "RecoveryCharge",
+      "duration": 2.05,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/EvilDark/Warmup_Long/EvilDark_Warmup_Long_1_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "RecoveryVanish",
+      "duration": 0.4,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Spell_Fizzle/Spell_Fizzle_2_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "RecoveryFall",
+      "duration": 0.85,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Air/Warmup_Short/Air_Warmup_Short_2_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "RecoveryLand",
+      "duration": 2.4,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Earth/Explosion/Earth_Explosion_1_M",
+          "gain": 1
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Earth/Hit/Earth_Hit_3_M",
+          "gain": 0.6
+        },
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Buff/Generic_Buff_1_M",
+          "gain": 0.18
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "FocusStart",
+      "duration": 0.9,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Buff/Generic_Buff_5_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    },
+    {
+      "name": "SoftEnd",
+      "duration": 0.45,
+      "sources": [
+        {
+          "package": "/Game/Asset/BattleSoundLibrary/Magic__Mono/Generic/Spell_Fizzle/Spell_Fizzle_1_M",
+          "gain": 1
+        }
+      ],
+      "peak": 0.78
+    }
+  ]
+}

@@ -16,7 +16,7 @@ struct FUmbraItemInstance
 	UPROPERTY(BlueprintReadOnly) int32 SchemaVersion = 0;
 	UPROPERTY(BlueprintReadOnly) FName DefinitionId;
 	UPROPERTY(BlueprintReadOnly) int32 ItemLevel = 1;
-	/** Presentation metadata; upgrade actions and bonuses are outside this contract. */
+	/** Unified equipment upgrade, 0..25. Original rolls remain immutable. */
 	UPROPERTY(BlueprintReadOnly) int32 UpgradeLevel = 0;
 	UPROPERTY(BlueprintReadOnly) EUmbraItemRarity Rarity = EUmbraItemRarity::Common;
 	UPROPERTY(BlueprintReadOnly) int32 GenerationSeed = 0;
@@ -25,12 +25,19 @@ struct FUmbraItemInstance
 	UPROPERTY(BlueprintReadOnly) int32 Quantity = 1;
 	bool CanStack() const;
 	bool CanStackWith(const FUmbraItemInstance& Other) const;
-	bool UpgradeLegacy();
+	UMBRA_API bool UpgradeLegacy();
 	int32 GetItemLevel() const;
+	float GetIntrinsicArmor() const;
+	float GetIntrinsicMagicResistance() const;
+	float GetWeaponLevelFactor() const;
+	float GetUpgradeMultiplier() const;
+	TArray<FUmbraRolledAffix> GetEffectiveAffixes() const;
+	/** Appraised gold per unit, independent of stack quantity and merchant modifiers. */
+	int64 GetGoldValue() const;
 	FText GetDisplayName() const;
 	EUmbraItemRarity GetRarity() const;
 	/** Reserved special-effect identity only; no gameplay power is granted by this marker. */
-	bool HasSpecialEffect() const { return Definition && Definition->ItemCategory != EUmbraItemCategory::Material && GetRarity() >= EUmbraItemRarity::Legendary; }
+	bool HasSpecialEffect() const { return Definition && Definition->ItemCategory != EUmbraItemCategory::Material && Definition->ItemCategory != EUmbraItemCategory::Currency && GetRarity() >= EUmbraItemRarity::Legendary; }
 	bool IsUnique() const { return GetRarity() == EUmbraItemRarity::Unique; }
 	FLinearColor GetRarityColor() const;
 	bool IsValid() const;

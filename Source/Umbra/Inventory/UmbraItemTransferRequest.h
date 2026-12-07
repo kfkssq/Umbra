@@ -4,7 +4,7 @@
 #include "UmbraItemTransferRequest.generated.h"
 
 UENUM(BlueprintType)
-enum class EUmbraItemTransferOperation : uint8 { Equip, Unequip, Move };
+enum class EUmbraItemTransferOperation : uint8 { Equip, Unequip, Move, MoveRelic };
 
 /** Client identifies its own item and expected view only; never supplies gameplay values or another player. */
 USTRUCT(BlueprintType)

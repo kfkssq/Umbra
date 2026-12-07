@@ -32,8 +32,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USoundConcurrency> DefaultConcurrency;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> DefaultAttenuation;
 	UPROPERTY(Transient) TObjectPtr<USoundConcurrency> LootLoopConcurrency;
-	TMap<TWeakObjectPtr<UObject>, TMap<EUmbraAudioEvent, double>> NextEmitterTimes;
-	TMap<EUmbraAudioEvent, double> NextGlobalTimes;
+	TMap<TWeakObjectPtr<UObject>, TMap<uint32, double>> NextEmitterTimes;
+	TMap<uint32, double> NextGlobalTimes;
+	TMap<TWeakObjectPtr<UObject>, TMap<uint32, TWeakObjectPtr<class USoundBase>>> LastSounds;
 	/** Different rarity spawn cues in the same loot batch must not suppress each other. */
 	TMap<EUmbraItemRarity, double> NextLootSpawnTimes;
 	TMap<EUmbraAudioCategory, float> CategoryVolumes;

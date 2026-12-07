@@ -105,3 +105,5 @@ AddInstance 成功才设置 bPickedUp、关闭显示/碰撞并 Destroy；失败�
 ## 六档 Niagara 光效（2026-11-04）
 
 掉落物新增原生 LootVFX 组件，由 BP_WorldItem 配置六档预设；通过实例刷新接入，与物理、模型加载及拾取清理协作。颜色来源、覆盖优先级和验收见 [LootVFX](LootVFX.md)。旧文档中模型动画/未来扩展的描述不代表已接入该光效，具体以本节及当前源码为准。
+
+2026-11-23：金币独立使用自动拾取Actor，成功转移至同一Inventory事务与堆叠链路；金币类型Currency不加入装备随机表。背包满且无可合并金币时保留地面实体。模型/图标/音效与验证见 [ProgressionAndGold](ProgressionAndGold.md)。

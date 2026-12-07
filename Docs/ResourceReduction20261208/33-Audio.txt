@@ -1,0 +1,7 @@
+组号 33 | /Game/Asset/Audio
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 1 个文件，0.000 GiB
+资产类型：SoundWave=1
+编号沿用原清单；有保留引用的资源不会强删。
+
+33-0006 | 0.026 MiB | SoundWave | Content/Asset/Audio/Asset/Loot/SW_GoldPickup.uasset | 引用者 0

@@ -1,0 +1,15 @@
+{
+  "generator": "built-in imagegen",
+  "status": "Preview only; not imported into Unreal",
+  "reference": "https://wikiwiki.jp/divinity6/Phoenix%20Dive",
+  "prompts": [
+    {
+      "id": "05_PhoenixDive_v3",
+      "prompt": "Create ONE square grayscale game ability icon. Image 1 is the Divinity Original Sin 2 Phoenix Dive icon and is the PRIMARY POSE AND COMPOSITION reference. Follow the human's exact gesture in this tiny reference as faithfully as possible: position, torso tilt, head angle, arm directions, bent legs and negative spaces. Do NOT substitute a front-facing symmetrical superhero landing, a running stance, or a sword stab. Enlarge and reinterpret the reference's actual central figure pose in a simplified silhouette. Preserve its surrounding upward-sweeping phoenix flame shapes and compact composition, translated to grayscale. Images 2 and 3 specify the REQUIRED graphic treatment: pale gray-white flat filled silhouettes, dark gray background slightly lighter at corners, rough hand-cut simple edges and faint soft glow, sparse dark cutouts, broad shapes readable at 48px. Keep the human and surrounding flame shapes separated by dark gaps. Match reference 1's pose more than generic notions of Phoenix Dive; do not redesign the gesture. No realistic textures, no painted armor, no 3D relief, no cartoon face. Strict neutral grayscale for runtime tinting, no orange or red, no text, no numbers, no elaborate border. One single icon."
+    },
+    {
+      "id": "06_BloodthirstSword_v3",
+      "prompt": "Create ONE square skill icon in exactly the graphic style of the supplied existing RPG icons: large near-white and pale gray flat silhouettes on dark charcoal gray slightly lighter at corners, slightly irregular hand-cut edges and faint soft edge glow. Sparse gray negative-space cuts, broad chunky shapes, readable at 48px. Not realism, no hand-painted metal shading, no 3D relief, no ornate engraving. SUBJECT: BLOODTHIRSTY BATTLE FOCUS expressed through a SWORD. One large broad medieval sword diagonally from hilt lower-left to tip upper-right fills most of the square, simple recognizable crossguard, held by a strong clenched gauntleted fist cropped at lower left. Blade feels aggressive and forceful. Bloodthirst motif: a broad irregular dark-gray blood smear along part of the pale blade, ending in two large clearly readable hanging teardrops along its lower edge; three detached pale blood droplets and a short tapered splatter mark on the dark area to the right of the blade. Blood is GRAPHIC SYMBOLIC and entirely grayscale, no red: this must work with runtime tint. The sword and blood drops are the only main symbols. Strong composition, avoid too many small marks. No face, no skull, no severed body parts, no fangs, no text, no arrows, no star glint, no magical flame, no wings, no new decorative frame. Match supplied reference icons' flat simple pictogram style, not a logo badge. One icon only."
+    }
+  ]
+}

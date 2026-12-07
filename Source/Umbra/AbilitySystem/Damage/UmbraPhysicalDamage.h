@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "AbilitySystem/Damage/UmbraTypedDamage.h"
+#include "Characters/UmbraDefenseTypes.h"
 #include "UmbraPhysicalDamage.generated.h"
 
 class UAbilitySystemComponent;
@@ -22,6 +23,7 @@ struct FUmbraPhysicalDamageConfig
 	/** Opt-in typed modes use a native GE; the fields below remain legacy-only. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Damage")
 	FUmbraTypedDamageConfig Typed;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Defense") FUmbraDefenseHitConfig DefenseHit;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Damage")
 	EUmbraDamageType DamageType = EUmbraDamageType::Physical;

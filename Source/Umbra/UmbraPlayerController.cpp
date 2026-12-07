@@ -1,6 +1,8 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "UmbraPlayerController.h"
+#include "Camera/UmbraCutawayRegion.h"
+#include "Camera/UmbraCameraPresentationComponent.h"
 #include "Skills/UmbraSkillTargetingComponent.h"
 #include "Audio/UmbraAudioComponent.h"
 #include "Audio/UmbraAudioFunctionLibrary.h"
@@ -15,6 +17,9 @@
 #include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "GameFramework/PawnMovementComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "HAL/IConsoleManager.h"
 #include "GameFramework/HUD.h"
 #include "GameplayTags/UmbraGameplayTags.h"
 #include "InputMappingContext.h"
@@ -35,8 +40,13 @@ namespace UmbraAttackHighlightDebug
 	constexpr uint64 FunctionEventMessageKey = 1010;
 }
 
+static TAutoConsoleVariable<float> CVarCameraOrbitSensitivity(
+	TEXT("umbra.Camera.OrbitSensitivity"), 0.3f,
+	TEXT("Camera yaw degrees per horizontal mouse delta while middle mouse is held. Zero disables orbit."));
+
 AUmbraPlayerController::AUmbraPlayerController()
 {
+	CameraPresentation = CreateDefaultSubobject<UUmbraCameraPresentationComponent>(TEXT("CameraPresentation"));
 	SkillTargeting = CreateDefaultSubobject<UUmbraSkillTargetingComponent>(TEXT("SkillTargeting"));
 	AudioEvents = CreateDefaultSubobject<UUmbraAudioComponent>(TEXT("AudioEvents"));
 }
@@ -45,6 +55,7 @@ void AUmbraPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	InitializeCombatHUD();
+	InitializePointerFeedback();
 
 	if (IsLocalPlayerController())
 	{
@@ -89,6 +100,8 @@ void AUmbraPlayerController::SetPawn(APawn* InPawn)
 	if (InPawn != GetPawn())
 	{
 		// Command state belongs to one avatar and must never leak across respawn/possession.
+		// Character switching preserves a trade session until possession commits or rolls back.
+		if (!bSwitchingCharacter) CloseServiceScreen();
 		CancelCombatCommandState();
 	}
 	Super::SetPawn(InPawn);
@@ -142,6 +155,7 @@ void AUmbraPlayerController::HideCombatHUD()
 
 void AUmbraPlayerController::ToggleCharacterMenu()
 {
+	if (ServiceScreen) { CloseServiceScreen(); return; }
 	if (!IsLocalPlayerController())
 	{
 		return;
@@ -216,12 +230,15 @@ void AUmbraPlayerController::Tick(float DeltaSeconds)
 	{
 		return;
 	}
-	if (bCharacterMenuOpen)
+	UpdateServiceInteraction();
+	if (IsCharacterMenuOpen())
 	{
+		UpdatePointerFeedback();
 		return;
 	}
 
 	UpdateAttackHover();
+	UpdatePointerFeedback();
 	UpdateWorldItemHover();
 	UpdateAttackHighlightDebug();
 
@@ -241,6 +258,9 @@ void AUmbraPlayerController::Tick(float DeltaSeconds)
 
 void AUmbraPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	CleanupCharacterStates();
+	CloseServiceScreen();
+	ClearPointerFeedback();
 	for (const auto& Entry : WorldItemLabelStates)
 		if (Entry.Key.IsValid()) Entry.Key->OnDestroyed.RemoveDynamic(this, &ThisClass::OnWorldItemLabelDestroyed);
 	WorldItemLabelStates.Reset();
@@ -279,14 +299,62 @@ bool AUmbraPlayerController::GetCursorGroundHit(FHitResult& OutHitResult) const
 {
 	return IsLocalPlayerController()
 		&& !IsPointerOverAttributeDebugPanel()
-		&& GetHitResultUnderCursor(ECC_Visibility, false, OutHitResult)
+		&& GetCameraAwareCursorHit(OutHitResult)
 		&& OutHitResult.bBlockingHit;
 }
 
 bool AUmbraPlayerController::InputKey(const FInputKeyEventArgs& Params)
 {
+	if ((Params.Key == EKeys::MouseScrollUp || Params.Key == EKeys::MouseScrollDown) && Params.Event == IE_Pressed
+		&& IsLocalPlayerController() && !IsCharacterMenuOpen() && !IsPointerOverAttributeDebugPanel() && CameraPresentation)
+	{
+		CameraPresentation->StepZoom(Params.Key == EKeys::MouseScrollUp ? -1 : 1);
+		return true;
+	}
+	if (Params.Key == EKeys::MouseX && Params.Event == IE_Axis
+		&& IsLocalPlayerController() && IsInputKeyDown(EKeys::MiddleMouseButton)
+		&& !IsCharacterMenuOpen() && !IsPointerOverAttributeDebugPanel())
+	{
+		if (auto* OrbitPawn = Cast<AUmbraPlayerCharacter>(GetPawn()))
+		{
+			if (auto* Boom = OrbitPawn->GetCameraBoom())
+			{
+				// Mouse delta is already displacement; multiplying by frame time makes orbit frame-rate dependent.
+				const float DeltaYaw = Params.AmountDepressed * FMath::Clamp(CVarCameraOrbitSensitivity.GetValueOnGameThread(), 0.f, 5.f);
+				if (FMath::IsFinite(DeltaYaw))
+				{
+					FRotator Rotation = Boom->GetComponentRotation();
+					Rotation.Yaw = FRotator::NormalizeAxis(Rotation.Yaw + DeltaYaw);
+					Boom->SetWorldRotation(Rotation);
+				}
+				return true;
+			}
+		}
+	}
+	if (Params.Key == SwitchCharacterKey && Params.Event == IE_Pressed)
+	{
+		SwitchToNextCharacter();
+		return true;
+	}
+	if (ServiceScreen && Params.Key == EKeys::Escape && Params.Event == IE_Pressed) { CloseServiceScreen(); return true; }
 	if (SkillTargeting && SkillTargeting->HandlePointerKey(Params.Key, Params.Event)) return true;
 	return Super::InputKey(Params);
+}
+
+void AUmbraPlayerController::AddCameraCursorIgnores(FCollisionQueryParams& Query) const
+{
+	if (CameraPresentation) CameraPresentation->AddCursorIgnoredComponents(Query);
+}
+
+bool AUmbraPlayerController::GetCameraAwareCursorHit(FHitResult& OutHitResult, bool bTraceComplex) const
+{
+	float X,Y;
+	if (!GetMousePosition(X,Y)) return false;
+	FCollisionQueryParams Query(SCENE_QUERY_STAT(UmbraCameraCursor),bTraceComplex);
+	AddCameraCursorIgnores(Query);
+	FVector Origin, Direction;
+	if (!DeprojectScreenPositionToWorld(X,Y,Origin,Direction)) return false;
+	return AUmbraCutawayRegion::TraceVisible(GetWorld(),OutHitResult,Origin,Origin+Direction*HitResultTraceDistance,Query);
 }
 
 void AUmbraPlayerController::SetupInputComponent()
@@ -371,8 +439,15 @@ void AUmbraPlayerController::HandlePrimaryAbilityReleased()
 
 void AUmbraPlayerController::PrimaryActionStarted()
 {
+    const bool bTraceBowInput=SkillTargeting && (SkillTargeting->IsMobilePrimaryMode() || SkillTargeting->HasActiveMobilePrimaryCast());
+    if (bTraceBowInput) UE_LOG(LogUmbra,Log,TEXT("[BowInput] Press time=%.4f menu=%d ui=%d targeting=%d"),GetWorld()->GetTimeSeconds(),IsCharacterMenuOpen(),IsPointerOverAttributeDebugPanel(),SkillTargeting->IsTargeting());
+    // Ignore attack clicks throughout leap windup, flight and landing recovery.
+    if (const auto* C=Cast<AUmbraPlayerCharacter>(GetPawn()))
+        if (const auto* ASC=Cast<UUmbraAbilitySystemComponent>(C->GetAbilitySystemComponent()))
+            if (ASC->IsLeapSkillActive()) return;
+
 	if (SkillTargeting && SkillTargeting->IsTargeting()) return;
-	if (bCharacterMenuOpen)
+	if (IsCharacterMenuOpen())
 	{
 		return;
 	}
@@ -385,12 +460,15 @@ void AUmbraPlayerController::PrimaryActionStarted()
 	bPrimaryActionIsHold = false;
 	PrimaryActionHeldTime = 0.0f;
 	CancelPickupApproach();
+    if (SkillTargeting && SkillTargeting->IsWaveAttackMode() && (IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift)))
+    { ClearPrimaryAttackIntent(); ActivePrimaryActionContext=EUmbraPrimaryActionContext::Ability; SkillTargeting->TryWavePrimaryAttack(); return; }
 	AActor* AttackableActor = nullptr;
 	if (GetAttackableUnderCursor(AttackableActor))
 	{
 		ActivePrimaryActionContext = EUmbraPrimaryActionContext::Ability;
 		return;
 	}
+	if (auto* Service = GetServiceUnderCursor()) { BeginServiceInteraction(Service); return; }
 	if (auto* Item = GetWorldItemUnderCursor())
 	{
 		BeginPickup(Item);
@@ -399,6 +477,7 @@ void AUmbraPlayerController::PrimaryActionStarted()
 
 	if (!GetCursorGroundHit(PrimaryActionInitialHit))
 	{
+		if (bTraceBowInput) UE_LOG(LogUmbra,Log,TEXT("[BowInput] NoGround time=%.4f"),GetWorld()->GetTimeSeconds());
 		return;
 	}
 
@@ -406,6 +485,7 @@ void AUmbraPlayerController::PrimaryActionStarted()
 	ActivePrimaryActionContext = HitActor && HitActor->Implements<UUmbraAttackable>()
 		? EUmbraPrimaryActionContext::Ability
 		: DeterminePrimaryActionContext(PrimaryActionInitialHit);
+    if (bTraceBowInput) UE_LOG(LogUmbra,Log,TEXT("[BowInput] Hit actor=%s context=%d point=%s time=%.4f"),*GetNameSafe(HitActor),int32(ActivePrimaryActionContext),*PrimaryActionInitialHit.ImpactPoint.ToString(),GetWorld()->GetTimeSeconds());
 	if (ActivePrimaryActionContext == EUmbraPrimaryActionContext::Ability)
 	{
 		HandlePrimaryAbilityPressed(PrimaryActionInitialHit);
@@ -417,6 +497,13 @@ void AUmbraPlayerController::PrimaryActionStarted()
 		return;
 	}
 
+    // Ground press is an explicit cancellation, including before the first release.
+    if (SkillTargeting && (SkillTargeting->IsMobilePrimaryMode() || SkillTargeting->HasActiveMobilePrimaryCast()))
+    {
+        SkillTargeting->CancelTargeting(); SkillTargeting->ServerCancelMobilePrimaryCast();
+        ClearPrimaryAttackIntent(); CancelAutoMove();
+        UE_LOG(LogUmbra,Log,TEXT("[BowInput] GroundCancel time=%.4f"),GetWorld()->GetTimeSeconds());
+    }
 	bPrimaryActionHeld = true;
 	if (!IsAttackMovementLocked())
 	{
@@ -427,8 +514,14 @@ void AUmbraPlayerController::PrimaryActionStarted()
 
 void AUmbraPlayerController::PrimaryAttackStarted()
 {
+    if (SkillTargeting && SkillTargeting->IsWaveAttackMode() && (IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift))) return;
+    // Ignore attack clicks throughout leap windup, flight and landing recovery.
+    if (const auto* C=Cast<AUmbraPlayerCharacter>(GetPawn()))
+        if (const auto* ASC=Cast<UUmbraAbilitySystemComponent>(C->GetAbilitySystemComponent()))
+            if (ASC->IsLeapSkillActive()) return;
+
 	if (SkillTargeting && SkillTargeting->IsTargeting()) return;
-	if (bCharacterMenuOpen)
+	if (IsCharacterMenuOpen())
 	{
 		return;
 	}
@@ -446,7 +539,7 @@ void AUmbraPlayerController::PrimaryAttackStarted()
 void AUmbraPlayerController::PrimaryActionCompleted()
 {
 	if (SkillTargeting && SkillTargeting->IsTargeting()) { ResetPrimaryActionState(); return; }
-	if (bCharacterMenuOpen)
+	if (IsCharacterMenuOpen())
 	{
 		return;
 	}
@@ -463,7 +556,12 @@ void AUmbraPlayerController::PrimaryActionCompleted()
 	{
 		if (IsAttackMovementLocked())
 		{
-			QueueMoveCommand(PrimaryActionInitialHit.ImpactPoint);
+			FVector Destination;
+			if (GetNavigableCursorLocation(Destination))
+			{
+				QueueMoveCommand(Destination);
+				ShowMoveClickFeedback(Destination);
+			}
 		}
 		else
 		{
@@ -505,7 +603,10 @@ void AUmbraPlayerController::StartAutoMoveToCursor()
 		return;
 	}
 
-	StartAutoMoveToLocation(Destination);
+	if (StartAutoMoveToLocation(Destination))
+	{
+		ShowMoveClickFeedback(AutoMoveTargetLocation);
+	}
 }
 
 bool AUmbraPlayerController::StartAutoMoveToLocation(const FVector& Destination)
@@ -548,6 +649,11 @@ bool AUmbraPlayerController::StartAutoMoveToLocation(const FVector& Destination)
 
 void AUmbraPlayerController::BeginAttackTarget(AActor* TargetActor)
 {
+    // Ignore attack clicks throughout leap windup, flight and landing recovery.
+    if (const auto* C=Cast<AUmbraPlayerCharacter>(GetPawn()))
+        if (const auto* ASC=Cast<UUmbraAbilitySystemComponent>(C->GetAbilitySystemComponent()))
+            if (ASC->IsLeapSkillActive()) return;
+
 	CancelPickupApproach();
 	if (!IsValid(TargetActor)
 		|| !TargetActor->Implements<UUmbraAttackable>()
@@ -560,6 +666,12 @@ void AUmbraPlayerController::BeginAttackTarget(AActor* TargetActor)
 	{
 		return;
 	}
+    if (SkillTargeting && SkillTargeting->IsWaveAttackMode())
+    {
+        if (PendingAttackTarget.Get()==TargetActor) return;
+        if (SkillTargeting->HasActiveMobilePrimaryCast()) SkillTargeting->ServerCancelMobilePrimaryCast();
+        CancelAutoMove(); ResetPrimaryActionState(); ClearQueuedCommand(); PendingAttackTarget=TargetActor; UpdateAutoAttackHighlight(); UpdatePendingAttack(); return;
+    }
 	if (IsPrimaryAttackActive())
 	{
 		if (bEnableAutoAttack && PendingAttackTarget.Get() == TargetActor)
@@ -609,6 +721,7 @@ void AUmbraPlayerController::UpdatePendingAttack()
 			BasicAttackTags.AddTag(UmbraGameplayTags::Ability_Attack_Basic);
 			UmbraCharacter->GetAbilitySystemComponent()->CancelAbilities(&BasicAttackTags);
 		}
+		if (SkillTargeting && SkillTargeting->HasActiveMobilePrimaryCast()) SkillTargeting->ServerCancelMobilePrimaryCast();
 		CancelPendingAttack();
 		return;
 	}
@@ -621,7 +734,7 @@ void AUmbraPlayerController::UpdatePendingAttack()
 	if (UmbraCharacter->IsTargetInPrimaryAttackRange(TargetActor))
 	{
 		CancelAutoMove();
-		if (UPawnMovementComponent* MovementComponent = UmbraCharacter->GetMovementComponent())
+		if (UPawnMovementComponent* MovementComponent = UmbraCharacter->GetMovementComponent(); MovementComponent && !(SkillTargeting && SkillTargeting->IsWaveAttackMode()))
 		{
 			MovementComponent->StopMovementImmediately();
 		}
@@ -635,6 +748,8 @@ void AUmbraPlayerController::UpdatePendingAttack()
 		}
 		return;
 	}
+    // A mobile bow lock waits for range/sight to return; it never starts a chase.
+    if (SkillTargeting && SkillTargeting->IsMobilePrimaryMode()) { CancelAutoMove(); return; }
 	if (!bChaseAttackTarget)
 	{
 		CancelPendingAttack();
@@ -837,7 +952,7 @@ bool AUmbraPlayerController::IsAttackMovementLocked() const
 {
 	const auto* UmbraCharacter = Cast<AUmbraPlayerCharacter>(GetPawn());
 	const auto* ASC = UmbraCharacter ? UmbraCharacter->GetAbilitySystemComponent() : nullptr;
-	return IsPrimaryAttackActive() && !(ASC && ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_SwordStorm));
+	return IsPrimaryAttackActive() && !(ASC && (ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_SwordStorm) || ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_GuardCasting) || ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_FocusCasting) || ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_MobileCasting)));
 }
 
 void AUmbraPlayerController::QueueMoveCommand(const FVector& Destination)
@@ -925,7 +1040,7 @@ void AUmbraPlayerController::ClearQueuedCommand()
 
 bool AUmbraPlayerController::HandlePrimaryAttackTransition(AActor* CurrentTarget)
 {
-	if (bCharacterMenuOpen)
+	if (IsCharacterMenuOpen())
 	{
 		return false;
 	}
@@ -1010,7 +1125,7 @@ void AUmbraPlayerController::CancelCombatCommandState()
 bool AUmbraPlayerController::GetAttackableUnderCursor(AActor*& OutTargetActor, FHitResult* OutCursorHit) const
 {
 	OutTargetActor = nullptr;
-	if (IsPointerOverAttributeDebugPanel() || GetWorldItemLabelUnderCursor())
+	if (IsPointerOverAttributeDebugPanel() || GetWorldItemLabelUnderCursor() || GetServiceUnderCursor())
 	{
 		return false;
 	}
@@ -1060,7 +1175,29 @@ void AUmbraPlayerController::UpdateAutoMove()
 	}
 
 	const FVector PawnLocation = ControlledPawn->GetActorLocation();
-	if (FVector::DistSquared2D(PawnLocation, AutoMoveTargetLocation) <= FMath::Square(AutoMoveAcceptanceRadius))
+	float ArrivalRadius = AutoMoveAcceptanceRadius;
+	const auto* MovingCharacter = Cast<AUmbraPlayerCharacter>(ControlledPawn);
+	const bool bPredictiveArrival = bUsePredictiveAutoMoveBraking
+		|| (MovingCharacter && MovingCharacter->bUsePredictiveAutoMoveBraking);
+	// Only a final ground-click leg can coast. Interaction/attack approaches and path corners
+	// retain their existing acceptance rules. Disabled by default, including for Greystone.
+	if (bPredictiveArrival && CurrentPathPointIndex == AutoMovePathPoints.Num() - 1
+		&& !PendingPickup.IsValid() && !PendingService.IsValid() && !PendingAttackTarget.IsValid())
+	{
+		const auto* Movement = Cast<UCharacterMovementComponent>(ControlledPawn->GetMovementComponent());
+		if (Movement && Movement->IsMovingOnGround() && Movement->bUseSeparateBrakingFriction
+			&& FMath::IsNearlyZero(Movement->BrakingFriction) && Movement->BrakingDecelerationWalking > 0.f)
+		{
+			const float Speed = Movement->Velocity.Size2D();
+			const float Step = FMath::Clamp(GetWorld()->GetDeltaSeconds(), 0.f, .1f);
+			const float NextSpeed = FMath::Min(Speed + Movement->GetMaxAcceleration() * Step,
+				FMath::Max(Speed, Movement->GetMaxSpeed()));
+			const float NextTravel = (Speed + NextSpeed) * .5f * Step;
+			const float StopDistance = FMath::Square(NextSpeed) / (2.f * Movement->BrakingDecelerationWalking);
+			ArrivalRadius = FMath::Max(ArrivalRadius, NextTravel + StopDistance);
+		}
+	}
+	if (FVector::DistSquared2D(PawnLocation, AutoMoveTargetLocation) <= FMath::Square(ArrivalRadius))
 	{
 		if (PendingPickup.IsValid()) { CompletePickupApproach(); return; }
 		CancelAutoMove();
@@ -1117,6 +1254,7 @@ void AUmbraPlayerController::MovePawnToward(const FVector& WorldLocation)
 
 void AUmbraPlayerController::CancelAutoMove()
 {
+	PendingService.Reset();
 	CancelPickupApproach();
 	bAutoMoving = false;
 	AutoMoveTargetLocation = FVector::ZeroVector;
@@ -1128,7 +1266,7 @@ bool AUmbraPlayerController::TryBeginManualMovement(const FVector& WorldDirectio
 {
 	if (SkillTargeting && SkillTargeting->IsTargeting()) return false;
 	CancelPickupApproach();
-	if (bCharacterMenuOpen)
+	if (IsCharacterMenuOpen())
 	{
 		return false;
 	}
@@ -1136,6 +1274,11 @@ bool AUmbraPlayerController::TryBeginManualMovement(const FVector& WorldDirectio
 	{
 		return false;
 	}
+    if (SkillTargeting && (SkillTargeting->IsMobilePrimaryMode() || SkillTargeting->HasActiveMobilePrimaryCast()))
+    {
+        // WASD cancels navigation only. Target, volley and the single follow-up intent survive.
+        CancelAutoMove(); ResetPrimaryActionState(); return !IsAttackMovementLocked();
+    }
 	if (IsAttackMovementLocked())
 	{
 		QueueDirectMoveCommand(WorldDirection);
@@ -1160,4 +1303,9 @@ AActor* AUmbraPlayerController::GetHighlightedEnemyForUI() const
 {
  if (IsAttackableTarget(HoveredAttackTarget.Get())) return HoveredAttackTarget.Get();
  return IsAttackableTarget(HighlightedAutoAttackTarget.Get()) ? HighlightedAutoAttackTarget.Get() : nullptr;
+}
+
+void AUmbraPlayerController::ClearPrimaryAttackIntent()
+{
+    CancelPendingAttack();ClearQueuedCommand();ResetPrimaryActionState();
 }

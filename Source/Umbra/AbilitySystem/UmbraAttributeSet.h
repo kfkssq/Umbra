@@ -21,6 +21,80 @@ class UMBRA_API UUmbraAttributeSet : public UAttributeSet
 {
 	GENERATED_BODY()
 public:
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_PhysicalResilience, Category="Attributes|Defense") FGameplayAttributeData PhysicalResilience;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, PhysicalResilience)
+	UFUNCTION() void OnRep_PhysicalResilience(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_MaxPhysicalResilience, Category="Attributes|Defense") FGameplayAttributeData MaxPhysicalResilience;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, MaxPhysicalResilience)
+	UFUNCTION() void OnRep_MaxPhysicalResilience(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_MagicalTolerance, Category="Attributes|Defense") FGameplayAttributeData MagicalTolerance;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, MagicalTolerance)
+	UFUNCTION() void OnRep_MagicalTolerance(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_MaxMagicalTolerance, Category="Attributes|Defense") FGameplayAttributeData MaxMagicalTolerance;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, MaxMagicalTolerance)
+	UFUNCTION() void OnRep_MaxMagicalTolerance(const FGameplayAttributeData& OldValue);
+
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_AttackPowerBonus, Category="Attributes|Balance")
+	FGameplayAttributeData AttackPowerBonus;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, AttackPowerBonus)
+	UFUNCTION() void OnRep_AttackPowerBonus(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_AbilityPowerBonus, Category="Attributes|Balance")
+	FGameplayAttributeData AbilityPowerBonus;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, AbilityPowerBonus)
+	UFUNCTION() void OnRep_AbilityPowerBonus(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_MoveSpeedBonus, Category="Attributes|Balance")
+	FGameplayAttributeData MoveSpeedBonus;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, MoveSpeedBonus)
+	UFUNCTION() void OnRep_MoveSpeedBonus(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_CooldownReduction, Category="Attributes|Balance")
+	FGameplayAttributeData CooldownReduction;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, CooldownReduction)
+	UFUNCTION() void OnRep_CooldownReduction(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_ResourceCostReduction, Category="Attributes|Balance")
+	FGameplayAttributeData ResourceCostReduction;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, ResourceCostReduction)
+	UFUNCTION() void OnRep_ResourceCostReduction(const FGameplayAttributeData& OldValue);
+    /** Remaining post-mitigation damage absorption; Guard refreshes rather than stacks. */
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_Shield, Category="Attributes")
+    FGameplayAttributeData Shield;
+    UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, Shield)
+    UFUNCTION() void OnRep_Shield(const FGameplayAttributeData& OldValue);
+
+
+	/** Secondary inputs: chances/bonuses are fractions; Thorn is damage points. */
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_Thorn, Category="Attributes|Secondary")
+	FGameplayAttributeData Thorn;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, Thorn)
+	UFUNCTION() void OnRep_Thorn(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_DodgeChance, Category="Attributes|Secondary")
+	FGameplayAttributeData DodgeChance;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, DodgeChance)
+	UFUNCTION() void OnRep_DodgeChance(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_BlockChance, Category="Attributes|Secondary")
+	FGameplayAttributeData BlockChance;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, BlockChance)
+	UFUNCTION() void OnRep_BlockChance(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_BlockReduction, Category="Attributes|Secondary")
+	FGameplayAttributeData BlockReduction;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, BlockReduction)
+	UFUNCTION() void OnRep_BlockReduction(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_ShieldStrength, Category="Attributes|Secondary")
+	FGameplayAttributeData ShieldStrength;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, ShieldStrength)
+	UFUNCTION() void OnRep_ShieldStrength(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_HealingBonus, Category="Attributes|Secondary")
+	FGameplayAttributeData HealingBonus;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, HealingBonus)
+	UFUNCTION() void OnRep_HealingBonus(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_ShieldGeneration, Category="Attributes|Secondary")
+	FGameplayAttributeData ShieldGeneration;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, ShieldGeneration)
+	UFUNCTION() void OnRep_ShieldGeneration(const FGameplayAttributeData& OldValue);
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_LuckyHitChance, Category="Attributes|Secondary")
+	FGameplayAttributeData LuckyHitChance;
+	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, LuckyHitChance)
+	UFUNCTION() void OnRep_LuckyHitChance(const FGameplayAttributeData& OldValue);
+
 	static constexpr float MinAttackSpeedMultiplier = 0.2f;
 	static constexpr float MaxAttackSpeedMultiplier = 10.f;
 
@@ -113,6 +187,17 @@ public:
 	UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, IncomingDamage)
 
 public:
+    /** Enemy-only post-mitigation absorption. Layer size is captured at spawn/reset. */
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_Toughness, Category="Attributes|Defense") FGameplayAttributeData Toughness;
+    UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, Toughness)
+    UFUNCTION() void OnRep_Toughness(const FGameplayAttributeData& OldValue);
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_MaxToughness, Category="Attributes|Defense") FGameplayAttributeData MaxToughness;
+    UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, MaxToughness)
+    UFUNCTION() void OnRep_MaxToughness(const FGameplayAttributeData& OldValue);
+    UPROPERTY(BlueprintReadOnly, ReplicatedUsing=OnRep_ToughnessLayerSize, Category="Attributes|Defense") FGameplayAttributeData ToughnessLayerSize;
+    UMBRA_ATTRIBUTE_ACCESSORS(UUmbraAttributeSet, ToughnessLayerSize)
+    UFUNCTION() void OnRep_ToughnessLayerSize(const FGameplayAttributeData& OldValue);
+    // Serialized legacy attributes remain readable but no longer drive combat.
 	/** Nonnegative rating; typed execution converts it to capped damage reduction. */
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_SlashingResistance, Category = "Attributes|Type Resistance")
 	FGameplayAttributeData SlashingResistance;

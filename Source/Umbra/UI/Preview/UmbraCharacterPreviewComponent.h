@@ -17,7 +17,7 @@ struct UMBRA_API FUmbraCharacterPreviewSettings
 {
 	GENERATED_BODY()
 
-	/** Use the existing BP components' transforms, animation and TextureTarget directly. */
+	/** Use BP transforms/animation and clone its TextureTarget settings for each live preview. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Preview")
 	bool bUseBlueprintConfiguration = true;
 
@@ -42,6 +42,9 @@ struct UMBRA_API FUmbraCharacterPreviewSettings
 	TSubclassOf<UAnimInstance> PreviewAnimClass;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Preview", meta = (ClampMin = "1", ClampMax = "60", Units = "Hz"))
 	float CaptureRate = 30.f;
+	/** Roster portraits may animate the authored studio before a gameplay pawn exists. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Preview")
+	bool bAllowWithoutSource = false;
 };
 
 /** Adapts the existing portrait BP's mesh, capture and lights; creates no duplicate rig. */

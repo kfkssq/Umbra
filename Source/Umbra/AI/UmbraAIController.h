@@ -56,4 +56,5 @@ private:
 	TWeakObjectPtr<APawn> CombatTarget;
 	FVector SpawnLocation = FVector::ZeroVector;
 	double NextAttackTime = 0.0;
+	bool bDefenseResetPending = false;
 };

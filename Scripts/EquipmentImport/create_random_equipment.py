@@ -13,6 +13,8 @@ import unreal as u
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from rarity_palette import six_rows
+import weapon_scaling_tuning
+import equipment_progression_data as progression
 
 CONFIG = json.loads(Path(os.environ.get('UMBRA_RANDOM_CONFIG', str(HERE / 'random_equipment_v2.json'))).read_text(encoding='utf-8'))
 ROOT = CONFIG['destination']
@@ -106,7 +108,7 @@ def scan():
             seen_ids.add(identity); seen_models.add(mesh)
             source_rarity = int(source['raw_params']['rarity']) if CONFIG.get('use_source_rarity') else -1
             if CONFIG.get('use_source_rarity') and source_rarity not in (0,1,2,3): raise ValueError('Invalid source rarity')
-            row.update(source_rarity=source_rarity)
+            row.update(source_rarity=source_rarity,source_weight=float(source['raw_params']['weight']))
             row.update(status='eligible', id=identity, name=str(draft.display_name), category=category, kind=kind,
                        requirements=normalized(draft.requirements), mesh=mesh)
             selected.append((draft, row, slot))
@@ -117,22 +119,14 @@ def scan():
 def rules():
     # Reuse the established MVP and M4 candidate gradients rather than copying source-game stats.
     common, defense, offense = [], [], []
-    for name in ('Strength', 'Dexterity', 'Health', 'Armor', 'CriticalChance'):
+    for name in ('Health', 'Armor', 'CriticalChance'):
         old = u.load_asset('/Game/Items/Tests/RandomMVP/DA_Affix_' + name)
         if not isinstance(old, u.UmbraAffixDefinition): raise ValueError('Missing gradient: ' + name)
         category = [u.UmbraItemCategory.ARMOR] if name == 'Armor' else [u.UmbraItemCategory.WEAPON] if name == 'CriticalChance' else []
         affix = make('Affixes/DA_Affix_' + name, u.UmbraAffixDefinition,
                      dict(affix_id=old.affix_id, tiers=list(old.tiers), maximum_level=old.maximum_level, categories=category))
         (defense if name == 'Armor' else offense if name == 'CriticalChance' else common).append(affix)
-    # Intelligence/Faith share the existing primary gradient; no imported scaling coefficients.
-    primary_source = u.load_asset('/Game/Items/Tests/RandomMVP/DA_Affix_Strength')
-    for name in ('Intelligence','Faith'):
-        tiers = []
-        for old_tier in primary_source.tiers:
-            values = u.UmbraAffixRollConfig(); values.import_text(old_tier.values.export_text())
-            put(values, affix_id=name, primary=getattr(u.UmbraPrimaryAttribute,name.upper()))
-            tiers.append(put(u.UmbraAffixTier(), tier_id=old_tier.tier_id, minimum_level=old_tier.minimum_level, values=values))
-        common.append(make('Affixes/DA_Affix_' + name,u.UmbraAffixDefinition,dict(affix_id=name,tiers=tiers)))
+    # Primary attributes are excluded from random equipment pools.
     damage = u.load_asset('/Game/Items/Tests/RandomM4/DA_Affix_SlashA')
     if not damage: raise ValueError('Missing existing damage gradient')
     damage_types = ('Slashing','Blunt','Piercing') if CONFIG['rules_version']<4 else sorted({v['damage_type'] for v in CONFIG['weapon_types'].values() if 'damage_type' in v})
@@ -198,7 +192,7 @@ def promote(selected):
         channel = put(u.UmbraWeaponDamageChannel(),type=getattr(u.UmbraWeaponDamageType,tuning['damage_type'].upper()),
                       use_damage_range=True,min_base_damage=tuning['min'],max_base_damage=tuning['max'])
         weapon_profiles[kind] = make('Weapons/DA_Weapon_' + kind,u.UmbraWeaponProfile,
-                                     dict(damage=put(u.UmbraWeaponDamageProfile(),channels=[channel])))
+                                     weapon_scaling_tuning.fields(put(u.UmbraWeaponDamageProfile(),channels=[channel]),kind))
     groups = {}
     for draft, row, slot in selected:
         category, kind = row['category'], row['kind']
@@ -211,6 +205,15 @@ def promote(selected):
         fields.update(definition_id=CONFIG.get('id_prefix','RandomV1.')+row['id'],allowed_slots=[getattr(u.UmbraEquipmentSlot,enum_name(slot))],
                       generation_profile=profiles[profile_key],weight=tuning['load'],
                       armor=tuning.get('armor',0),magic_resistance=tuning.get('magic_resistance',0))
+        if CONFIG['rules_version']>=6:
+            fields.update(source_weight=row['source_weight'],weight=progression.OVERRIDES.get(row['id'],{}).get('weight',row['source_weight']))
+            if category=='Armor':
+                template,_=progression.classify_armor(slot,row['source_weight'],row['id'])
+                armor,mr=progression.ARMOR_FACTORS[template]
+                fields.update(equipment_template=template,armor=progression.ARMOR_BASE[slot]*armor,
+                              magic_resistance=progression.ARMOR_BASE[slot]*mr,scale_intrinsic_magic_resistance=True)
+            elif enabled:
+                fields.update(equipment_template=kind,allowed_slots=[u.UmbraEquipmentSlot.MAIN_HAND,u.UmbraEquipmentSlot.OFF_HAND])
         if CONFIG.get('use_source_rarity'): fields['source_rarity']=row['source_rarity']
         if CONFIG['rules_version']>=4:
             reason={'Shield':'盾牌格挡尚未开放：可拾取保留，暂不可穿戴。',

@@ -11,6 +11,22 @@
 #include "Blueprint/WidgetTree.h"
 #include "Components/Widget.h"
 #include "UI/Equipment/UmbraEquipmentSlotWidget.h"
+#include "Equipment/UmbraEquipmentComponent.h"
+#include "Engine/World.h"
+
+bool UUmbraEquipmentNetworkTestLibrary::EquipScalingTestInstance(AUmbraPlayerState* State, UUmbraItemDefinition* Definition, EUmbraEquipmentSlot Slot, int32 UpgradeLevel)
+{
+#if WITH_EDITOR
+	if (!IsValid(State) || !State->HasAuthority() || !State->GetWorld() || State->GetWorld()->WorldType != EWorldType::PIE || UpgradeLevel < 0) return false;
+	FUmbraItemInstance Item;
+	if (!FUmbraItemInstance::Create(State, Definition, FGuid::NewGuid(), Item)) return false;
+	Item.UpgradeLevel = UpgradeLevel;
+	FUmbraEquippedItem Replaced;
+	return State->FindComponentByClass<UUmbraEquipmentComponent>()->EquipInstance(Slot, Item, &Replaced) == EUmbraEquipResult::Success;
+#else
+	return false;
+#endif
+}
 
 bool UUmbraEquipmentNetworkTestLibrary::MigrateRetiredFeetWidget(UUmbraEquipmentSlotWidget* Widget)
 {

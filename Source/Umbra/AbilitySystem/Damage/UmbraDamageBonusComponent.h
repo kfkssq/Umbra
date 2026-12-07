@@ -19,6 +19,8 @@ struct FUmbraDamageBonus
 {
 	GENERATED_BODY()
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) EUmbraDamageBucket Bucket = EUmbraDamageBucket::Additive;
+	/** Named X groups add their increments; unnamed legacy entries remain independent. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) FName MultiplierGroup;
 	/** A: fraction (0.1 = +10%). X: factor (1.1 = x1.1). GE level evaluates the curve. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) FScalableFloat Magnitude = FScalableFloat(0.f);
 	/** Empty means every type. A single matching entry contributes only once per channel. */
@@ -51,6 +53,10 @@ struct FUmbraDamageBuckets
 
 namespace UmbraDamageBonuses
 {
+    struct FCapturedBonus { FUmbraDamageBonus Bonus; int32 Stacks=1; };
+    bool Capture(const UAbilitySystemComponent* Source, TArray<FCapturedBonus>& Out);
+    bool EvaluateCaptured(const TArray<FCapturedBonus>& Bonuses, const FGameplayTagContainer& SourceTags,
+        const UAbilitySystemComponent* Target, const FGameplayEffectSpec& Hit, bool bCritical, bool bVulnerable, FUmbraDamageBuckets& Out);
 	/** Panel categories, not a hypothetical hit. General/type/critical/vulnerable are disjoint.
 	 * Additional source/target/type-state conditions and X stay outside these scalar rows. */
 	struct FPanelSummary

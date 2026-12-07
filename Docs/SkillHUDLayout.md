@@ -126,3 +126,25 @@ WBP_SkillSlot（UmbraSkillSlotWidget）
 ## 顺时针技能冷却（2026-11-06）
 
 `WBP_SkillSlot` 内新增 `Img_Cooldown`，沿用原 `Pb_Cooldown` 的Canvas布局及层级，材质为 `/Game/UI/Skills/M_UI_SkillCooldownClock`。运行时 `Remaining` 参数来自GAS冷却比例，12点开始顺时针消退并显示金色指针；数字继续复用原文本。原进度条有新图像时隐藏。Designer可调整 `PreviewCooldownFraction` 检查外观，不改变运行时规则。当前 `umbra.Skills.IgnoreCooldowns=1`，所以正常游戏不显示冷却；控制台设为0可验收旋转效果。外框、键位框、图标和用户布局未重建。详见 [技能指南](GreystoneSkills.md)。
+
+2026-11-23：经验条已由占位切换为原生 `UmbraProgressionBar`；实时显示等级、经验/下级需求与金币，字号14、高22、Vitals容器92。取代上述固定50%预览说明，见 [ProgressionAndGold](ProgressionAndGold.md)。
+
+## 元素学派 UI（2026-11-23）
+
+- 技能图标自身染元素色，职业边框不变；无学派/未授予时恢复原图标颜色。通过技能 InputTag 查对应装备槽，沿用现有刷新周期；护盾和战意不显示尚未设计的附魔。
+- `WBP_ItemTooltip` 的 `VerticalBox_2` 在物品类型下新增 `SchoolText`；复制 `ItemTypeText` 的思源宋体、24 号和描边/间距。有学派显示“学派：元素”，没有则折叠。
+- `UmbraSchoolStyle`（Project Settings / Umbra Element Colors，Game config）是两处共用的六色来源；配置覆盖 C++ 默认值。UI 只读取 `SchoolRules.Resolve` / `Equipment.ReadSchool`，不重做判定。
+- 用户最新修订已实现：武器优先从自身基础元素伤害范围平均值判断，忽略物理分量、属性补正、门槛和词条；最高值胜出，平分依火→雷→冷→光→毒→暗，纯物理无学派。有 Weapon profile 或明确 Weapon 分类均走此分支。其余装备仍从实例随机词条中先无条件单元素普通 A、后单元素抗性归一化选择；固定词条和遗物不参与。
+- 经用户确认，现有 `DA_Affix_FireA` 的未完善 BasicAttack 限制改为 Any；元素普通增伤服务所有来源的 A 区。其余条件/独立增伤词条没有放宽。旧实例已复制的条件不自动重写，新生成装备使用新配置。
+- `Scripts/configure_school_ui.py` 从现有随机词条同档候选最大值生成 `/Game/Items/Rules/DA_SchoolRules_Prototype`；目前 6 行均为 FireA/T1 的 6 个候选索引，参考值 0.3，仅原型，不新增其他元素词条或虚构标准。绑定在 `BP_UmbraPlayerState` 的 EquipmentComponent.SchoolRules；武器分支无需参考行，未来非武器新增词条需补参考表。相同键但参考值冲突会失败而非静默覆盖。
+- `Scripts/smoke_school_ui.py` 使用 PIE 临时武器、已保存的规则资产，通过真实装备组件、tooltip builder、实际 WBP 验证六色与恢复；不会保存测试装备。正式平衡数值不由测试决定。
+
+2026-11-23实体金币修订：经验条移除金币，保留Lv.和XP当前值/需求；金币图标和数量在背包货币格展示。条高22、字号14、Vitals92保持。详见 [ProgressionAndGold](ProgressionAndGold.md)。
+# 2026-12-02：补齐末尾两个空技能框
+
+通过 `Scripts/configure_empty_skill_slots.py` 给 `WBP_SkillBar.HorizontalBox_0` 补回 `SkillSlot_8`、`SkillSlot_9`，复用 `WBP_SkillSlot`，复制相邻格子的 HorizontalBox Slot 布局和 `FrameTexture`。保留技能栏原来的十格宽度、背景和前八格配置。
+
+两格 `PreviewIcon=None`、`PreviewKeyLabel` 为空；运行时仍由 C++ 根据 PlayerState/GAS 读取，未配置技能时隐藏图标、数量、冷却和 tooltip，仅显示既有框体。没有新增技能和输入绑定。外框样式由项目 WBP 决定，纹理由实例 `FrameTexture` 在运行时应用；不修改第三方控件。
+
+本轮 UE 保存成功，控件数量 8→10，报告 `Saved/EmptySkillSlots/configure.json`。PIE 检查通过：十格存在，第九、十格无技能、图标或键位文字；已目视确认框体、间距及前八格位置。结果在 `Saved/EmptySkillSlots/pie.json`，截图为同目录 `hud.png`。未测试多分辨率或打包；本次无 C++ 改动，未执行构建。
+

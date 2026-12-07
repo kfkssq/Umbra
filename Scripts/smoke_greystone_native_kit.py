@@ -93,7 +93,7 @@ def tick(delta):
                 lib.interrupt_skill_test(player,i!=1)
                 current['result']='passed';state['stage']='next';return
             if mode=='cancel' and elapsed>.06 and not current.get('cancelled'):
-                lib.interrupt_skill_test(player,i!=1);current['cancelled']=True
+                lib.interrupt_skill_test(player,i not in [1,5]);current['cancelled']=True
             if mode=='refresh' and elapsed>2 and not current.get('refreshed'):
                 lib.set_skill_test_attribute(player,'Resource',100.)
                 assert lib.inject_skill_test_input(player,5);current['refreshed']=True

@@ -1,7 +1,10 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "AbilitySystem/Abilities/UmbraBasicAttackAbility.h"
+#include "Skills/UmbraArrow.h"
+#include "AbilitySystem/UmbraSecondaryRecoveryEffect.h"
 #include "AbilitySystem/Damage/UmbraDamage.h"
+#include "Stats/UmbraDerivedStatsComponent.h"
 
 #include "Abilities/Tasks/AbilityTask_PlayMontageAndWait.h"
 #include "Abilities/Tasks/AbilityTask_WaitDelay.h"
@@ -120,9 +123,17 @@ bool UUmbraBasicAttackAbility::PlayCurrentAttackMontage()
 {
 	// Each combo step is one attack: changes during this montage are deferred
 	// until the next step (or the next ability activation).
+	CapturedWeaponAttackRate = 1.f;
+	if (const auto* SourceASC = GetAbilitySystemComponentFromActorInfo())
+		if (const auto* Owner = SourceASC->GetOwnerActor())
+			if (const auto* Derived = Owner->FindComponentByClass<UUmbraDerivedStatsComponent>())
+			{
+				const auto Power = Derived->GetSnapshot();
+				if (Power.bValid) CapturedWeaponAttackRate = FMath::Clamp(Power.BaseAttackRate, .25f, 3.f);
+			}
 	CapturedAttackSpeed = ReadAttackSpeed();
 	const bool bHighSpeedMode = bEnableHighSpeedAttackMode
-		&& CapturedAttackSpeed >= GetSafeHighSpeedThreshold();
+		&& CapturedAttackSpeed * CapturedWeaponAttackRate >= GetSafeHighSpeedThreshold();
 	if (bPreviousStepHighSpeed && !bHighSpeedMode)
 	{
 		// Leaving the high-speed loop always restarts the authored normal combo.
@@ -158,7 +169,7 @@ bool UUmbraBasicAttackAbility::PlayCurrentAttackMontage()
 	}
 	const float StableBasePeriod = ResolveBaseAttackInterval();
 	if (StableBasePeriod <= 0.f) return false;
-	CurrentEffectiveAttackPeriod = StableBasePeriod / CapturedAttackSpeed;
+	CurrentEffectiveAttackPeriod = StableBasePeriod / (CapturedAttackSpeed * CapturedWeaponAttackRate);
 	const float SafeWindupRatio = FMath::Clamp(FMath::IsFinite(AttackWindupRatio) ? AttackWindupRatio : 0.3f, 0.01f, 0.99f);
 	if (!FMath::IsNearlyEqual(SafeWindupRatio, AttackWindupRatio))
 	{
@@ -264,7 +275,7 @@ bool UUmbraBasicAttackAbility::StartNextComboStep(bool bAllowWrap)
 {
 	const float NextAttackSpeed = ReadAttackSpeed();
 	const bool bNextHighSpeed = bEnableHighSpeedAttackMode
-		&& NextAttackSpeed >= GetSafeHighSpeedThreshold();
+		&& NextAttackSpeed * CapturedWeaponAttackRate >= GetSafeHighSpeedThreshold();
 	if (bNextHighSpeed || bCurrentStepHighSpeed)
 	{
 		CurrentComboIndex = 0;
@@ -701,6 +712,10 @@ void UUmbraBasicAttackAbility::ResolveLogicalStrike(uint32 ExpectedAttackInstanc
 	if (!Character || !Character->HasAuthority()) return;
 	AActor* Target = StrikeTarget.Get();
 	const TCHAR* Result = TEXT("hit");
+	if (const auto* Owner = ASC->GetOwnerActor())
+		if (const auto* Derived = Owner->FindComponentByClass<UUmbraDerivedStatsComponent>())
+			if (!FMath::IsNearlyEqual(Derived->GetSnapshot().BaseAttackRate, CapturedWeaponAttackRate))
+				Result = TEXT("weapon cadence changed during swing");
 	if (ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute()) <= 0.f
 		|| ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_Dead)
 		|| ASC->HasMatchingGameplayTag(UmbraGameplayTags::State_Stunned) || bMovementCancelRequested)
@@ -710,7 +725,9 @@ void UUmbraBasicAttackAbility::ResolveLogicalStrike(uint32 ExpectedAttackInstanc
 		Result = TEXT("original target invalid/dead");
 	else if (!Character->IsTargetInPrimaryAttackRange(Target, FMath::Max(0.f, HitDistanceTolerance)))
 		Result = TEXT("out of range");
-	else if (bCheckAttackOcclusion)
+	// Projectile attacks resolve obstruction along their actual swept flight, including
+	// the capsule-to-muzzle sweep. A melee sight ray must not suppress a released arrow.
+	else if (bCheckAttackOcclusion && !ArrowDefinition)
 	{
 		FHitResult Blocker;
 		FCollisionQueryParams Query(SCENE_QUERY_STAT(UmbraLogicalAttackOcclusion), false, Character);
@@ -726,13 +743,42 @@ void UUmbraBasicAttackAbility::ResolveLogicalStrike(uint32 ExpectedAttackInstanc
 		FUmbraDamageRequest Request(EUmbraDamageSource::BasicAttack);
 		Request.EffectClass = DamageEffectClass;
 		Request.Config = DamageConfig;
+		// Convert normalized GAS power into this weapon's single-hit budget once.
+		const float HitFactor = 1.f / CapturedWeaponAttackRate;
+		Request.Config.AttackPowerCoefficient *= HitFactor;
+		Request.Config.AbilityPowerCoefficient *= HitFactor;
+		Request.Config.Typed.WeaponMultiplier *= HitFactor;
+		for (auto& Channel : Request.Config.Typed.Channels)
+		{
+			Channel.BaseDamage *= HitFactor;
+			Channel.AttackPowerCoefficient *= HitFactor;
+			Channel.AbilityPowerCoefficient *= HitFactor;
+		}
 		Request.Level = GetAbilityLevel();
 		Request.bRecordPrimaryAttackDamage = true;
+		if (ArrowDefinition)
+		{
+			const AUmbraArrow* Arrow = AUmbraArrow::Launch(Character, ArrowDefinition, Target->GetActorLocation(), Request,
+				ResourceOnHit / CapturedWeaponAttackRate);
+			if (CVarUmbraAttackLog.GetValueOnGameThread() || ASC->IsPrimaryAttackDamageMeasurementActive())
+				UE_LOG(LogUmbra, Log, TEXT("Attack strike id=%u target=%s server=%.4f result=%s next=%.4f"),
+					ExpectedAttackInstanceId, *GetNameSafe(Target), GetWorld()->GetTimeSeconds(),
+					Arrow ? TEXT("arrow launched") : TEXT("arrow launch rejected"),
+					GetWorld()->GetTimeSeconds() + ASC->GetPrimaryAttackIntervalRemaining());
+			return;
+		}
 		if (!UmbraDamage::Apply(ASC, TargetASC, Request))
 			Result = TEXT("damage effect rejected");
 		else
 		{
 			Result = TEXT("damage effect submitted");
+			if (ResourceOnHit > 0.f)
+			{
+				auto Recovery = ASC->MakeOutgoingSpec(UUmbraSecondaryRecoveryEffect::StaticClass(), 1.f, ASC->MakeEffectContext());
+				Recovery.Data->SetSetByCallerMagnitude(TEXT("Recovery.Health"), 0.f);
+				Recovery.Data->SetSetByCallerMagnitude(TEXT("Recovery.Resource"), ResourceOnHit / CapturedWeaponAttackRate);
+				ASC->ApplyGameplayEffectSpecToSelf(*Recovery.Data.Get());
+			}
 			FGameplayEventData HitReactEvent;
 			HitReactEvent.EventTag = UmbraGameplayTags::Event_Combat_HitReceived;
 			HitReactEvent.Instigator = Character;
@@ -761,7 +807,7 @@ void UUmbraBasicAttackAbility::FacePrimaryAttackTarget()
 	{
 		// This strike temporarily owns stationary facing. Locomotion gets ownership back
 		// on every EndAbility path without writing another rotation.
-		Character->BeginPrimaryAttackFacing(AttackInstanceId, TargetActor->GetActorLocation());
+		Character->BeginPrimaryAttackFacing(AttackInstanceId, TargetActor->GetActorLocation(), CurrentWindupSeconds);
 	}
 }
 

@@ -44,8 +44,15 @@ class UMBRA_API UUmbraDamageNumber : public UUserWidget
 public:
 	UUmbraDamageNumber(const FObjectInitializer& ObjectInitializer);
 	void Start(float Damage, bool bMagical, bool bCritical, FVector WorldPosition);
+#if WITH_EDITOR
+    void FreezePreviewAt(float Seconds) { Elapsed = FMath::Max(0.f, Seconds); bPreviewFrozen = true; UpdateAnimation(); }
+#endif
+	FVector StartTyped(float Damage, uint8 Type, bool bCritical, FVector WorldPosition, int32 PartIndex, int32 PartCount, const FVector* SharedTravel = nullptr, bool bStatusDamage = false);
 
 protected:
+    /** Preview motion only; typography and damage formatting use the existing rules. UMG units. */
+    UPROPERTY(EditDefaultsOnly, Category="Damage Number|Status Animation") float StatusPopHeight = 18.f;
+    UPROPERTY(EditDefaultsOnly, Category="Damage Number|Status Animation") float StatusFallDistance = 60.f;
 	virtual void NativeTick(const FGeometry& Geometry, float DeltaTime) override;
 	virtual void NativeDestruct() override;
 
@@ -82,6 +89,9 @@ protected:
 	FLinearColor PhysicalColor = FLinearColor::White;
 	UPROPERTY(EditDefaultsOnly, Category = "Damage Number|Style")
 	FLinearColor MagicalColor = FLinearColor(0.45f, 0.75f, 1.f, 1.f);
+	/** UMG units between simultaneous damage components; projected to world at spawn. */
+	UPROPERTY(EditDefaultsOnly, Category = "Damage Number|Animation", meta = (ClampMin = "0"))
+	float ComponentSpacing = 48.f;
 	/** Actual damage selects a tier before any display abbreviation is applied. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Damage Number|Style",
 		meta = (TitleProperty = "DamageLowerBound", ToolTip = "Sorted at runtime; duplicate bounds use the last valid entry."))
@@ -121,4 +131,6 @@ private:
 	float Elapsed = 0.f;
 	float EndScale = 1.f;
 	bool bStarted = false;
+    bool bStatusMotion = false;
+    bool bPreviewFrozen = false;
 };

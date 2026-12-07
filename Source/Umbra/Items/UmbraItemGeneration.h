@@ -4,12 +4,42 @@
 #include "UmbraItemGeneration.generated.h"
 
 USTRUCT(BlueprintType)
+struct FUmbraGenerationBand
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 MinimumLevel = 1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bChallenge = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<float> TierWeights;
+	/** Common, Magic, Rare, Legendary; conditional on an equipment drop. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<float> RarityWeights;
+};
+
+/** Shared discrete balance, separate from character/skill growth curves. */
+UCLASS(BlueprintType)
+class UMBRA_API UUmbraGenerationBalance : public UDataAsset
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<FUmbraGenerationBand> Bands;
+	/** XYZ = Damage, Defense, Utility category weights. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TMap<EUmbraEquipmentSlot, FVector> SlotCategoryWeights;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<int32> RarityAffixCounts = {0,1,2,4};
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<float> BossRarityWeights = {0.f,0.f,75.f,25.f};
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float FlatScaleBase = .30f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float FlatScalePerLevel = .035f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float WeaponBaseDamage = 55.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float WeaponDamagePerLevel = 6.75f;
+};
+
+USTRUCT(BlueprintType)
 struct FUmbraAffixTier
 {
 	GENERATED_BODY()
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName TierId;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 MinimumLevel = 1;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) FUmbraAffixRollConfig Values;
+	/** Native unit precision for interval rolls; zero retains legacy candidate selection. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float RollStep = 0.f;
 };
 
 /** Identity/target and damage conditions in each tier must agree. */
@@ -19,6 +49,11 @@ class UMBRA_API UUmbraAffixDefinition : public UDataAsset
 	GENERATED_BODY()
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName AffixId;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName Family;
+	/** 0 Damage, 1 Defense, 2 Utility. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(ClampMin="0", ClampMax="2")) int32 BalanceCategory = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) float FamilyWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bScaleFlatByItemLevel = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) FName ExclusiveGroup;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<EUmbraItemCategory> Categories;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<EUmbraItemRarity> Rarities;
@@ -69,6 +104,14 @@ class UMBRA_API UUmbraItemGenerationProfile : public UDataAsset
 {
 	GENERATED_BODY()
 public:
+	/** Opt-in six weighted intervals and category -> family -> concrete affix selection. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TObjectPtr<UUmbraGenerationBalance> Balance;
+	/** Source rarity selects quality independently of Balance's level/tier budgets.
+	 * Rarities owns explicit enum-keyed weights/counts; legacy four-quality arrays are ignored. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bUseSourceRarityRules = false;
+	/** Explicit allowed qualities for project-authored definitions with SourceRarity=-1.
+	 * Empty rejects such definitions; never infer imported rarity from art or names. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) TArray<EUmbraItemRarity> UnclassifiedRarities;
 	/** Opt-in production rule: weights index 0..3 select 1..4 affixes; rarity follows count.
 	 * Source rarity restrictions can admit Legendary/Unique using their configured counts and weights. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bRarityFromAffixCount = false;

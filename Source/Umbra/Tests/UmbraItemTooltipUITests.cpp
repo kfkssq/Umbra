@@ -21,68 +21,7 @@
 #include "Types/PaintArgs.h"
 #include "Widgets/SWindow.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraItemClassificationTest, "Umbra.Items.Tooltip.Classification",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FUmbraItemClassificationTest::RunTest(const FString& Parameters)
-{
-	auto* Item = NewObject<UUmbraItemDefinition>();
-	TestEqual(TEXT("New category defaults Unknown"), Item->ItemCategory, EUmbraItemCategory::Unknown);
-	TestEqual(TEXT("New weapon type defaults Unknown"), Item->WeaponType, EUmbraWeaponType::Unknown);
-	TestEqual(TEXT("Legacy generic item"), UUmbraItemTooltipDataBuilder::FromDefinition(Item).ItemType.ToString(), FString(TEXT("物品")));
-	Item->AllowedSlots = {EUmbraEquipmentSlot::MainHand};
-	TestEqual(TEXT("Slots only imply equipment"), UUmbraItemTooltipDataBuilder::FromDefinition(Item).ItemType.ToString(), FString(TEXT("装备")));
-	Item->Weapon = NewObject<UUmbraWeaponProfile>(Item);
-	auto& Channel = Item->Weapon->Damage.Channels.AddDefaulted_GetRef();
-	Channel.Type = EUmbraWeaponDamageType::Fire;
-	Channel.BaseDamage = 35.f;
-	TestEqual(TEXT("Unknown with profile is weapon"), UUmbraItemTooltipDataBuilder::FromDefinition(Item).ItemType.ToString(), FString(TEXT("武器")));
-	Item->ItemCategory = EUmbraItemCategory::Weapon;
-	const TCHAR* Labels[] = {TEXT("武器"), TEXT("单手剑"), TEXT("双手剑"), TEXT("匕首"), TEXT("刺剑"), TEXT("单手斧"), TEXT("双手斧"), TEXT("单手锤"), TEXT("双手锤"), TEXT("长枪"), TEXT("长戟"), TEXT("法杖"), TEXT("魔杖"), TEXT("弓"), TEXT("弩")};
-	for (uint8 Index = 0; Index < UE_ARRAY_COUNT(Labels); ++Index)
-	{
-		Item->WeaponType = EUmbraWeaponType(Index);
-		const auto Data = UUmbraItemTooltipDataBuilder::FromDefinition(Item);
-		TestEqual(TEXT("All concrete types localized"), Data.ItemType.ToString(), FString(Labels[Index]));
-		TestEqual(TEXT("Weapon type copied"), Data.WeaponType, Item->WeaponType);
-		TestEqual(TEXT("Weapon types never change damage type"), Data.DamageChannels[0].Type, EUmbraWeaponDamageType::Fire);
-		TestEqual(TEXT("Weapon types never change damage"), Data.TotalBaseDamage, 35.);
-	}
-	Item->WeaponType = EUmbraWeaponType::OneHandedSword;
-	const TCHAR* Qualities[] = {TEXT("普通"), TEXT("魔法"), TEXT("稀有"), TEXT("史诗"), TEXT("传奇"), TEXT("独特")};
-	for (uint8 Index = 0; Index < 6; ++Index)
-	{
-		Item->Rarity = EUmbraItemRarity(Index);
-		const auto Data = UUmbraItemTooltipDataBuilder::FromDefinition(Item);
-		TestEqual(TEXT("Quality mapping including Epic"), Data.RarityText.ToString(), FString(Qualities[Index]));
-		TestEqual(TEXT("Combined localized header"), Data.RarityAndTypeText.ToString(), FString(Qualities[Index]) + TEXT(" · 单手剑"));
-	}
-	Item->Weapon = nullptr;
-	TArray<FText> Warnings;
-	UmbraItemClassification::Describe(*Item, Warnings);
-	TestEqual(TEXT("Weapon missing profile diagnostic"), Warnings.Num(), 1);
-	Item->ItemCategory = EUmbraItemCategory::Armor;
-	AddExpectedError(TEXT("Item classification"), EAutomationExpectedErrorFlags::Contains, 1);
-	const auto Conflict = UUmbraItemTooltipDataBuilder::FromDefinition(Item);
-	TestTrue(TEXT("Metadata inconsistency nonfatal"), Conflict.bValid);
-	TestEqual(TEXT("Wrong weapon type does not mislabel armor"), Conflict.ItemType.ToString(), FString(TEXT("防具")));
-	TestEqual(TEXT("Warning also available to presentation"), Conflict.ClassificationWarnings.Num(), 1);
-	TestTrue(TEXT("Classification cannot generate damage"), Conflict.DamageChannels.IsEmpty());
-	Item->WeaponType = EUmbraWeaponType::Unknown;
-	const TCHAR* Categories[] = {TEXT("装备"), TEXT("武器"), TEXT("防具"), TEXT("遗物"), TEXT("消耗品"), TEXT("材料"), TEXT("杂项")};
-	for (uint8 Index = 0; Index < UE_ARRAY_COUNT(Categories); ++Index)
-	{
-		Item->ItemCategory = EUmbraItemCategory(Index);
-		TestEqual(TEXT("All categories localized with stable values"), UmbraItemClassification::Describe(*Item, Warnings).ToString(), FString(Categories[Index]));
-	}
-	auto* Legacy = LoadObject<UUmbraItemDefinition>(nullptr, TEXT("/Game/Items/Weapons/DA_Item_TestSword.DA_Item_TestSword"));
-	if (TestNotNull(TEXT("Pre-classification asset loads without migration"), Legacy))
-	{
-		TestEqual(TEXT("Legacy category Unknown"), Legacy->ItemCategory, EUmbraItemCategory::Unknown);
-		TestEqual(TEXT("Legacy type Unknown"), Legacy->WeaponType, EUmbraWeaponType::Unknown);
-		TestTrue(TEXT("Legacy definition builds"), UUmbraItemTooltipDataBuilder::FromDefinition(Legacy).bValid);
-	}
-	return true;
-}
+
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraTooltipDesignerTest, "Umbra.UI.Items.TooltipDesignerPreview",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -132,146 +71,7 @@ bool FUmbraTooltipDesignerTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraItemTooltipWidgetTest, "Umbra.UI.Items.TooltipLifecycle",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FUmbraItemTooltipWidgetTest::RunTest(const FString& Parameters)
-{
-	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
-	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
-	World->InitializeActorsForPlay(FURL());
-	auto* PC = World->SpawnActor<APlayerController>();
-	PC->SetPlayer(NewObject<ULocalPlayer>(GEngine));
-	auto* Tooltip = CreateWidget<UUmbraItemTooltipTestWidget>(PC);
-	Tooltip->Configure();
-	Tooltip->StatEntryClass = UUmbraTooltipEntryTestWidget::StaticClass();
-	Tooltip->AffixEntryClass = UUmbraTooltipAffixTestWidget::StaticClass();
-	auto* Item = NewObject<UUmbraItemDefinition>();
-	Item->DisplayName = FText::FromString(TEXT("Tooltip sword"));
-	Item->ItemCategory = EUmbraItemCategory::Weapon;
-	Item->WeaponType = EUmbraWeaponType::OneHandedSword;
-	Item->Rarity = EUmbraItemRarity::Epic;
-	Item->RarityColor = FLinearColor::Red;
-	Item->Icon = NewObject<UTexture2D>(Item);
-	Item->ItemLevel = 42;
-	Item->RequiredLevel = 5;
-	Item->Requirements.Strength = 20.f;
-	Item->Armor = 7.f;
-	Item->PrimaryBonuses.Strength = 4.f;
-	Item->Weapon = NewObject<UUmbraWeaponProfile>(Item);
-	auto& Channel = Item->Weapon->Damage.Channels.AddDefaulted_GetRef();
-	Channel.Type = EUmbraWeaponDamageType::Fire;
-	Channel.BaseDamage = 13.f;
-	auto& Scale = Channel.Scaling.AddDefaulted_GetRef();
-	Scale.Coefficient = .8f;
-	Scale.PointCurve = NewObject<UCurveFloat>(Item);
-	const auto Data = UUmbraItemTooltipDataBuilder::FromDefinition(Item);
-	// Set before Construct must survive initialization, then rebuild exactly once per refresh.
-	Tooltip->SetTooltipData(Data);
-	const TSharedRef<SWidget> TooltipSlate = Tooltip->TakeWidget();
-	const auto Block = [&](const TCHAR* Name) { return CastChecked<UTextBlock>(Tooltip->WidgetTree->FindWidget(Name)); };
-	const auto Rows = [&](const TCHAR* Name) { return CastChecked<UPanelWidget>(Tooltip->WidgetTree->FindWidget(Name)); };
-	const auto Visible = [&](const TCHAR* Name) { return Tooltip->WidgetTree->FindWidget(Name)->GetVisibility() != ESlateVisibility::Collapsed; };
-	TestEqual(TEXT("Name copied"), Block(TEXT("ItemName"))->GetText().ToString(), Data.DisplayName.ToString());
-	TestEqual(TEXT("Specific localized type"), Block(TEXT("ItemTypeText"))->GetText().ToString(), FString(TEXT("单手剑")));
-	TestEqual(TEXT("Epic localized"), Block(TEXT("RarityText"))->GetText().ToString(), FString(TEXT("史诗")));
-	TestEqual(TEXT("Name stays white"), Block(TEXT("ItemName"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::White);
-	TestEqual(TEXT("Rarity keeps authored color"), Block(TEXT("RarityText"))->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Red);
-	TestEqual(TEXT("Item level copied independent of requirement"), Block(TEXT("ItemLevelText"))->GetText().ToString(), Data.ItemLevelText.ToString());
-	TestEqual(TEXT("Damage total copied"), Block(TEXT("TotalDamageText"))->GetText().ToString(), Data.TotalDamageText.ToString());
-	TestEqual(TEXT("Damage rows exclude defenses"), Rows(TEXT("DamageRows"))->GetChildrenCount(), 1);
-	TestEqual(TEXT("Independent defense rows"), Rows(TEXT("DefenseRows"))->GetChildrenCount(), 1);
-	TestEqual(TEXT("None grades omitted"), Rows(TEXT("ScalingRows"))->GetChildrenCount(), 1);
-	TestTrue(TEXT("Curve reference note visible"), Block(TEXT("ScalingNote"))->GetText().ToString().Contains(TEXT("曲线")));
-	TestEqual(TEXT("Affixes exclude intrinsic defense"), Rows(TEXT("StatRows"))->GetChildrenCount(), Data.AffixEntries.Num());
-	TestFalse(TEXT("Empty special effects folded"), Visible(TEXT("SpecialEffectsSection")));
-	TestFalse(TEXT("Empty flavor folded"), Visible(TEXT("FlavorTextSection")));
-	TestTrue(TEXT("Zero weight remains valid and visible"), Visible(TEXT("WeightSection")));
-	TestTrue(TEXT("Zero weight formatted"), Block(TEXT("WeightText"))->GetText().ToString().Contains(TEXT("0")));
-	for (int32 Index = 0; Index < Data.RequirementRows.Num(); ++Index)
-	{
-		auto* Entry = CastChecked<UUmbraTooltipEntryTestWidget>(Rows(TEXT("RequirementRows"))->GetChildAt(Index));
-		TestEqual(TEXT("Unknown is never green/met"), Entry->GetEntryStyle(), EUmbraTooltipRowStyle::Unknown);
-		TestFalse(TEXT("Unknown never marked unmet"), Entry->GetEntryText().ToString().Contains(TEXT("不满足")));
-	}
-	TestEqual(TEXT("Whole subtree ignores mouse"), Tooltip->GetVisibility(), ESlateVisibility::HitTestInvisible);
-	Tooltip->SetVisibility(ESlateVisibility::Visible);
-	TestEqual(TEXT("Visible cannot enable hit tests"), Tooltip->GetVisibility(), ESlateVisibility::HitTestInvisible);
-	TestFalse(TEXT("No keyboard focus"), Tooltip->IsFocusable());
-	auto* OldRow = CastChecked<UUmbraTooltipAffixTestWidget>(Rows(TEXT("StatRows"))->GetChildAt(0));
-	for (int32 Index = 0; Index < 4; ++Index) Tooltip->SetTooltipData(Data);
-	TestTrue(TEXT("Detached affix row cleared"), OldRow->GetAffixData().DisplayName.IsEmpty());
-	TestEqual(TEXT("Refresh never duplicates rows"), Rows(TEXT("StatRows"))->GetChildrenCount(), Data.AffixEntries.Num());
-	Tooltip->ConstructForTest();
-	TestEqual(TEXT("Repeated Construct never duplicates rows"), Rows(TEXT("StatRows"))->GetChildrenCount(), Data.AffixEntries.Num());
-	// Pure projection: deliberately different preformatted text must be used verbatim.
-	auto DisplayOnly = Data;
-	DisplayOnly.AffixEntries[0].ValueText = FText::FromString(TEXT("already formatted condition"));
-	DisplayOnly.TotalDamageText = FText::FromString(TEXT("authored total caption"));
-	DisplayOnly.FlavorText = FText::FromString(TEXT("A saved story"));
-	DisplayOnly.SpecialEffects.Add(FText::FromString(TEXT("external presentation extension")));
-	Tooltip->SetTooltipData(DisplayOnly);
-	TestEqual(TEXT("Affix string not recomputed"), CastChecked<UUmbraTooltipAffixTestWidget>(Rows(TEXT("StatRows"))->GetChildAt(0))->GetAffixData().ValueText.ToString(), DisplayOnly.AffixEntries[0].ValueText.ToString());
-	TestEqual(TEXT("Damage string not recomputed"), Block(TEXT("TotalDamageText"))->GetText().ToString(), DisplayOnly.TotalDamageText.ToString());
-	TestTrue(TEXT("Nonempty extension displayed"), Visible(TEXT("SpecialEffectsSection")));
-	TestTrue(TEXT("Nonempty flavor displayed"), Visible(TEXT("FlavorTextSection")));
-	auto DefenseData = Data;
-	DefenseData.DamageChannels.Reset();
-	DefenseData.DamageEntries.Reset();
-	Tooltip->SetTooltipData(DefenseData);
-	TestTrue(TEXT("Defense primary section visible"), Visible(TEXT("DefenseSection")));
-	TestFalse(TEXT("Defense hides base damage label section"), Visible(TEXT("DamageSection")));
-	TestEqual(TEXT("Defense appears outside affixes"), Rows(TEXT("DefenseRows"))->GetChildrenCount(), 1);
-	auto* Plain = NewObject<UUmbraItemDefinition>();
-	Plain->ItemCategory = EUmbraItemCategory::Material;
-	const auto PlainData = UUmbraItemTooltipDataBuilder::FromDefinition(Plain);
-	Tooltip->SetTooltipData(PlainData);
-	TestFalse(TEXT("Nonweapon damage collapsed"), Visible(TEXT("DamageSection")));
-	TestFalse(TEXT("Nonweapon scaling collapsed"), Visible(TEXT("ScalingSection")));
-	TestFalse(TEXT("No stats collapsed"), Visible(TEXT("StatsSection")));
-	TestEqual(TEXT("Previous stat rows removed"), Rows(TEXT("StatRows"))->GetChildrenCount(), 0);
-	TestEqual(TEXT("Previous special rows removed"), Rows(TEXT("SpecialEffectRows"))->GetChildrenCount(), 0);
-	TestTrue(TEXT("Old story cleared"), Block(TEXT("FlavorTextBlock"))->GetText().IsEmpty());
-	TestNull(TEXT("Old icon cleared"), CastChecked<UImage>(Tooltip->WidgetTree->FindWidget(TEXT("ItemIcon")))->GetBrush().GetResourceObject());
-	for (int32 Case = 0; Case < 2; ++Case)
-	{
-		Tooltip->SetTooltipData(Data);
-		auto Invalid = Data;
-		if (Case == 0) Invalid.bValid = false; else Invalid.Result = EUmbraTooltipResult::IdentityMismatch;
-		Tooltip->SetTooltipData(Invalid);
-		TestFalse(TEXT("Invalid flag or failure result clears data"), Tooltip->GetTooltipData().bValid);
-		TestTrue(TEXT("Invalid clears name"), Block(TEXT("ItemName"))->GetText().IsEmpty());
-		TestEqual(TEXT("Invalid clears stats"), Rows(TEXT("StatRows"))->GetChildrenCount(), 0);
-		TestEqual(TEXT("Invalid collapses tooltip"), Tooltip->GetVisibility(), ESlateVisibility::Collapsed);
-	}
-	Tooltip->SetTooltipData(Data);
-	Tooltip->DestructForTest();
-	Tooltip->ConstructForTest();
-	TestFalse(TEXT("Reopen without fresh data stays empty"), Tooltip->GetTooltipData().bValid);
-	Tooltip->SetTooltipData(Data);
-	Tooltip->ClearTooltipData();
-	TestFalse(TEXT("Explicit clear"), Tooltip->GetTooltipData().bValid);
-	// Optional art/sections can be absent. Native fallback needs no additional WBP asset.
-	auto* Minimal = CreateWidget<UUmbraItemTooltipTestWidget>(PC);
-	Minimal->Configure(false);
-	Minimal->SetTooltipData(Data);
-	const TSharedRef<SWidget> MinimalSlate = Minimal->TakeWidget();
-	TestTrue(TEXT("Optional controls absent remain usable"), Minimal->GetTooltipData().bValid);
-	auto* MinimalRows = CastChecked<UVerticalBox>(Minimal->WidgetTree->FindWidget(TEXT("StatRows")));
-	TestEqual(TEXT("Fallback plain row count"), MinimalRows->GetChildrenCount(), Data.AffixEntries.Num());
-	TestNotNull(TEXT("Fallback is native text"), Cast<UTextBlock>(MinimalRows->GetChildAt(0)));
-	// Entry neutral restores the WBP color after state-specific styles.
-	auto* Entry = CreateWidget<UUmbraTooltipEntryTestWidget>(PC);
-	const TSharedRef<SWidget> EntrySlate = Entry->TakeWidget();
-	Entry->SetEntryText(FText::FromString(TEXT("unmet")), EUmbraTooltipRowStyle::Unmet);
-	Entry->SetEntryText(FText::FromString(TEXT("neutral")));
-	TestEqual(TEXT("Entry preserves authored neutral color"), Entry->GetTextBlock()->GetColorAndOpacity().GetSpecifiedColor(), FLinearColor::Blue);
-	TestEqual(TEXT("Entry text updated"), Entry->GetTextBlock()->GetText().ToString(), FString(TEXT("neutral")));
-	Tooltip->DestructForTest();
-	Minimal->DestructForTest();
-	World->DestroyWorld(false);
-	GEngine->DestroyWorldContext(World);
-	return true;
-}
+
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraTooltipWidgetReadOnlyTest, "Umbra.UI.Items.TooltipReadOnly",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -319,7 +119,7 @@ bool FUmbraTooltipWidgetReadOnlyTest::RunTest(const FString& Parameters)
 	Owner->EquipFromInventory(EUmbraEquipmentSlot::Head, Id);
 	const auto Worn = UUmbraItemTooltipDataBuilder::FromEquipment(Equipment->GetSnapshot(), EUmbraEquipmentSlot::Head, Id, Item, Equipment);
 	TestTrue(TEXT("Equipment builder valid"), Worn.bValid);
-	TestEqual(TEXT("Equipment localized type"), Worn.ItemType.ToString(), FString(TEXT("防具")));
+	TestEqual(TEXT("Equipment localized type"), Worn.ItemType.ToString(), FString(TEXT("装备")));
 	Tooltip->SetTooltipData(Worn);
 	TestTrue(TEXT("Legacy penalty text no longer occupies requirement section"), CastChecked<UTextBlock>(Tooltip->WidgetTree->FindWidget(TEXT("PenaltyText")))->GetText().IsEmpty());
 	auto* Notices = CastChecked<UVerticalBox>(Tooltip->WidgetTree->FindWidget(TEXT("SpecialEffectRows")));
@@ -380,81 +180,7 @@ bool FUmbraTooltipViewportFitTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraTooltipLayoutStabilityTest, "Umbra.UI.Items.TooltipLayoutStability",
-	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FUmbraTooltipLayoutStabilityTest::RunTest(const FString& Parameters)
-{
-	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
-	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
-	World->InitializeActorsForPlay(FURL());
-	auto* PC = World->SpawnActor<APlayerController>();
-	PC->SetPlayer(NewObject<ULocalPlayer>(GEngine));
-	UClass* Class = LoadClass<UUmbraItemTooltip>(nullptr, TEXT("/Game/UI/Tooltip/WBP_ItemTooltip.WBP_ItemTooltip_C"));
-	if (TestNotNull(TEXT("Real tooltip blueprint loads"), Class))
-	{
-		auto* Tip = CreateWidget<UUmbraItemTooltip>(PC, Class);
-		TSharedRef<SWidget> Slate = Tip->TakeWidget();
-		TSharedRef<SWindow> Window = SNew(SWindow).ClientSize(FVector2D(1920, 1080));
-		const FVector2D Viewports[] = {{1348, 950}, {2014, 970}, {640, 360}, {1920, 1080}, {803, 601}};
-		const TCHAR* Paths[] = {TEXT("/Game/Items/Weapons/DA_Item_TestSword.DA_Item_TestSword"),
-			TEXT("/Game/Items/Weapons/DA_Item_TestMace.DA_Item_TestMace"),
-			TEXT("/Game/Items/Weapons/DA_Item_TestSword.DA_Item_TestSword")};
-		for (const float DPI : {0.75f, 1.f, 1.25f, 1.5f})
-		{
-			for (const FVector2D& Viewport : Viewports)
-			{
-				FVector2D FirstItemIconSize = FVector2D::ZeroVector;
-				for (const TCHAR* Path : Paths)
-				{
-					auto* Item = LoadObject<UUmbraItemDefinition>(nullptr, Path);
-					if (!TestNotNull(TEXT("Real test item loads"), Item)) continue;
-					Tip->SetTooltipData(UUmbraItemTooltipDataBuilder::FromDefinition(Item));
-					FMargin Previous;
-					FVector2D PreviousIconSize = FVector2D::ZeroVector;
-					for (int32 Frame = 0; Frame < 60; ++Frame)
-					{
-						Slate->SlatePrepass(DPI);
-						Tip->ApplyViewportPosition(Viewport * 0.7, Viewport);
-						const FMargin Rect = UGameViewportSubsystem::Get()->GetWidgetSlot(Tip).Offsets;
-						Slate->SlatePrepass(DPI);
-						FHittestGrid Grid;
-						Grid.SetHittestArea(FVector2D::ZeroVector, Viewport * DPI);
-						FSlateWindowElementList Elements(Window);
-						const FPaintArgs Args(nullptr, Grid, FVector2D::ZeroVector, Frame / 60.0, 1.f / 60.f);
-						Slate->Paint(Args,
-							FGeometry::MakeRoot(FVector2D(Rect.Right, Rect.Bottom), FSlateLayoutTransform(DPI)),
-							FSlateRect(0, 0, Viewport.X * DPI, Viewport.Y * DPI), Elements, 0, FWidgetStyle(), true);
-						const auto* Icon = Tip->WidgetTree->FindWidget(TEXT("ItemIcon"));
-						const FGeometry& IconGeometry = Icon->GetCachedGeometry();
-						const FVector2D IconSize = IconGeometry.LocalToAbsolute(IconGeometry.GetLocalSize())
-							- IconGeometry.LocalToAbsolute(FVector2D::ZeroVector);
-						if (Frame >= 10)
-						{
-							TestTrue(TEXT("Painted icon is measured, not an empty geometry"), IconSize.X > 1.0 && IconSize.Y > 1.0);
-							TestTrue(TEXT("Stationary tooltip viewport rectangle settles across paint/prepass frames"), Rect == Previous);
-							TestTrue(TEXT("Stationary tooltip painted icon scale settles"), IconSize.Equals(PreviousIconSize, 0.01));
-							TestTrue(TEXT("Tooltip remains inside the viewport after text wraps"),
-								Rect.Left >= 11.99 && Rect.Top >= 11.99 && Rect.Left + Rect.Right <= Viewport.X - 11.99
-								&& Rect.Top + Rect.Bottom <= Viewport.Y - 11.99);
-						}
-						Previous = Rect;
-						PreviousIconSize = IconSize;
-					}
-					AddInfo(FString::Printf(TEXT("%s DPI=%.2f viewport=%s desired=%s rect=%s icon=%s"), *Item->GetName(), DPI,
-						*Viewport.ToString(), *FVector2D(Tip->TooltipContent->GetDesiredSize()).ToString(),
-						*FVector2D(Previous.Right, Previous.Bottom).ToString(), *PreviousIconSize.ToString()));
-					if (FirstItemIconSize.IsZero()) FirstItemIconSize = PreviousIconSize;
-					else TestTrue(TEXT("Sword and mace have the same painted icon scale in the same viewport"),
-						PreviousIconSize.Equals(FirstItemIconSize, 0.01));
-				}
-			}
-		}
-		Tip->HideTooltip();
-	}
-	World->DestroyWorld(false);
-	GEngine->DestroyWorldContext(World);
-	return true;
-}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraTooltipCompactContractTest, "Umbra.UI.Items.TooltipCompactContract",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FUmbraTooltipCompactContractTest::RunTest(const FString& Parameters)

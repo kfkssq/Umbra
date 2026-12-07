@@ -96,21 +96,30 @@ bool FUmbraGreystoneExpansionTest::RunTest(const FString& Parameters)
         FString Reason;
         TestTrue(Name, Definition->Validate(Reason));
         TestNotNull(TEXT("Configured icon"), Definition->Icon.Get());
-        if (Definition->Execution == EUmbraSkillExecution::SwordStorm)
+        if (Definition->Execution == EUmbraSkillExecution::SwordStorm && !Definition->bOrbitSword)
             TestTrue(TEXT("Storm animation spans the six pulses"), Definition->Montage && Definition->Montage->GetPlayLength()/Definition->PlayRate >= 3.f);
+        if (Definition->bOrbitSword) { TestNotNull(TEXT("Orbit uses extracted sword mesh"), Definition->OrbitSwordMesh.Get()); TestTrue(TEXT("Summon is a single swing"), Definition->Montage && Definition->Montage->SlotAnimTracks[0].AnimTrack.AnimSegments[0].LoopingCount == 1); }
         TestTrue(TEXT("Montage uses the character's output slot"), Definition->Montage && Definition->Montage->SlotAnimTracks.Num() == 1
             && Definition->Montage->SlotAnimTracks[0].SlotName == TEXT("UpperBody"));
         if (Definition->Execution == EUmbraSkillExecution::StoneRecovery && Definition->Montage)
         {
             const auto& Segments = Definition->Montage->SlotAnimTracks[0].AnimTrack.AnimSegments;
             const auto* Animation = Segments.Num() ? Cast<UAnimSequence>(Segments[0].GetAnimReference()) : nullptr;
-            TestTrue(TEXT("Recovery uses bounded visual slam, not global root locking"), Animation && !Animation->bForceRootLock
+            if (Definition->bSkyRecovery)
+            {
+                TestTrue(TEXT("Sky descent is owned by CharacterMovement, animation root stays locked"),
+                    Animation && Animation->bForceRootLock && !Animation->bEnableRootMotion);
+                TestTrue(TEXT("Recovery has separate fall and landing sections"),
+                    Definition->Montage->GetSectionIndex(TEXT("Fall")) != INDEX_NONE && Definition->Montage->GetSectionIndex(TEXT("Land")) != INDEX_NONE);
+                TestTrue(TEXT("Roar is resolve-only"), Definition->ResolveVoice && !Definition->CastVoice);
+            }
+            else TestTrue(TEXT("Legacy recovery keeps bounded visual slam"), Animation && !Animation->bForceRootLock
                 && !Animation->bEnableRootMotion && Animation->GetName() == TEXT("A_StoneRecovery_Slam"));
         }
         Cooldowns.Add(Definition->CooldownTag);
         if (Definition->Execution != EUmbraSkillExecution::Guard)
         {
-            TestTrue(TEXT("Circular skill includes rear targets"), Definition->ContainsTarget(FVector::ZeroVector,FVector::ForwardVector,FVector(-180,0,0)));
+            TestTrue(TEXT("Circular skill includes rear targets"), Definition->ContainsTarget(FVector::ZeroVector,FVector::ForwardVector,FVector(-Definition->Radius*.6f,0,0)));
             TestFalse(TEXT("Circular skill excludes another floor"), Definition->ContainsTarget(FVector::ZeroVector,FVector::ForwardVector,FVector(0,0,500)));
         }
         auto* Invalid = DuplicateObject<UUmbraSweepDefinition>(Definition, GetTransientPackage());
@@ -118,7 +127,7 @@ bool FUmbraGreystoneExpansionTest::RunTest(const FString& Parameters)
         {
         case EUmbraSkillExecution::SwordStorm: Invalid->PulseInterval = 0.f; break;
         case EUmbraSkillExecution::LeapSlam: Invalid->LeapDuration = 0.f; break;
-        case EUmbraSkillExecution::Guard: Invalid->GuardArmor = -1.f; break;
+        case EUmbraSkillExecution::Guard: Invalid->GuardShieldFraction = -1.f; break;
         case EUmbraSkillExecution::StoneRecovery: Invalid->HealMaxHealthFraction = 2.f; break;
         default: break;
         }
@@ -144,22 +153,79 @@ bool FUmbraGreystoneExpansionTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Baseline typed damage"), UmbraDamage::Apply(ASC, ASC, Damage));
     const float Baseline = 100.f - ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute());
     ASC->SetNumericAttributeBase(UUmbraAttributeSet::GetHealthAttribute(), 100.f);
-    auto Guard = ASC->MakeOutgoingSpec(UUmbraSkillGuardEffect::StaticClass(),1.f,ASC->MakeEffectContext());
-    Guard.Data->SetDuration(2.5f,true);
-    Guard.Data->SetSetByCallerMagnitude(FName(TEXT("GuardArmor")),100.f);
-    Guard.Data->SetSetByCallerMagnitude(FName(TEXT("GuardResistance")),50.f);
-    auto GuardHandle = ASC->ApplyGameplayEffectSpecToSelf(*Guard.Data.Get());
-    TestTrue(TEXT("Guarded typed damage"), UmbraDamage::Apply(ASC, ASC, Damage));
-    const float Guarded = 100.f - ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute());
-    TestTrue(TEXT("Guard mitigates through the real damage execution"), Baseline > 0.f && Guarded > 0.f && Guarded < Baseline * .6f);
-    ASC->RemoveActiveGameplayEffect(GuardHandle);
-    TestEqual(TEXT("Guard removal restores armor"),ASC->GetNumericAttribute(UUmbraAttributeSet::GetArmorAttribute()),0.f);
-    TestEqual(TEXT("Guard removal restores resistance"),ASC->GetNumericAttribute(UUmbraAttributeSet::GetSlashingResistanceAttribute()),0.f);
+    auto* ShieldDefinition = NewObject<UUmbraSweepDefinition>();
+    ShieldDefinition->GuardDuration = 5.f;
+    ShieldDefinition->GuardShieldFraction = .3f;
+    ASC->SetNumericAttributeBase(UUmbraAttributeSet::GetMaxHealthAttribute(), 100.f);
+    ASC->GrantGuardShield(ShieldDefinition);
+    TestEqual(TEXT("Shield snapshots 30 percent max health"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute()), 30.f);
+    Channel.BaseDamage = 20.f;
+    TestTrue(TEXT("Shielded typed damage"), UmbraDamage::Apply(ASC, ASC, Damage));
+    TestEqual(TEXT("Shield absorbs health damage"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute()), 100.f);
+    TestEqual(TEXT("Shield consumes post-mitigation damage"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute()), 10.f);
+    TestTrue(TEXT("Overflow typed damage"), UmbraDamage::Apply(ASC, ASC, Damage));
+    TestEqual(TEXT("Overflow reaches health"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute()), 90.f);
+    TestEqual(TEXT("Broken shield is cleared"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute()), 0.f);
+    ASC->GrantGuardShield(ShieldDefinition);
+    ASC->GrantGuardShield(ShieldDefinition);
+    TestEqual(TEXT("Recast refreshes without stacking"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute()), 30.f);
+    ASC->ClearGuardShield();
+    TestEqual(TEXT("Expiry clears shield"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetShieldAttribute()), 0.f);
+    TestEqual(TEXT("Guard no longer grants armor"), ASC->GetNumericAttribute(UUmbraAttributeSet::GetArmorAttribute()), 0.f);
     auto Heal = ASC->MakeOutgoingSpec(UUmbraSkillHealEffect::StaticClass(),1.f,ASC->MakeEffectContext());
     Heal.Data->SetSetByCallerMagnitude(FName(TEXT("SkillHeal")),1000.f);
     ASC->ApplyGameplayEffectSpecToSelf(*Heal.Data.Get());
     TestEqual(TEXT("Healing clamps to MaxHealth"),ASC->GetNumericAttribute(UUmbraAttributeSet::GetHealthAttribute()),ASC->GetNumericAttribute(UUmbraAttributeSet::GetMaxHealthAttribute()));
     GEngine->DestroyWorldContext(World); World->DestroyWorld(false);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraLeapGroundCrackTest,"Umbra.Skills.LeapGroundCrack",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FUmbraLeapGroundCrackTest::RunTest(const FString& Parameters)
+{
+    auto* D=LoadObject<UUmbraSweepDefinition>(nullptr,TEXT("/Game/Skills/Greystone/DA_LeapSlam"));
+    if (!TestNotNull(TEXT("Leap definition"),D)) return false;
+    // Preserve coverage for the optional compound mode after the actual skill switches to RockSmash.
+    D=DuplicateObject<UUmbraSweepDefinition>(D,GetTransientPackage());
+    D->bLeapRockSmash=false; D->bLeapGroundCrack=true;
+    D->Radius=150.f;
+    const FVector Landing(150,-240,0), Facing(0,1,0);
+    const FVector Center=D->GetLeapImpactOrigin(Landing,Facing);
+    TestTrue(TEXT("Sword offset rotates with aim"),Center.Equals(Landing+FVector(-D->LeapContactOffset.Y,D->LeapContactOffset.X,0),.01f));
+    const auto Point=[&](float X,float Y,float Z=90.f){ return Center+FVector(-Y,X,Z); };
+    TestTrue(TEXT("Rear crater edge inside"),D->ContainsTarget(Center,Facing,Point(-D->Radius+1,0)));
+    TestFalse(TEXT("Rear crater edge outside"),D->ContainsTarget(Center,Facing,Point(-D->Radius-1,0)));
+    TestTrue(TEXT("Crack far corner inside"),D->ContainsTarget(Center,Facing,Point(D->LeapCrackLength-1,D->LeapCrackHalfWidth-1)));
+    TestFalse(TEXT("Crack end outside"),D->ContainsTarget(Center,Facing,Point(D->LeapCrackLength+1,0)));
+    TestFalse(TEXT("Crack side outside"),D->ContainsTarget(Center,Facing,Point(D->LeapCrackLength*.7f,D->LeapCrackHalfWidth+1)));
+    TestTrue(TEXT("Circle rectangle overlap belongs to union"),D->ContainsTarget(Center,Facing,Point(D->Radius*.5f,0)));
+    TestFalse(TEXT("Different floor excluded"),D->ContainsTarget(Center,Facing,Point(0,0,D->HeightTolerance+1)));
+    TestTrue(TEXT("Broadphase includes far corners"),D->GetImpactQueryRadius()>=FMath::Sqrt(FMath::Square(D->LeapCrackLength)+FMath::Square(D->LeapCrackHalfWidth)));
+    auto* Invalid=DuplicateObject<UUmbraSweepDefinition>(D,GetTransientPackage());
+    Invalid->LeapCrackHalfWidth=0; FString Reason;
+    TestFalse(TEXT("Empty crack rejected"),Invalid->Validate(Reason));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraLeapRockSmashTest,"Umbra.Skills.LeapRockSmash",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FUmbraLeapRockSmashTest::RunTest(const FString& Parameters)
+{
+    auto* D=LoadObject<UUmbraSweepDefinition>(nullptr,TEXT("/Game/Skills/Greystone/DA_LeapSlam"));
+    if (!TestNotNull(TEXT("Actual leap"),D)) return false;
+    TestTrue(TEXT("Radial contact enabled"),D->bLeapRockSmash && !D->bLeapGroundCrack);
+    TestEqual(TEXT("RockSmash visual"),GetNameSafe(D->StrikeVisualClass.Get()),FString(TEXT("BP_Barbar_Skill_RockSmash_C")));
+    FString Reason; TestTrue(TEXT("Valid radial configuration"),D->Validate(Reason));
+    const FVector Center=D->GetLeapImpactOrigin(FVector(350,0,0),FVector::ForwardVector);
+    for (int32 I=0; I<8; ++I)
+    {
+        const FVector Direction=FRotator(0,I*45.f,0).Vector();
+        TestTrue(TEXT("All radial edges inside"),D->ContainsTarget(Center,FVector::ForwardVector,Center+Direction*(D->Radius-1)+FVector(0,0,90)));
+        TestFalse(TEXT("All radial edges outside"),D->ContainsTarget(Center,FVector::ForwardVector,Center+Direction*(D->Radius+1)+FVector(0,0,90)));
+    }
+    TestFalse(TEXT("Old forward crack no longer hits"),D->ContainsTarget(Center,FVector::ForwardVector,Center+FVector(899,0,90)));
+    TestEqual(TEXT("Radial query extent"),D->GetImpactQueryRadius(),D->Radius);
     return true;
 }
 #endif

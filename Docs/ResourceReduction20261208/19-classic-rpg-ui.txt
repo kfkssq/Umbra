@@ -1,0 +1,13 @@
+组号 19 | /Game/Asset/classic-rpg-ui
+范围：仅限本次锚点推送候选，与当前项目精简候选取交集。
+候选 7 个文件，0.000 GiB
+资产类型：WidgetBlueprint=7
+编号沿用原清单；有保留引用的资源不会强删。
+
+19-0651 | 0.115 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Bag.uasset | 引用者 0
+19-0652 | 0.070 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_EquipmentHero.uasset | 引用者 0
+19-0653 | 0.039 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_Health.uasset | 引用者 0
+19-0654 | 0.083 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_HUD_SkillBar.uasset | 引用者 0
+19-0655 | 0.059 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Loot_LvlUp.uasset | 引用者 0
+19-0656 | 0.053 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_MainMenu.uasset | 引用者 0
+19-0657 | 0.076 MiB | WidgetBlueprint | Content/Asset/classic-rpg-ui/Assets/ClassicRPGUI/Widgets/WB_Options.uasset | 引用者 0

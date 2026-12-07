@@ -1,0 +1,25 @@
+{
+  "candidate": "M2: A2 14r.svg, recovered from the prior material review",
+  "source_page": "https://commons.wikimedia.org/wiki/File:A2_14r.svg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/A2_14r.svg",
+  "raster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/A2_14r.svg/1280px-A2_14r.svg.png",
+  "historical_source": "Key of Solomon, manuscript Additional 10862, folio 14r; source commentary dates manuscript to circa 17th century",
+  "historical_reference": "https://www.esotericarchives.com/solomon/ksol.htm",
+  "credits": "Original uploader PHDrillSergeant; SVG conversion Simo ubuntu (2008-06-01)",
+  "rights_as_published": "Commons: PD-old / Public Domain Mark 1.0; page also requests a US public-domain tag. This is recorded, not represented as a worldwide legal clearance.",
+  "rights_link": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "verified_date": "2026-11-25",
+  "processing": {
+    "crop": null,
+    "full_plate_preserved": true,
+    "alpha": "inverse grayscale * original alpha",
+    "rgb": "white for editable UMG tint",
+    "redrawn": false
+  },
+  "asset_path": "/Game/Asset/AntiqueMagicCircle/T_AntiqueMagicCircle",
+  "sha256": {
+    "A2_14r.svg": "2bb4e9bf5d40fab084d2a135d0597f6fc753122e903dffa9d75eed8aa9ca4f25",
+    "A2_14r_1280.png": "f1e43f240aac5b4ece371a2f3ead1ae62dbb7e560bfca21cc32b125981775eb9",
+    "T_AntiqueMagicCircle.png": "7bfc1608c725848b5d4eb7d8cc321c5e7bb6166d0db5fd3be5988c6a57371010"
+  }
+}

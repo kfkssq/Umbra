@@ -47,6 +47,14 @@ protected:
 	virtual void NativePreConstruct() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
+	UFUNCTION() void AllocatePoint();
+	UFUNCTION() void DeallocatePoint();
+	virtual void ChangePoints(int32 Direction);
+	virtual void RefreshAdjustmentButtons();
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UButton> AllocateButton;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UButton> DeallocateButton;
+	UPROPERTY(meta=(BindWidgetOptional)) TObjectPtr<class UWidget> AdjustmentControls;
+	virtual void NativeOnMouseEnter(const FGeometry& Geometry, const FPointerEvent& Event) override;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	TObjectPtr<UImage> StatIcon;
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))

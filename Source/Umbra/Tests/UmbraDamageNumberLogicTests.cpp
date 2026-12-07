@@ -33,6 +33,18 @@ bool FUmbraDamageNumberLogicTest::RunTest(const FString& Parameters)
 	AddUnit(1000.0, TEXT("k"));
 	AddUnit(1000000000000.0, TEXT("T"));
 	AddUnit(1000000.0, TEXT("M"));
+	for (bool bAbbreviate : {false, true})
+	{
+		const auto Format = [&](double Value) { return UUmbraDamageNumber::FormatDamage(Value, bAbbreviate, 1000.0, 1, Units); };
+		TestEqual(TEXT("Small DOT remains visible"), Format(.2), FString(TEXT("0.2")));
+		TestEqual(TEXT("Fractional DOT rounds to two places"), Format(.126), FString(TEXT("0.13")));
+		TestEqual(TEXT("Smallest numeric label"), Format(.01), FString(TEXT("0.01")));
+		TestEqual(TEXT("Tiny positive damage never looks zero"), Format(.009), FString(TEXT("<0.01")));
+		TestEqual(TEXT("Near-one fraction remains positive"), Format(.999), FString(TEXT("1")));
+		TestEqual(TEXT("Real zero retains zero"), Format(0.), FString(TEXT("0")));
+		TestEqual(TEXT("One retains integer label"), Format(1.), FString(TEXT("1")));
+		TestEqual(TEXT("Larger damage keeps integer rounding"), Format(1.6), FString(TEXT("2")));
+	}
 
 	TestEqual(TEXT("Below threshold is an integer"),
 		UUmbraDamageNumber::FormatDamage(999.0, true, 1000.0, 1, Units), FString(TEXT("999")));

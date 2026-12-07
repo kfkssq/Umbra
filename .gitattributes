@@ -6,3 +6,19 @@
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 *.tga filter=lfs diff=lfs merge=lfs -text
+SourceAssets/QuixelBlacksmithAnvil/*.fbx filter=lfs diff=lfs merge=lfs -text
+
+SourceAssets/TevyGoldCoinPile/*.glb filter=lfs diff=lfs merge=lfs -text
+SourceAssets/UmbraGoldAudio/*.wav filter=lfs diff=lfs merge=lfs -text
+SourceAssets/BastianhalloLevelUp/*.ogg filter=lfs diff=lfs merge=lfs -text
+
+SourceAssets/LeMudCrabMoneyPickup/*.ogg filter=lfs diff=lfs merge=lfs -text
+SourceAssets/LeMudCrabMoneyPickup/*.mp3 filter=lfs diff=lfs merge=lfs -text
+
+SourceAssets/RalphWhiteheadCoinBag/*.ogg filter=lfs diff=lfs merge=lfs -text
+SourceAssets/RalphWhiteheadCoinBag/*.mp3 filter=lfs diff=lfs merge=lfs -text
+Content/Skills/Survival/SourceAudio/*.wav filter=lfs diff=lfs merge=lfs -text
+SourceAssets/DrummyfishFantasyRPGIcons2/*.zip filter=lfs diff=lfs merge=lfs -text
+SourceArt/Audio/KenneyInterfaceSounds/Audio/*.ogg filter=lfs diff=lfs merge=lfs -text
+SourceArt/Audio/SFXMint/*.wav filter=lfs diff=lfs merge=lfs -text
+SourceArt/Audio/CharacterSwitch/*.wav filter=lfs diff=lfs merge=lfs -text

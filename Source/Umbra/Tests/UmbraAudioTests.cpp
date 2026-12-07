@@ -44,6 +44,12 @@ bool FUmbraAudioSelectionTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Weapon plus material wins"), Library->Find(Base.Event, Context) == &Library->Events[2]);
 	Library->Events.Add(Surface);
 	TestTrue(TEXT("Equal specificity first row is stable"), Library->Find(Base.Event, Context) == &Library->Events[2]);
+    FUmbraAudioEntry Skill=Base; Skill.Match.SkillId=TEXT("BreachSlash");
+    Library->Events.Add(Skill); Context.SkillId=TEXT("BreachSlash");
+    TestTrue(TEXT("Skill overrides generic weapon and surface"),Library->Find(Base.Event,Context)==&Library->Events.Last());
+    Context.SkillId=TEXT("LeapSlam");
+    TestTrue(TEXT("Other skill cannot select sword-wave sound"),Library->Find(Base.Event,Context)==&Library->Events[2]);
+    Context.SkillId=NAME_None;
 	TestNull(TEXT("Unconfigured event silent"), Library->Find(EUmbraAudioEvent::Footstep, Context));
 	auto* Item = NewObject<UUmbraItemDefinition>();
 	Item->Rarity = EUmbraItemRarity::Unique;
@@ -66,6 +72,62 @@ bool FUmbraAudioSelectionTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Loot uses actual rarity override, including intentionally empty rows"), Library->Find(Event, ItemContext) == &Library->Events[1]);
 		TestTrue(TEXT("Unmapped rarity uses generic fallback"), Library->Find(Event, {}) == &Library->Events[0]);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraSwordImpactAssetTest, "Umbra.Audio.SwordImpactAssetFiltering",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FUmbraSwordImpactAssetTest::RunTest(const FString& Parameters)
+{
+	auto* Library = LoadObject<UUmbraAudioLibrary>(nullptr, TEXT("/Game/Asset/Audio/Libraries/DA_Audio_Default.DA_Audio_Default"));
+	if (!TestNotNull(TEXT("Saved audio library loads"), Library)) return false;
+	FUmbraAudioContext Context;
+	for (EUmbraWeaponType Weapon : {EUmbraWeaponType::Unknown, EUmbraWeaponType::OneHandedMace, EUmbraWeaponType::Dagger})
+	{
+		Context.Weapon = Weapon;
+		const auto* Entry = Library->Find(EUmbraAudioEvent::Hit, Context);
+		TestTrue(TEXT("Non-sword damage has no sword fallback"), !Entry || Entry->Sounds.IsEmpty());
+	}
+	for (EUmbraWeaponType Weapon : {EUmbraWeaponType::OneHandedSword, EUmbraWeaponType::TwoHandedSword, EUmbraWeaponType::Rapier})
+	{
+		Context.Weapon = Weapon;
+		const auto* Entry = Library->Find(EUmbraAudioEvent::Hit, Context);
+		TestTrue(TEXT("Sword hit retains five variants"), Entry && Entry->Sounds.Num() == 5);
+	}
+	Context.Weapon = EUmbraWeaponType::Unknown;
+	const auto* Fallback = Library->Find(EUmbraAudioEvent::SkillHit, Context);
+	TestTrue(TEXT("Unknown skill has no sword fallback"), !Fallback || Fallback->Sounds.IsEmpty());
+	for (const FName Skill : {FName(TEXT("BreachSlash")), FName(TEXT("SwordStorm")), FName(TEXT("LeapSlam")), FName(TEXT("StoneRecovery"))})
+	{
+		Context.SkillId = Skill;
+		const auto* Entry = Library->Find(EUmbraAudioEvent::SkillHit, Context);
+		TestTrue(TEXT("Explicit skill impact preserved"), Entry && !Entry->Sounds.IsEmpty());
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmbraCriticalPitchTest, "Umbra.Audio.CriticalPitchChain",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FUmbraCriticalPitchTest::RunTest(const FString& Parameters)
+{
+	FUmbraCriticalPitchState First, Other;
+	TestTrue(TEXT("First AOE critical plays"),First.ConsumeCue(0.));
+	TestFalse(TEXT("Simultaneous victim does not stack critical audio"),First.ConsumeCue(0.));
+	First.Advance(false,0.,1.5f,.03f,1.12f);
+	TestFalse(TEXT("Normal victim in mixed AOE cannot reopen cue gate"),First.ConsumeCue(.005));
+	TestTrue(TEXT("Different attacker remains independent"),Other.ConsumeCue(0.));
+	TestTrue(TEXT("Later critical can play without waiting for previous tail"),First.ConsumeCue(.1));
+	auto Advance = [](FUmbraCriticalPitchState& State, bool bCrit, double Time) { return State.Advance(bCrit, Time, 1.5f, .03f, 1.12f); };
+	TestEqual(TEXT("First critical is original pitch"), Advance(First,true,0.),1.f);
+	TestEqual(TEXT("Second critical rises"), Advance(First,true,1.),1.03f);
+	TestEqual(TEXT("Same-time area victims do not increase pitch"), Advance(First,true,1.),1.03f);
+	TestEqual(TEXT("Different attackers are independent"), Advance(Other,true,1.),1.f);
+	for (int32 I=2;I<12;++I) Advance(First,true,double(I));
+	TestEqual(TEXT("Chain is capped"),First.Pitch,1.12f);
+	TestEqual(TEXT("Idle resets chain"),Advance(First,true,14.),1.f);
+	Advance(First,true,15.);Advance(First,false,15.5);
+	TestEqual(TEXT("Normal damage breaks critical chain"),Advance(First,true,16.),1.f);
 	return true;
 }
 

@@ -1,0 +1,24 @@
+{
+  "location": [
+    -21.979190732162028,
+    23.891003469555784,
+    54.4617969170115
+  ],
+  "rotation": {
+    "pitch": -4.411262360916902,
+    "yaw": 1.8097420309676941,
+    "roll": 95.97951073522185
+  },
+  "scale": 1.0,
+  "model_grip_point": [
+    -1,
+    55,
+    0
+  ],
+  "palm_center": [
+    -27,
+    18,
+    0
+  ],
+  "reference": "Original Cave Troll stone axe, native scale; grip around model (-1,55,0), aligned to source animation weapon axis and checked from both hand sides."
+}

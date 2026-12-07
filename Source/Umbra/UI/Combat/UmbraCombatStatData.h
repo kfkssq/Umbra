@@ -53,7 +53,8 @@ enum class EUmbraCombatStat : uint8
 	EquipLoad,
 	MaxEquipLoad,
 	HealingBonus,
-	ShieldGeneration
+	ShieldGeneration,
+	LuckyHitChance
 };
 
 UENUM(BlueprintType)

@@ -173,6 +173,9 @@ bool FUmbraCombatMaintenanceTest::RunTest(const FString& Parameters)
 	ASC->SetNumericAttributeBase(UUmbraAttributeSet::GetCriticalChanceAttribute(), 0.f);
 	EnemyASC->SetNumericAttributeBase(UUmbraAttributeSet::GetMaxHealthAttribute(), 1000.f);
 	EnemyASC->SetNumericAttributeBase(UUmbraAttributeSet::GetHealthAttribute(), 1000.f);
+	// This test measures health-hit scheduling, not the authored enemy's extra
+	// defense layers. Defense absorption has its own EnemyDefenses coverage.
+	EnemyASC->SetNumericAttributeBase(UUmbraAttributeSet::GetToughnessAttribute(), 0.f);
 	EnemyASC->AddLooseGameplayTag(UmbraGameplayTags::State_SuperArmor);
 	UGameplayEffect* AttackSpeedBuff = NewObject<UGameplayEffect>();
 	AttackSpeedBuff->DurationPolicy = EGameplayEffectDurationType::Infinite;

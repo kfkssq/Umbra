@@ -27,7 +27,7 @@ Visibility=Not Hit-Testable (Self & All Children)，Is Focusable=false。
 Widget Class Defaults -> Tick Frequency保持Auto，不设Never。
 不要创建UMG动画、Timeline、Percent/Text/Opacity绑定或蓝图Tick。
 C++自动绑定DamageText，设置数字、颜色、透视投影后的位置、中心对齐、缩放、透明度并销毁。
-颜色由Class Defaults中的Physical Color（白）/Magical Color（淡蓝）配置，Designer颜色会被运行时覆盖。
+物理颜色由 Class Defaults.Physical Color 配置；未指定元素的旧魔法路径使用 Magical Color。分类型元素读取 Project Settings → Umbra Element Colors，与技能栏／物品学派共用 UUmbraSchoolStyle；Designer 文字颜色会被运行时覆盖。
 显示格式由 Class Defaults 的缩写参数控制；默认小于1000显示整数，达到1000后固定一位小数并使用 k/M/B/T；暴击后缀仍为 `!`。格式化只影响文字，不修改实际伤害或字号选档。
 
 ## 动画参数
@@ -96,3 +96,25 @@ WBP 资产已存在；PC 引用及 WBP 内部待编辑器确认。2026-09-17 `Um
 
 历史记录：扇形/弹出调整当时通过 UmbraEditor Win64 Development 完整编译，未 PIE 视觉验证；本次文档整理未重跑。重新打开 WBP_DamageNumber -> Class Defaults -> Damage Number，核对 Spread Angle Degrees 及 Pop Duration。Pop Duration 不改变总生命周期，若配置得超过生命周期，Widget 仍按原移动+停留+淡出时间移除。当前验证汇总见 [Progress](Progress.md)。
 
+
+## 2026-11-26 同次命中分类型显示
+
+TypedDamageExecution 为每个类型保存经过 A/X、暴击、易伤、防御和格挡后的结果，仅输出一次 IncomingDamage。结算后的通知把挥砍／钝击／穿刺合并为物理一条，火／雷／冷／光／毒／暗各一条；为零的分量不显示。颜色由实际伤害类型决定，不按 AD/AP 来源、当前武器或占比最大的伤害侧猜测。
+
+ClientShowDamageNumbers 使用同一条 Unreliable RPC 发送整组数字，共用原命中的暴击结果。UI 仅展示，没有再次施加 GE、暴击、幸运或音效。现有单数字 RPC 和旧魔法配色兼容保留。护盾仍按整次命中吸收：全吸收不显示血伤，部分吸收按结算前各类型占比分摊剩余血伤；过量伤害仍沿用既有未按剩余生命裁剪的显示规则。数字取整／缩写保持旧格式，浮点实际扣血不取显示整数。
+
+WBP_DamageNumber → Class Defaults → Damage Number|Animation.ComponentSpacing 原生默认48个UMG单位，现役蓝图配置为96；同组分量以命中点为中心错开、共用平行飞行轨迹以保持间距，并在生成时投影到世界平面，保留既有移动／停留／淡出。单分量位置不变。元素色编辑 Project Settings 的 Umbra Element Colors；不用为六元素复制六套 WBP。
+
+资产间距配置与验收入口 Scripts/configure_damage_number_parts.py；只读运行时复现脚本 Scripts/smoke_damage_number_parts.py 在内存中给现役斩切波配置90物理+35元素，不保存技能资产，逐六元素与无附魔对照检查实际生命差值和真实 WBP 文本／颜色；测试延长停留时间以便截图，生产动画时长不变。
+
+本轮验证：UE5.8.2 UmbraEditor Win64 Development 完整构建成功；TypedChannels、DamageNumberParts、DamageNumberLogic、SecondaryGameplay 自动化4/4 Success，覆盖结果分量、一次GE／生命事件、共享暴击、幸运事件不重复、护盾余量按比分配、旧魔法回退与现有格式。随后仅调整同组平行轨迹并重新构建，再通过最终PIE。真实斩切波对六元素分别造成90物理+35元素，实际生命差125，WBP分别显示90和35，六元素颜色均与SchoolStyle逐通道一致；无附魔仅显示90并扣90。最终现役WBP ComponentSpacing=96已通过UE保存，截图ScreenShot00125已查看，数字清楚分离。脚本临时公式与HoldDuration=2不保存。
+
+证据：Saved/DamageNumberParts/Automation/index.json、Saved/DamageNumberParts/pie.json、Saved/DamageNumberPartsPIE.log、Saved/Screenshots/WindowsEditor/ScreenShot00125.png。未验证独立多人客户端／专用服务器、打包、高频大量命中压力、全分辨率和分屏；没有将离线RPC检查当成真实联机验收。保留现有引擎／资源警告。
+
+## 2026-12-02 小额正伤害显示
+
+`UUmbraDamageNumber::FormatDamage` 对 0 < Damage < 1 的真实结算值显示最多两位小数（不补尾零），例如0.2、0.13；0 < Damage < 0.01 显示 `<0.01`。真实0仍为0，>=1的整数显示及大数缩写规则不变。只改变文本格式，不提高伤害下限，也不修改扣血、字体、字号档、颜色或异常伤害弹出下坠动画。统一适用于所有小额伤害分量，避免普通命中的小额元素分量也误显示0。
+
+此规则由运行时C++设置 DamageText，未新增或覆盖 WBP 样式参数。DamageNumberLogic 补充两种缩写开关下的0、0.009、0.01、0.126、0.2、0.999、1及1.6边界断言。实机入口为 `smoke_status_damage_audio.py -SmallDamageSmoke`，临时增大目标魔抗以产生小额真实DOT，读取现役WBP的DamageText，无截图、不保存资产。当前验证结果见Progress最新记录。
+
+本轮验证：UmbraEditor Win64 Development完整构建成功；Umbra.UI.DamageNumberLogic通过。骑士燃烧、骷髅中毒真实PIE中，读取到0.27、0.13、0.2三种小额漂字，持续阶段没有显示0；两目标实际各扣约2点（临时魔抗测试配置）。证据 Saved/SmallDamageNumbers/pie.json、Saved/SmallDamageNumbersTests.log、Saved/SmallDamageNumbersPIE.log。未截图、未验证其他语言／多人／打包；极小 `<0.01` 分支由自动化覆盖，未单独做实机截图验收。

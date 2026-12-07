@@ -1,0 +1,20 @@
+[
+  {
+    "archive": "C:\\baidunetdiskdownload\\AOE and Spell Decal VFX---Version 20250408（5.2 and Aubsequent Versions）\\源文件\\V20250408&UE5.0 and Aubsequent Versions-20260513\\Skyhval.Unreal Engine_AOE and Spell Decal VFX-v20250408&ue5.0 and Aubsequent Versions-20260513.7z",
+    "sha256": "fd541dbf5a6e9a2ef738b98e2d4ef4bfdb103f8409caf73e56fcf20420bf06f3",
+    "projects": [],
+    "assets": 409,
+    "maps": [
+      "__AoeVFX\\Demo\\InterAction_DemoScene_AOE.umap"
+    ]
+  },
+  {
+    "archive": "C:\\baidunetdiskdownload\\ARPG VFX - BarbarianWarrior\\Barbar.rar",
+    "sha256": "fcd0b0ce0cdfb9b7a74be48f3c5fa104095cdfad3012706611ca5311ffa397a0",
+    "projects": [],
+    "assets": 222,
+    "maps": [
+      "Barbar\\Maps\\Showcase.umap"
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Misc/AutomationTest.h"
+#include "Skills/UmbraSweepDefinition.h"
 #include "AbilitySystem/Damage/UmbraDamage.h"
 #include "AbilitySystem/UmbraAbilitySystemComponent.h"
 #include "AbilitySystem/UmbraAttributeSet.h"
@@ -39,10 +40,12 @@ bool FUmbraDamageEntryTest::RunTest(const FString& Parameters)
 	FGameplayTagContainer ObservedTags;
 	float ObservedMarker = 0.f;
 	float ObservedLevel = 0.f;
+    const UObject* ObservedSource=nullptr;
 	const FDelegateHandle AppliedHandle = Target->OnGameplayEffectAppliedDelegateToSelf.AddLambda(
 		[&](UAbilitySystemComponent*, const FGameplayEffectSpec& Spec, FActiveGameplayEffectHandle)
 		{
 			++Submissions;
+            ObservedSource=Spec.GetContext().GetSourceObject();
 			ObservedTags = Spec.GetDynamicAssetTags();
 			ObservedMarker = Spec.GetSetByCallerMagnitude(UmbraGameplayTags::Damage_SourcePrimaryAttack, false, 0.f);
 			ObservedLevel = Spec.GetLevel();
@@ -90,7 +93,10 @@ bool FUmbraDamageEntryTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Enemy does not gain player measurement marker"), ObservedMarker, 0.f);
 	Reset();
 	Request.Source = EUmbraDamageSource::Skill;
+    auto* SkillIdentity=NewObject<UUmbraSweepDefinition>();SkillIdentity->SkillId=TEXT("BreachSlash");
+    Request.SkillDefinition=SkillIdentity;
 	TestTrue(TEXT("Skill submits"), UmbraDamage::Apply(Source, Target, Request));
+    TestTrue(TEXT("Skill identity reaches the settled spec"),ObservedSource==SkillIdentity);
 	TestTrue(TEXT("Skill source tag"), ObservedTags.HasTagExact(UmbraGameplayTags::Damage_Source_Skill));
 	TestFalse(TEXT("Skill is not basic attack"), ObservedTags.HasTagExact(UmbraGameplayTags::Damage_Source_BasicAttack));
 	TestEqual(TEXT("Skill has no player marker"), ObservedMarker, 0.f);
